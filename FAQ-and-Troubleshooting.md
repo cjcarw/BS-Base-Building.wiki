@@ -116,6 +116,12 @@ The server only allows raids at certain times. The message shows when raids open
 </details>
 
 <details>
+<summary><b>I can't plant a charge on a wall.</b></summary>
+
+The server might only allow raiding some kinds of pieces, like doors and gates (`RaidableCategories`), or only pieces that open (`DoorsOnly`). Both are in `bs_raid.json`, and the Rules tab of the Build view shows them. Also check the raid hours and `RaidCharges.MaxTier`. See [[Limits and Raid Rules]].
+</details>
+
+<details>
 <summary><b>Grenades don't damage my walls.</b></summary>
 
 By default, grenades, mines and other explosions don't damage finished pieces. Use the mod's charges or the vanilla Plastic Explosive. Server owners can change this with `OtherExplosives` in `bs_raid.json`. See [[Limits and Raid Rules]].

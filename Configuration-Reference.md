@@ -361,7 +361,7 @@ See [[Raiding]].
 | `HeavyDamage` | `1300.0` | Damage of a Heavy Charge when the charge table is off. |
 | `ArmSeconds` | `60.0` | Countdown of a planted charge (s). |
 | `MaxTier` | `4` | Highest tier a charge works on. `1` frame, `2` wood, `3` armored, `4` bastion. |
-| `DoorsOnly` | `0` | Charges can only be planted on doors, gates, hatches, shutters and windows. |
+| `DoorsOnly` | `0` | Moved to `bs_raid.json`. The value here is copied there once, and it is only used if `bs_raid.json` doesn't set it. See [[Limits and Raid Rules]]. |
 | `Radius` | `0.0` | Also damages other BS pieces this close (m) to the charge. `0` means only the piece it is attached to. |
 | `DefuseSeconds` | `8.0` | How long it takes to defuse a charge (s). |
 | `DefuseTools` | `["Pliers"]` | Items that can defuse a planted charge. |

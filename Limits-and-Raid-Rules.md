@@ -135,14 +135,45 @@ Example:
 
 ## 💥 Raid rules: `bs_raid.json`
 
-| Key | What it has |
-|---|---|
-| `Version` | `1`. Don't change it. |
-| `Schedule` | The raid hours. |
-| `Charges` | How many charges each piece takes. |
+| Key | Default | What it does |
+|---|---|---|
+| `Version` | `2` | Don't change it. A file from version 1 is updated automatically. |
+| `RaidableCategories` | `[]` | Which kinds of finished pieces can be raided. `[]` means all of them. See below. |
+| `DoorsOnly` | `0` | With `1`, the mod's charges can only be planted on pieces that open: doors, gates, hatches, shutters and windows. |
+| `Schedule` | | The raid hours. |
+| `Charges` | | How many charges each piece takes. |
 
 > [!NOTE]
-> `bs_raid_schedule.json` isn't used anymore. The first time `bs_raid.json` is created, the server copies it to `Schedule`.
+> `bs_raid_schedule.json` isn't used anymore. The first time `bs_raid.json` is created, the server copies it to `Schedule`. `DoorsOnly` used to be in the `RaidCharges` section of `bs_config.json`, and its value is copied here.
+
+### 🚪 What can be raided: `RaidableCategories`
+
+With a list of categories, only the finished pieces of those categories can be raided. The others take no damage from charges or explosions, and the mod's charges can't be planted on them. Frames and blueprints can always be raided.
+
+The categories are the same as in `bs_limits.json`: `Foundations`, `Floors`, `Walls`, `Roofs`, `Doors`, `Gates`, `Hatches`, `Windows`, `Stairs`, `Compound`, `Signs`, `Shelves` and `FakePanels`.
+
+Example: only doors, gates and hatches can be raided.
+
+```json
+"RaidableCategories": [
+    "Doors",
+    "Gates",
+    "Hatches"
+]
+```
+
+To make every tier take the same number of charges, add this row to `Charges.Tiers` and remove the rows of the tiers you don't want, because a row for a specific tier has priority:
+
+```json
+{
+    "Tier": "All",
+    "Category": "All",
+    "Homemade": 2,
+    "Heavy": 1
+}
+```
+
+The Rules tab shows players which pieces can be raided.
 
 ### ⏰ Raid hours: `Schedule`
 
@@ -224,12 +255,14 @@ By default each piece takes a set number of charges, whatever its health. The nu
 
 In `Tiers`:
 
-- `Tier` is `Frame`, `Planks`, `Logs`, `Metal`, `Concrete` or `Hologram`.
+- `Tier` is `Frame`, `Planks`, `Logs`, `Metal`, `Concrete`, `Hologram` or `All`. A row with `All` counts for the tiers that have no row of their own, but never for blueprints.
 - `Category` is `All`, or one of the categories of `bs_limits.json`: `Doors`, `Gates`, `Hatches`, `Windows`, `Walls`, `Floors`, `Roofs`, `Foundations`, `Stairs`, `Compound`, `Signs`, `Shelves` or `FakePanels`.
 - `0` means that charge doesn't damage the piece. `-1` means not set, so the `All` row of that tier is used.
 - To change a number, edit its row or add a new one. Keep the other rows: a tier without any row goes back to the damage in `RaidCharges`.
 
 In `Classes`, `Name` works like in the building limits: a piece id, an exact class or a base class.
+
+To find the row for a piece, the server checks `Classes` first. Then it checks the rows of the piece's tier, and then the rows with `"Tier": "All"`. Each time, a row for the piece's category comes before a row with `"Category": "All"`.
 
 Example rows. The first one goes in `Tiers` and makes bastion walls take 16 homemade or 8 heavy charges. The second one goes in `Classes` and makes the watchtower take 2 of either:
 
