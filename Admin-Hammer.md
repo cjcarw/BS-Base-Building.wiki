@@ -29,6 +29,7 @@ The Admin hammer (BS Base Building), class `BSBB_AdminHammer`, is a hammer for s
 
 - `Territory.AllowAdminBypass` (off by default): admins can build, upgrade, repair, dismantle, rotate and put on locks anywhere. Territories and no-build zones don't apply to them.
 - The Admin tab of the command cabinet. See [[Territory]].
+- `AdminBypass` in `bs_limits.json`, on by default: admins have no building limits. See [[Limits and Raid Hours]].
 
 > [!NOTE]
 > The paint roller and the signs have their own admin lists, in `bs_finishes.json` and `bs_signs.json`. See [[Paint Roller and Signs]].

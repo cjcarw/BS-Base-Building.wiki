@@ -73,6 +73,10 @@ Doors need fewer charges than walls.
 
 ---
 
+## ⏰ Raid hours
+
+Server owners can allow raids only on some days and at some hours, with `bs_raid_schedule.json`. Outside those hours, finished pieces take no damage from players and charges can't be planted. See [[Limits and Raid Hours]].
+
 ## 🔔 Raid alerts
 
 - Online members of the territory get a *Base under attack* message. The raid is also written to the territory history, one line per minute. See [[Territory]].

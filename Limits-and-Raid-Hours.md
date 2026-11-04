@@ -1,0 +1,156 @@
+# 🚧 Limits and Raid Hours
+
+Two server files control how many pieces players can build and when bases can be raided. Both are in `<profile>/BS_BaseBuilding/`.
+
+- The server creates them with the default values the first time it starts.
+- It reads them again every 60 seconds, so you don't need to restart after a change.
+- If a file can't be read, the server keeps the values it had and writes a warning in the log.
+
+Players can see the rules in the Build view (Numpad 7), in the Rules tab of the Territory tab. It shows where they are, one row per limit with how much is used and the raid hours.
+
+---
+
+## 🧱 Building limits: `bs_limits.json`
+
+By default there are no limits, except one fake wall or floor per territory, and one per player outside territories.
+
+| Key | Default | What it does |
+|---|---|---|
+| `Version` | `1` | Don't change it. |
+| `Enabled` | `1` | Turns the limits on or off. |
+| `AdminBypass` | `1` | Admins in `AdminHammer.SteamIds` have no limits, with or without the admin hammer. |
+| `Territory` | | Limits per territory. They count every piece inside the territory, no matter who built it. |
+| `OutsideTerritory` | | Limits per player, for the pieces each player built outside all territories. |
+| `PerPlayer` | | Limits per player, for all the pieces each player built anywhere. |
+
+`Territory`, `OutsideTerritory` and `PerPlayer` have the same keys. `0` means no limit.
+
+| Key | What it counts |
+|---|---|
+| `Pieces` | All BS pieces. |
+| `Foundations` | Foundations and posts. |
+| `Floors` | Floors and the helipad marking. |
+| `Walls` | Walls, doorway and window walls, gables, the parapet, the roof parapet and door frames. Railings don't count. |
+| `Roofs` | Roofs and flat roofs. |
+| `Doors` | Doors and fence gates. |
+| `Gates` | Double gates, garage doors, the hangar door, compound and lifting gates, the helicopter hangar and the roof hatches 3 × 3 and 4 × 4. |
+| `Hatches` | Hatches with ladder, roof hatches and hatch covers. |
+| `Windows` | Window covers. |
+| `Stairs` | Stairs, the log ramp, the wall-walk ladder and hanging ladders. |
+| `Compound` | Palisade, end posts, wall walk, watchtower, sandbags and fences. |
+| `Signs` | Signs. |
+| `Shelves` | Materials Racks. |
+| `FakePanels` | Fake walls and fake floors. |
+| `Codelocks` | Code locks put on BS pieces. |
+| `Classes` | Limits for specific pieces, up to 24. See below. |
+
+Example of the `Territory` section:
+
+```json
+"Territory": {
+    "Pieces": 400,
+    "Foundations": 0,
+    "Floors": 0,
+    "Walls": 0,
+    "Roofs": 0,
+    "Doors": 20,
+    "Gates": 4,
+    "Hatches": 0,
+    "Windows": 30,
+    "Stairs": 0,
+    "Compound": 0,
+    "Signs": 5,
+    "Shelves": 3,
+    "FakePanels": 1,
+    "Codelocks": 25,
+    "Classes": [
+        {
+            "Name": "WATCHTOWER",
+            "Max": 2
+        },
+        {
+            "Name": "BSBB_WALL4_T3",
+            "Max": 40
+        }
+    ]
+}
+```
+
+In `Classes`, `Name` can be:
+
+- a piece id, like `WATCHTOWER`, which counts the piece in all its tiers;
+- an exact class, like `BSBB_WALL4_T3`;
+- a base class, like `BSBB_DoorBase`.
+
+Upper or lower case doesn't matter. The piece ids and class names are in [[Piece Reference]].
+
+### How limits work
+
+- Inside a territory the `Territory` limits apply. Outside all territories, the `OutsideTerritory` limits apply. The `PerPlayer` limits always apply.
+- A piece counts in every category it belongs to. For example, a fake wall counts as a wall and as a fake panel. The stair top railing and the command cabinet only count in `Pieces`.
+- Limits are checked when you place a piece, which includes building in series and blueprint marks. They are also checked when you put a code lock on a door.
+- When you upgrade, only the `Classes` rules that name the new class are checked. A rule with a piece id doesn't stop upgrades, but `BSBB_WALL4_T3` stops walls from becoming bastion.
+- Pieces that already exist are never removed. A limit only stops new pieces.
+- The territory comes from the territory system. With the vanilla flag or without a territory system, everything counts as outside a territory.
+- Pieces that an admin spawned without an owner don't count for anyone.
+- When a limit is reached, the ghost turns red with the reason, for example *Territory limit: Doors (20/20)* or *Your limit: Codelocks (40/40)*.
+
+> [!NOTE]
+> `bs_fake.json` isn't used anymore. The first time `bs_limits.json` is created, the server copies its values to `FakePanels`.
+
+---
+
+## ⏰ Raid hours: `bs_raid_schedule.json`
+
+Raid hours are off by default. When they are on, finished pieces can only be raided during the hours you set.
+
+| Key | Default | What it does |
+|---|---|---|
+| `Version` | `1` | Don't change it. |
+| `Enabled` | `0` | Turns raid hours on. |
+| `TimeZone` | `"server"` | `"server"` uses the time of the server PC, with its daylight saving time. You can also set a fixed offset: `"UTC"`, `"UTC-3"`, `"UTC+5:30"` or `"-03:00"`. |
+| `OnlyInTerritory` | `0` | With `1`, pieces outside all territories can be raided at any time. |
+| `ProtectFrames` | `0` | With `0`, frames and blueprints can be damaged at any time. With `1`, they are protected too. |
+| `Windows` | Friday and Saturday 18:00 to 02:00, Sunday 14:00 to 22:00 | The raid hours. |
+
+Example:
+
+```json
+{
+    "Version": 1,
+    "Enabled": 1,
+    "TimeZone": "UTC-3",
+    "OnlyInTerritory": 0,
+    "ProtectFrames": 0,
+    "Windows": [
+        {
+            "Days": "fri,sat",
+            "From": "18:00",
+            "To": "02:00"
+        },
+        {
+            "Days": "sun",
+            "From": "14:00",
+            "To": "22:00"
+        }
+    ]
+}
+```
+
+- `Days`: `mon`, `tue`, `wed`, `thu`, `fri`, `sat` and `sun`, or the full English names, separated by commas. You can also use ranges like `mon-fri` or `sat-mon`, and `weekdays`, `weekend` or `all`.
+- `From` and `To`: `"18:00"` or just `"18"`. `"24:00"` only works in `To`.
+- If `To` is the same as `From` or earlier, the window ends the next day. A Sunday window can go on into Monday.
+- A window that can't be read is ignored, and the log shows a warning.
+
+### Outside raid hours
+
+- Finished pieces (the wood tier and up) take no damage from players.
+- The mod's charges can't be planted. The message shows when raids open, for example *Outside raid hours: opens fri 18:00*.
+- A charge that explodes outside raid hours does no damage.
+- Vanilla explosives, melee and bullets on the inner side of walls do no damage either.
+- Decay and healing work as always.
+
+The Rules tab shows if raids are open or closed, and when the next change is.
+
+> [!TIP]
+> Next: [[Raiding]].

@@ -104,6 +104,18 @@ Outside a maintained territory, pieces start to decay 72 hours after anyone last
 </details>
 
 <details>
+<summary><b>The ghost says I reached a limit.</b></summary>
+
+The server limits how many pieces a territory or a player can build, for example *Territory limit: Doors (20/20)*. You can see the limits in the Build view (Numpad 7), in the Rules tab of the Territory tab. Server owners set them in `bs_limits.json`. See [[Limits and Raid Hours]].
+</details>
+
+<details>
+<summary><b>I can't plant a charge: "Outside raid hours".</b></summary>
+
+The server only allows raids at certain times. The message shows when raids open. Server owners set the hours in `bs_raid_schedule.json`. See [[Limits and Raid Hours]].
+</details>
+
+<details>
 <summary><b>Which territory system is active?</b></summary>
 
 When the server starts, the log shows a `[BS] territory:` line. See [[Territory]].

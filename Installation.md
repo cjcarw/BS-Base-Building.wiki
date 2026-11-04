@@ -71,7 +71,8 @@ Start the server once. It creates the folder `<profile>/BS_BaseBuilding/`. `<pro
 | `bs_finishes_unlocks.json` | Which players unlocked which finishes. |
 | `bs_signs.json` | Sign settings. The drawings are saved in the `signs/` folder. |
 | `bs_healing.json` | Healing of pieces in maintained territories. See [[Upgrade Repair and Dismantle]]. |
-| `bs_fake.json` | How many fake walls and floors a territory or a player can have. |
+| `bs_limits.json` | Building limits per territory and per player. See [[Limits and Raid Hours]]. |
+| `bs_raid_schedule.json` | Raid hours. See [[Limits and Raid Hours]]. |
 | `blueprints.json` | Blueprint marks that haven't been built yet. |
 | `territories/` | Only with the mod's own territory. One file per command cabinet. See [[Territory]]. |
 | `bs_secret.json` | A random value the server uses to hide player ids in the data it sends to clients. Don't share it. |

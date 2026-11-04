@@ -177,7 +177,7 @@ Mesh fence, Fence gate, Barbed-wire fence and Concertina wire fence.
 - The wall can open from the planks tier, the floor from the logs tier.
 - Only the owner and the members of their territory can open them. They can't take a lock.
 - A small, lighter patch on the panel can give them away.
-- By default each territory can have one. Server owners can change this in `bs_fake.json` (`Limit` 1, `Per` `"territory"` or `"player"`).
+- By default each territory can have one, and each player one outside territories. Server owners can change this with `FakePanels` in `bs_limits.json`. See [[Limits and Raid Hours]].
 - The fake floor has no ladder, so plan how you get back up.
 
 ### Corner posts

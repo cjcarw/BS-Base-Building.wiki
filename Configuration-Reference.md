@@ -375,7 +375,7 @@ See [[Raiding]].
 | `bs_finishes.json`, `bs_finishes_unlocks.json` | [[Paint Roller and Signs]] |
 | `bs_signs.json` | [[Paint Roller and Signs]] |
 | `bs_healing.json` | [[Upgrade Repair and Dismantle]] |
-| `bs_fake.json` (`Limit` `1`, `Per` `"territory"` or `"player"`) | [[Pieces and Tiers]] |
+| `bs_limits.json`, `bs_raid_schedule.json` | [[Limits and Raid Hours]] |
 
 > [!TIP]
 > Something isn't working? See [[FAQ and Troubleshooting]].
