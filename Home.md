@@ -2,7 +2,7 @@
 
 # 🏗️ BS Base Building
 
-### Snap-together base building for DayZ 1.30 — from a chalk blueprint to a concrete bastion.
+### Base building for DayZ 1.30
 
 ![DayZ 1.30](https://img.shields.io/badge/DayZ-1.30-2b5797?style=for-the-badge)
 ![Client and server](https://img.shields.io/badge/Mod-Client%20%2B%20Server-2ea44f?style=for-the-badge)
@@ -14,7 +14,11 @@
 
 </div>
 
-> Draw a **Building blueprint**, pick a piece from the wheel and click it into place on a 4 m grid — or place it freely, even inside map buildings. Then take a **hammer** and grow it from a wooden frame to planks, armored steel and finally a concrete bastion.
+BS Base Building is a base building mod for DayZ 1.30.
+
+You place pieces with a Building blueprint. They snap to a 4 m grid, or you can place them freely, even inside map buildings.
+
+Every piece starts as a blueprint. Upgrade it with a hammer to a frame, then wood, armored and bastion.
 
 ---
 
@@ -24,13 +28,13 @@
 -mod=@BS_BaseBuilding
 ```
 
-1. Load `@BS_BaseBuilding` on the **server and every client**. One PBO does both.
-2. Merge `extras/types_bs.xml` into your mission's types.
-3. Start the server once. The config appears in `<profile>/BS_BaseBuilding/bs_config.json`.
-4. In game, craft a **Building blueprint** (paper + any pen), hold **right mouse** to open the build wheel and **left click** to place.
+1. Load `@BS_BaseBuilding` on the server and on every client. One PBO has both parts.
+2. Add `extras/types_bs.xml` to your mission.
+3. Start the server once. The config is created in `<profile>/BS_BaseBuilding/bs_config.json`.
+4. In the game, craft a Building blueprint from paper and a pen. Hold right mouse to open the build wheel and left click to place.
 
 > [!TIP]
-> New here? Read [[Installation]] → [[Building Basics]] → [[Pieces and Tiers]].
+> New here? Read [[Installation]], then [[Building Basics]] and [[Pieces and Tiers]].
 
 ---
 
@@ -72,17 +76,17 @@
 
 ---
 
-## ✨ Highlights
+## ✨ Features
 
 | | |
 |---|---|
-| 🧱 **About 100 pieces** | Foundations, floors, walls, doors, windows, roofs, stairs, a palisade compound with wall walk and gates, a watchtower, a helicopter hangar, fences, signs and more. |
-| 🧩 **Snap or free** | Pieces snap to a 4 m grid. Switch to free placement and fine-tune with the **Escuadra** panel — map houses never get in the way. |
-| 🪜 **Five tiers** | Blueprint → frame → wood → armored steel → concrete bastion. Walls are planks; doors also come in a *reinforced* style. |
-| 🔨 **Blueprint + hammer** | One wheel picks the piece, another upgrades, repairs, rotates and dismantles. Lay whole wall runs and floor areas in one go. |
-| 🏴 **Territory your way** | Works with DayZ Expansion territories, LBmaster plotpoles or the vanilla flag — or run the mod's own **command cabinet** with upkeep and members. |
-| 💥 **Raiding with rules** | Finished pieces shrug off bullets and melee. Bring the mod's own charges and aim for hinges and weak inner faces. |
-| 🔐 **Code locks** | The vanilla 1.30 code lock out of the box; Expansion's code lock with an optional bridge. |
-| 🎨 **Paint roller and signs** | Paint your interiors and draw your own signs, billboards and murals. |
-| 📦 **Materials Rack** | Store your materials on a rack — nearby racks pay for your building. |
-| 🌍 **13 languages** | Texts in all the languages DayZ supports. |
+| 🧱 **About 100 pieces** | Foundations, floors, walls, doors, windows, roofs and stairs. Also a palisade with a wall walk and gates, a watchtower, a helicopter hangar, fences and signs. |
+| 🧩 **Snapping and free placement** | Pieces snap to a 4 m grid. In free placement you move and turn them as you like, and the Escuadra panel helps with fine adjustments. Map buildings don't block pieces. |
+| 🪜 **Tiers** | Blueprint, frame, wood, armored and bastion. Walls use planks. Some doors have a second bastion style, reinforced. |
+| 🔨 **Blueprint and hammer** | One wheel to choose pieces and another to upgrade, repair, rotate and dismantle. You can place a row of walls or an area of floors at once. |
+| 🏴 **Territory** | Works with DayZ Expansion territories, LBmaster plotpoles and the vanilla flag. It also has its own command cabinet, with upkeep and members. |
+| 💥 **Raiding** | Bullets and melee don't damage finished pieces. Raid with the mod's charges. Hinges and the inner side of walls are weak points. |
+| 🔐 **Code locks** | Works with the vanilla 1.30 code lock. With an optional bridge, also with Expansion's code lock. |
+| 🎨 **Paint roller and signs** | Paint the inside of your base and draw your own signs and murals. |
+| 📦 **Materials Rack** | A rack to store materials. Racks close to you pay for your building. |
+| 🌍 **13 languages** | All texts are in the 13 languages of DayZ. |

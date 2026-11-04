@@ -3,128 +3,128 @@
 <details>
 <summary><b>How do I get a Building blueprint?</b></summary>
 
-Craft it: *Paper* + any *pen*. The paper is used up and the pen stays. It never spawns as loot.
+Craft it from paper and any pen. The paper is used up and you keep the pen. It doesn't spawn as loot.
 </details>
 
 <details>
 <summary><b>The ghost is red. Why?</b></summary>
 
-The card at the bottom right says why. The usual ones:
+The card at the bottom right shows the reason. These are the most common ones:
 
 | Message | What to do |
 |---|---|
-| Too far · Out of reach | Get within 5 m of where the piece goes. |
-| No support | Put a wall, post or foundation under it, or switch to free placement. |
-| no support: overhang over … m | A floor too far from anything holding it up: put a wall, post or stairs under it (a floor reaches at most 2 cells out). |
-| Not your land · someone else's territory | You are inside another group's territory or the ring around it. See [[Territory]]. |
-| Blocked · Taken | Another piece, a vehicle or a container is in the way, or that place is already used. |
+| Too far, Out of reach | Get within 5 m of the place. |
+| No support | Put a wall, post or foundation under it, or use free placement. |
+| no support: overhang over … m | The floor is too far from anything that holds it up. Put a wall, post or stairs under it. A floor can be at most 2 cells away from support. |
+| Not your land, someone else's territory | You are inside another group's territory or the ring around it. See [[Territory]]. |
+| Blocked, Taken | Another piece, a vehicle or a container is in the way, or the place is already used. |
 | Too high | More than 25 m above the ground. |
-| On water | A foundation needs ground, or a deck, under its legs. |
-| No line of sight | You must see the spot from your head. |
+| On water | A foundation needs ground or a deck under its legs. |
+| No line of sight | You have to see the place from your head. |
 | Someone is inside | A player, a body or an AI is where the piece would go. |
-| Uneven ground | Too steep for the foundation's legs or the palisade. |
+| Uneven ground | The ground is too steep for the legs of the foundation or for the palisade. |
 | Missing materials | See [[Materials and the Materials Rack]]. |
 </details>
 
 <details>
 <summary><b>Right click does nothing with the blueprint in my hands.</b></summary>
 
-- Check *Options → Controls → BS Base Building → Build wheel (hold)*: another mod may use the same key.
-- Server owners can make the wheel open with a held left click instead: `BuildPlan.WheelInput` = `"lmb"`.
+- Check *Build wheel (hold)* in Options > Controls > BS Base Building. Another mod might use the same key.
+- Server owners can make the wheel open with a held left click instead: set `BuildPlan.WheelInput` to `"lmb"`.
 </details>
 
 <details>
 <summary><b>I can't upgrade a piece.</b></summary>
 
 - Doors, gates, hatches and window covers must be closed.
-- The materials must be in your inventory or hands, on the ground within 2.5 m, or on a Materials Rack within 20 m — not in a crate, barrel or car.
-- To bastion: wait 5 minutes after the piece took damage.
-- The territory must allow it (see [[Territory]]), and the server must allow that tier (`AllowPlankWalls`, `AllowMetalUpgrade`, `AllowConcreteUpgrade`).
+- The materials must be in your inventory or hands, on the ground within 2.5 m, or on a Materials Rack within 20 m. Crates, barrels and cars don't count.
+- To upgrade to bastion, wait 5 minutes after the piece took damage.
+- The territory has to allow it (see [[Territory]]), and the server has to allow that tier (`AllowPlankWalls`, `AllowMetalUpgrade` and `AllowConcreteUpgrade`).
 </details>
 
 <details>
 <summary><b>No recipe asks for nails or wire.</b></summary>
 
-That's the default: `Pieces.FreeMaterials` is `["Nail", "MetalWire"]`. Set it to `[]` to charge them again.
+That is the default. `Pieces.FreeMaterials` is `["Nail", "MetalWire"]`. Set it to `[]` to charge them again.
 </details>
 
 <details>
-<summary><b>Bullets and melee don't hurt walls.</b></summary>
+<summary><b>Bullets and melee don't damage walls.</b></summary>
 
-By design. Finished pieces only take explosives, except the weak inner face of walls and palisade sections. See [[Raiding]].
+That is on purpose. Finished pieces only take damage from explosives. The exception is the inner side of walls and palisade sections. See [[Raiding]].
 </details>
 
 <details>
 <summary><b>I can't dismantle a piece.</b></summary>
 
-- A door with a lock on it can't be dismantled: take the lock off first.
-- The territory system may not allow it. DayZ Expansion, for example, ships `DismantleOutsideTerritory` off. See [[Territory]].
+- A door with a lock can't be dismantled. Take the lock off first.
+- The territory system might not allow it. For example, DayZ Expansion has `DismantleOutsideTerritory` off by default. See [[Territory]].
 </details>
 
 <details>
 <summary><b>The hammer wheel doesn't open.</b></summary>
 
-It stays shut for 3 seconds after you get hit, and while another player with raised hands is within 5 m. A held left click still upgrades or repairs.
+It doesn't open for 3 seconds after you get hit, or while another player with raised hands is within 5 m. A held left click still upgrades or repairs.
 </details>
 
 <details>
 <summary><b>The camera stops while a wheel or the Escuadra panel is open.</b></summary>
 
-By design: the mouse moves the pointer instead. If it feels too slow or too fast, change *Blueprint sensitivity (BS)* in *Options → Controls*.
+That is on purpose. The mouse moves the pointer instead. If the pointer is too slow or too fast, change *Blueprint sensitivity (BS)* in Options > Controls.
 </details>
 
 <details>
-<summary><b>My HUD disappeared while building.</b></summary>
+<summary><b>My HUD disappears while I build.</b></summary>
 
-The vanilla status icons and the LBmaster GPS minimap hide while a build tool is in your hands; a hit shows them for 3 seconds. Server owners: `BuildHud.HideVanillaHud` and `BuildHud.HideGpsMinimap`.
+The vanilla status icons and the LBmaster GPS minimap are hidden while you hold a build tool. If you get hit, they show again for 3 seconds. Server owners can change this with `BuildHud.HideVanillaHud` and `BuildHud.HideGpsMinimap`.
 </details>
 
 <details>
-<summary><b>The arrow keys don't change my voice level while building.</b></summary>
+<summary><b>The arrow keys don't change my voice level while I build.</b></summary>
 
-While a ghost is shown, the arrows and Page Up / Page Down belong to the building controls (`FreeBuild.MuteVoiceZeroingWhileBuilding`).
+While a ghost is shown, the arrows and Page Up / Page Down are used to move the piece (`FreeBuild.MuteVoiceZeroingWhileBuilding`).
 </details>
 
 <details>
-<summary><b>Cement bags and concrete blocks never spawn.</b></summary>
+<summary><b>Cement bags and concrete blocks don't spawn.</b></summary>
 
-Add `extras/types_bs.xml` to your mission (see [[Installation]]). Or use the bastion recipe without blocks: `Pieces.ConcreteRecipe` = `"classic"`.
+Add `extras/types_bs.xml` to your mission. See [[Installation]]. You can also use the bastion recipe without blocks: set `Pieces.ConcreteRecipe` to `"classic"`.
 </details>
 
 <details>
 <summary><b>Can I build inside map buildings?</b></summary>
 
-Yes. With free placement (open by default) map buildings never block a piece. Foundations still need ground or a floor under their legs. Door Frames fit map doorways.
+Yes. With free placement, which is open by default, map buildings don't block pieces. Foundations still need ground or a floor under their legs. Door Frames fit in the doorways of map buildings.
 </details>
 
 <details>
 <summary><b>My base is decaying.</b></summary>
 
-Outside a maintained territory, pieces start to decay 72 hours after anyone last touched them. Keep your territory paid (see [[Territory]]) — inside a maintained territory nothing decays and damaged pieces slowly heal.
+Outside a maintained territory, pieces start to decay 72 hours after anyone last touched them. Keep your territory paid (see [[Territory]]). Inside a maintained territory nothing decays, and damaged pieces heal slowly.
 </details>
 
 <details>
 <summary><b>Which territory system is active?</b></summary>
 
-The server log prints a `[BS] territory:` line at start. See [[Territory]].
+When the server starts, the log shows a `[BS] territory:` line. See [[Territory]].
 </details>
 
 <details>
-<summary><b>How do I take an Expansion code lock off?</b></summary>
+<summary><b>How do I take off an Expansion code lock?</b></summary>
 
-Door open, empty hands, as a player the lock knows: hold **F** for 3 seconds (*Remove code lock*).
+Open the door, empty your hands and hold F for 3 seconds (*Remove code lock*). You have to be a player the lock knows.
 </details>
 
 <details>
 <summary><b>My teammates can't see where I'm building.</b></summary>
 
-Teammates' ghosts show only to members of the same territory, within 60 m, and only if *Teammates' ghosts (BS)* isn't set to *No* in *Options → Controls*.
+Teammates' ghosts only show to members of the same territory, within 60 m. Also check that *Teammates' ghosts (BS)* isn't set to *No* in Options > Controls.
 </details>
 
 <details>
 <summary><b>The log shows "Out of static buffer memory".</b></summary>
 
-The game's script memory is full, usually with a very large mod list. Report it on [Discord](https://discord.gg/4JSeXnkJ8C) with your mod list.
+The game ran out of script memory. This usually happens with a very long mod list. Report it on [Discord](https://discord.gg/4JSeXnkJ8C) and include your mod list.
 </details>
 
 ---

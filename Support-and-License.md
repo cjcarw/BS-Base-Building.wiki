@@ -2,8 +2,8 @@
 
 ## 🛟 Support
 
-- **Bug reports & suggestions:** [Discord](https://discord.gg/4JSeXnkJ8C) — every report helps make the mod better.
-- When reporting a bug, include your server's `script_*.log` (the lines starting with `[BS]`). Turning on `EnableDebugLog` first gives more detail.
+- Send bug reports and suggestions on [Discord](https://discord.gg/4JSeXnkJ8C).
+- When you report a bug, include your server's `script_*.log`, the lines that start with `[BS]`. If you can, turn on `EnableDebugLog` first to get more detail.
 - Created by **cjcarw**.
 
 <div align="center">

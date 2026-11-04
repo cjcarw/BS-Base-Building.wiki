@@ -6,69 +6,69 @@
 
 | Piece | Goes in | Notes |
 |---|---|---|
-| Door · Door (right-hinged) | Doorway wall · Narrow doorway wall · Door Frame | With a peephole you open from inside. |
-| Double gate | Gateway wall · Double Door Frame | |
+| Door, Door (right-hinged) | Doorway wall, Narrow doorway wall, Door Frame | Has a peephole that you open from inside. |
+| Double gate | Gateway wall, Double Door Frame | |
 | Roll-up garage door | Gateway wall | The slats roll up. Aim anywhere in the opening to open it. |
-| Hatch with ladder · Compact hatch with ladder | Floor with hatch · Triangle floor with hatch | A folding ladder you can climb. It won't close with someone on it. |
-| Roof hatch · Hatch cover | The same openings | Other lids; the cover is a plain lid without a ladder. |
-| Hangar door | Hangar wall | Folds inwards, with a wicket door and a peephole. It won't close on a vehicle standing where the leaves fold. |
-| Compound gate | Palisade | Two leaves, a wicket door with a peephole, one lock for all of it. |
-| Lifting gate | Palisade | Lifts 3.5 m. Aim anywhere in the gateway to open it. |
+| Hatch with ladder, Compact hatch with ladder | Floor with hatch, Triangle floor with hatch | The ladder folds down and you can climb it. It doesn't close while someone is on it. |
+| Roof hatch, Hatch cover | The same openings | Other lids. The cover has no ladder. |
+| Hangar door | Hangar wall | Folds inwards and has a wicket door with a peephole. It doesn't close on a vehicle that stands where the leaves fold. |
+| Compound gate | Palisade | Two leaves and a wicket door with a peephole. One lock for all of it. |
+| Lifting gate | Palisade | Goes up 3.5 m. Aim anywhere in the gateway to open it. |
 | Fence gate | Mesh fence | |
-| Fake wall · Fake floor | — | A hidden panel; only the owner and their territory members can open it. No lock. |
+| Fake wall, Fake floor | | A hidden panel. Only the owner and their territory members can open it. It can't take a lock. |
 
-- While placing, **R** chooses which way a door opens. Later, *Reverse door swing* with a hammer (owner, door closed).
-- Doors must be closed to be upgraded, rotated or painted.
-- Window covers that open (shutters, sliding steel shutters, louvred shutters) work like doors.
-- Door Frames are free-standing: put one in the doorway of a map building, or anywhere, and fit a door in it.
+- When you place a door, R chooses the side it opens to. Later you can change it with a hammer (*Reverse door swing*). The door must be closed and you must be the owner.
+- Doors must be closed to upgrade, rotate or paint them.
+- Window covers that open, like shutters, sliding steel shutters and louvred shutters, work like doors.
+- Door Frames stand on their own. Put one in the doorway of a map building, or anywhere, and add a door.
 
-![Compound gate with wicket door](images/compound-gate.jpg)
+![Compound gate with a wicket door](images/compound-gate.jpg)
 
 ### 🚁 Hangar roofs and railings
 
 | Piece | How it works |
 |---|---|
-| Helicopter hangar | A telescopic roof opens over the whole hall. Open and close it from the lever inside. Opened, it takes 29 m: leave 3 m free on each side. |
-| Roof hatch 3 × 3 · Roof hatch 4 × 4 | The same opening roof, on the walls of a room of 3 × 3 or 4 × 4 cells (all four sides need walls). Aim at it to open or close it. |
-| Folding railing | *Raise railing* / *Lower railing*. |
+| Helicopter hangar | The roof opens over the whole hall. Open and close it with the lever inside. When it is open it is 29 m wide, so leave 3 m free on each side. |
+| Roof hatch 3 × 3, Roof hatch 4 × 4 | The same opening roof, on the walls of a room of 3 × 3 or 4 × 4 cells. All four sides need walls. Aim at it to open or close it. |
+| Folding railing | *Raise railing* and *Lower railing*. |
 
 ---
 
 ## 🔐 Code locks
 
-**One lock per door.** These pieces take a code lock: doors, gates, the garage door, hatches, compound and lifting gates, the hangar door (on its wicket), the fence gate, and the window covers that open (shutters and sliding steel shutters).
+Each door takes one lock. These pieces take a code lock: doors, gates, the garage door, hatches, the compound and lifting gates, the hangar door (on its wicket), the fence gate, and the window covers that open (shutters and sliding steel shutters).
 
-Louvred shutters, glass, grilles, embrasure plates, nailed boards, the hangar roof, the roof hatches 3 × 3 and 4 × 4 and the fake wall and floor take none.
+These pieces don't take one: louvred shutters, glass, grilles, embrasure plates, nailed boards, the hangar roof, the roof hatches 3 × 3 and 4 × 4, and the fake wall and floor.
 
 ### Vanilla code lock (DayZ 1.30)
 
-| To | Do |
+| To | Do this |
 |---|---|
-| Fit it | Code lock in your hands, look at the **closed** door: *Place*. You need the right to build there. |
-| Set the code | *Set PIN* on the closed door. |
-| Open | *Open*. If you've entered the right code on this door before, it opens straight away. If not, the keypad appears: the right code opens the door and remembers you. |
+| Put it on | Hold the code lock and look at the closed door. Choose *Place*. You need permission to build there. |
+| Set the code | *Set PIN*, with the door closed. |
+| Open | *Open*. If you already entered the right code on this door, it opens. If not, the keypad appears. With the right code the door opens and remembers you. |
 | Lock | Closing the door locks it. With a code set, it is always locked. |
-| Change or remove it | Door open: *Reset PIN* (only players it knows), then *Take into hands* with empty hands. |
+| Change it or take it off | With the door open, *Reset PIN* (only players it remembers). Then *Take into hands* with empty hands. |
 
-- The code is asked on **both sides** of the door; only players it knows open straight away.
-- Upgrading the door keeps the lock, its code and the players it knows.
-- A locked door can't be dismantled. Raid it: when its hinges break, the door falls open and the lock drops (its code is erased).
+- The code is asked on both sides of the door. Only players it remembers open without the code.
+- Upgrading the door keeps the lock, its code and the players it remembers.
+- A locked door can't be dismantled. When its hinges break, the door falls open and the lock drops. Its code is erased.
 
 ### Expansion code lock (optional bridge)
 
-Needs DayZ Expansion plus `@BS_BaseBuilding_Expansion` on the server and the clients (see [[Installation]]).
+You need DayZ Expansion and `@BS_BaseBuilding_Expansion` on the server and on the clients. See [[Installation]].
 
-| To | Do |
+| To | Do this |
 |---|---|
-| Fit it | Expansion code lock in your hands, door **open**: Expansion's attach action. You need the right to build there. |
+| Put it on | Hold the Expansion code lock, open the door and use Expansion's attach action. You need permission to build there. |
 | Set the code | *Set code*. |
-| Open | *Open*. Known players open straight away; anyone else gets Expansion's keypad. Closed = locked, open = unlocked. |
-| Change the code | *Change code*, with the door open (known players). |
-| Remove it | Door open, empty hands, a known player: hold **F** for 3 seconds (*Remove code lock*). |
+| Open | *Open*. Players it knows open it directly. Other players get Expansion's keypad. A closed door is locked, an open door is unlocked. |
+| Change the code | *Change code*, with the door open. Only players it knows. |
+| Take it off | With the door open and empty hands, a player it knows holds F for 3 seconds (*Remove code lock*). |
 
-- Expansion's own *Unlock*, *Enter code* and *Close & lock* don't show on BS doors: *Open* does it all.
-- Upgrading the door keeps the code and the known players.
+- Expansion's *Unlock*, *Enter code* and *Close & lock* don't show on BS doors. *Open* does all of it.
+- Upgrading the door keeps the code and the players it knows.
 - The code is asked on both sides of the door.
 
 > [!TIP]
-> Next: [[Paint Roller and Signs]] — make the place your own.
+> Next: [[Paint Roller and Signs]].

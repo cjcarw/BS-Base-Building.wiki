@@ -5,93 +5,95 @@
 | Tool | Upgrade | Repair | Rotate | Dismantle | Hammer wheel |
 |---|:---:|:---:|:---:|:---:|:---:|
 | Hammer | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Hatchet · Wood axe · Firefighter axe | ✅ | ✅ | ✅ | ✅ | — |
-| Sledgehammer | ✅ | ✅ | ✅ | ✅ | — |
-| Crowbar | — | — | — | ✅ | — |
+| Hatchet, Wood axe, Firefighter axe | ✅ | ✅ | ✅ | ✅ | |
+| Sledgehammer | ✅ | ✅ | ✅ | ✅ | |
+| Crowbar | | | | ✅ | |
 
-- **Hold left click** on a piece for the best job: upgrade it, or repair it if it is damaged or already at its top tier.
-- With the **hammer**, hold **right click** for the wheel: *Upgrade*, *Repair*, *Rotate*, *Dismantle*, and *Undo* or *Switch to …* when they apply. With the other tools, pick the job from the normal action list.
-- You can work on a piece up to **5 m** away (measured to the piece itself, not to its centre).
-- Axes and hatchets don't wear out when building. The hammer, sledgehammer and crowbar wear like in vanilla.
+- Hold left click on a piece to do the main job. It upgrades the piece, or repairs it if it is damaged or already at its last tier.
+- With the hammer, hold right click for the hammer wheel. With the other tools, choose the job in the normal action list.
+- You can work on a piece up to 5 m away. The distance is measured to the piece itself, not to its centre.
+- Axes and hatchets don't wear out when you build. The hammer, sledgehammer and crowbar wear out like in vanilla.
 
 ---
 
 ## ⬆️ Upgrade
 
-- Takes **4 seconds** (12 seconds to bastion).
-- Materials come from your inventory and hands, the ground within 2.5 m and **Materials Racks** within 20 m. Crates, barrels and cars don't count. See [[Materials and the Materials Rack]].
-- The frame costs half; the other half is added to the next upgrade.
-- Doors, gates, hatches and window covers must be **closed** and still.
-- **To bastion:** not within 5 minutes after the piece took damage, and it keeps its health % (every other upgrade comes out at full health).
-- A code lock stays on the door with its code and the players it knows.
-- An armored door can go to **bastion** or **reinforced**: the hammer wheel offers both; the held click takes the server's default (`Pieces.DefaultT3DoorStyle`).
+- It takes 4 seconds. Upgrading to bastion takes 12 seconds.
+- Materials can be in your inventory, in your hands, on the ground within 2.5 m or on a Materials Rack within 20 m. Materials in crates, barrels or cars don't count. See [[Materials and the Materials Rack]].
+- The frame costs half. The other half is added to the next tier.
+- Doors, gates, hatches and window covers must be closed.
+- You can't upgrade a piece to bastion for 5 minutes after it took damage. When it becomes bastion it keeps its health %. Other upgrades give the piece full health.
+- A code lock stays on the door, with its code and the players it remembers.
+- An armored door can become bastion or reinforced. The hammer wheel shows both. A held click uses the server's default (`Pieces.DefaultT3DoorStyle`).
 
 ## 🩹 Repair
 
-- Each repair restores **25 %** of the piece's max health.
-- It costs half the cost of the piece's tier, scaled by the health it restores. Bastion pieces cost a small fixed amount per repair instead.
+- Each repair gives back 25 % of the piece's maximum health.
+- It costs half of the cost of the piece's tier, depending on how much health it gives back. Bastion pieces have a small fixed cost per repair.
 - A repair also fixes broken door hinges.
 
 ## ↩️ Undo
 
-Right after you place or upgrade something, you can **undo** it within **60 seconds** — if it wasn't damaged — and get back **everything** you paid for that step. It takes 2 seconds and needs the right to dismantle there.
+After you place or upgrade something, you have 60 seconds to undo it, as long as it wasn't damaged. You get back everything you paid for that step. It takes 2 seconds, and you need permission to dismantle there.
 
 ## 🔧 Dismantle
 
-- Gives back **50 %** of what all its tiers cost (rounded down), dropped on the ground. Cement bags never come back.
-- A door with a lock on it can't be dismantled.
-- Pieces resting on it stay where they are. Doors and window covers mounted in it come down with it.
+- You get back 50 % of what all its tiers cost, rounded down. The materials drop on the ground. Cement bags are never given back.
+- A door with a lock can't be dismantled.
+- Pieces that rest on it stay where they are. Doors and window covers mounted in it come down with it.
 - A Materials Rack drops everything stored in it.
-- Who may dismantle where depends on the territory system: see [[Territory]].
+- Who can dismantle depends on the territory. See [[Territory]].
 
 ## 🔄 Rotate
 
-- Built walls, gables and railings turn **180°** in place, so their weak face goes to the other side.
-- Doors and gates swap their opening side (*Reverse door swing*). While placing, **R** does the same.
-- Only the **owner** (or a member of their territory), and not within **5 minutes** after the piece took damage.
-- Doors must be closed, with the lock not engaged. The turn is refused if something is in the way, if stairs rest on the piece or if a wall walk is mounted on it.
+- Built walls, gables and railings turn 180° in place. Their inner side moves to the other side.
+- Doors and gates can change the side they open to (*Reverse door swing*). When you place a door, R does the same.
+- Only the owner, or a member of the owner's territory, can rotate.
+- You can't rotate a piece for 5 minutes after it took damage.
+- Doors must be closed, and the lock can't be engaged.
+- The rotation doesn't happen if something is in the way, if stairs rest on the piece or if a wall walk is mounted on it.
 
 ## 🎨 Switch style
 
-A closed **bastion** door can become **reinforced** and back, for free, in 3 seconds: hammer wheel → *Switch to …*. Owner or territory members.
+A closed bastion door can switch to reinforced and back. It is free and takes 3 seconds. Use the hammer wheel (*Switch to …*). The owner and the territory members can do it.
 
 ---
 
 ## ⏳ Decay
 
-Outside a maintained territory, a piece that nobody touches for **72 hours** starts losing health (checked every 30 minutes):
+Outside a maintained territory, a piece that nobody touches for 72 hours starts to lose health. Decay is checked every 30 minutes.
 
-| Tier | Health lost per hour | From full health to nothing |
+| Tier | Health lost per hour | From full health to zero |
 |---|---|---|
 | Frame | 2 % | about 2 days |
-| Wood: floors, foundations, roofs and the rest | 1 % | about 4 days |
-| Wood: plank walls and gables | 1.5 % | about 3 days |
+| Wood (floors, foundations, roofs and the rest) | 1 % | about 4 days |
+| Wood (plank walls and gables) | 1.5 % | about 3 days |
 | Armored | 0.67 % | about 6 days |
 | Bastion | 0.45 % | about 9 days |
 
-Pieces inside a **maintained territory** don't decay. See [[Territory]].
+Pieces inside a maintained territory don't decay. See [[Territory]].
 
 ## 💚 Healing
 
-Inside a **maintained territory**, a damaged piece heals **5 %** of its max health per hour once it has gone **60 minutes** without taking damage. After a server restart the wait starts again. Broken hinges still need a repair.
+Inside a maintained territory, a damaged piece heals 5 % of its maximum health per hour. It starts after 60 minutes without damage. After a server restart the wait starts again. Broken hinges still need a repair.
 
-Server settings, in `<profile>/BS_BaseBuilding/bs_healing.json` (re-read every 5 minutes):
+Server settings are in `<profile>/BS_BaseBuilding/bs_healing.json`. The file is read again every 5 minutes.
 
 | Key | Default | What it does |
 |---|---|---|
 | `Enabled` | `1` | Turns healing on or off. |
-| `PercentPerHour` | `5` | Health healed per hour, in % of max health. |
+| `PercentPerHour` | `5` | Health healed per hour, in % of maximum health. |
 | `DelayMinutes` | `60` | Minutes without damage before healing starts. |
 
 ## 💨 When a piece is destroyed
 
-- It disappears at once, with dust, splinters, sparks or rubble.
-- Half the time it drops 30 % of its materials (`Raid.DebrisChance`, `Raid.DebrisFraction`).
-- Doors and window covers mounted in it fall with it. Pieces resting on it stay.
+- It disappears right away, with dust, splinters, sparks or rubble.
+- Half of the time it drops 30 % of its materials (`Raid.DebrisChance` and `Raid.DebrisFraction`).
+- Doors and window covers mounted in it fall with it. Pieces that rest on it stay.
 
 ## 📐 Corner posts
 
-Corner posts appear by themselves where finished walls meet, take the walls' tier and update when a wall is upgraded, turned, dismantled or destroyed. Turn them off with `Pieces.EnableAutoCornerPosts`.
+Corner posts appear on their own where finished walls meet. They take the tier of the walls and change when a wall is upgraded, rotated, dismantled or destroyed. You can turn them off with `Pieces.EnableAutoCornerPosts`.
 
 > [!TIP]
-> Next: [[Materials and the Materials Rack]] — what each step costs and where materials can come from.
+> Next: [[Materials and the Materials Rack]].
