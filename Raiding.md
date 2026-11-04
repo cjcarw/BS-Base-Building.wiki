@@ -7,7 +7,8 @@
 - Bullets and melee don't damage finished pieces (the wood tier and up). The exception is the inner side of walls and palisade sections.
 - Doors, windows, floors, roofs and the other pieces only take damage from explosives.
 - Frames and blueprints take normal damage.
-- Explosives damage every tier. That includes vanilla explosives and the mod's own charges.
+- Explosives bring pieces down: the mod's charges, and the vanilla Plastic Explosive, which counts as a heavy charge.
+- By default, grenades, mines and other explosions don't damage finished pieces.
 
 The health of each piece and tier is in [[Pieces and Tiers]].
 
@@ -23,10 +24,10 @@ The health of each piece and tier is in [[Pieces and Tiers]].
 
 ## 🧨 Raid charges
 
-| Charge | Damage (default) | Made from |
-|---|---|---|
-| Homemade Explosive | 750 | Primed Charge and Burner Phone |
-| Heavy Charge | 1 300 | Overpacked Charge and C4 Stick |
+| Charge | Made from |
+|---|---|
+| Homemade Explosive | Primed Charge and Burner Phone |
+| Heavy Charge | Overpacked Charge and C4 Stick |
 
 ### Crafting
 
@@ -55,27 +56,29 @@ The health of each piece and tier is in [[Pieces and Tiers]].
 
 ### How many charges
 
-With the default config, on a piece at full health. Outside and inside are the two sides of a wall.
+Each piece takes a set number of charges, whatever its health. These are the default numbers, from the strong side of the piece:
 
-| Target | Heavy Charge (outside / inside) | Homemade Explosive (outside / inside) |
+| Tier | Most pieces (homemade / heavy) | Doors, hatches and windows (homemade / heavy) |
 |---|---|---|
-| Plank wall (1 500) | 2 / 1 | 2 / 2 |
-| Armored wall (5 000) | 4 / 4 | 7 / 6 |
-| Bastion wall (9 000) | 7 / 6 | 12 / 10 |
-| Wooden door, on a hinge (1 250) | 1 | 2 |
-| Armored door, on a hinge (2 500) | 2 | 3 |
-| Bastion door, on a hinge (4 500) | 3 | 5 |
+| Frame | 1 / 1 | 1 / 1 |
+| Planks | 3 / 2 | |
+| Logs | 4 / 2 | 2 / 1 |
+| Armored | 8 / 4 | 4 / 2 |
+| Bastion | 12 / 6 | 6 / 3 |
 
-Doors need fewer charges than walls.
+- Gates, the compound, fake walls and the other pieces use the first column.
+- From the inner side of walls and on door hinges, fewer charges can be enough.
+- A damaged piece needs fewer charges.
+- The Rules tab of the Build view shows the numbers your server uses.
 
 > [!NOTE]
-> Server owners can change the charges in the `RaidCharges` section: damage, countdown, the highest tier a charge works on (`MaxTier`), doors only (`DoorsOnly`), damage to nearby pieces (`Radius`), defuse tools and time, gunpowder per step and crafting time. The `Raid` section changes the damage per tier and the multipliers for hinges and the inner side. See [[Configuration Reference]].
+> Server owners set these numbers in the `Charges` section of `bs_raid.json`, per tier, per kind of piece or per class. It also sets what other explosives do and which charges from other mods count. See [[Limits and Raid Rules]]. The countdown, the highest tier a charge works on, doors only, the defuse tools and time, the gunpowder per step and the crafting time are in the `RaidCharges` section of [[Configuration Reference]].
 
 ---
 
 ## ⏰ Raid hours
 
-Server owners can allow raids only on some days and at some hours, with `bs_raid_schedule.json`. Outside those hours, finished pieces take no damage from players and charges can't be planted. See [[Limits and Raid Hours]].
+Server owners can allow raids only on some days and at some hours, in the `Schedule` section of `bs_raid.json`. Outside those hours, finished pieces take no damage from players and charges can't be planted. See [[Limits and Raid Rules]].
 
 ## 🔔 Raid alerts
 

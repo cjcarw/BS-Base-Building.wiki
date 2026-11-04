@@ -241,6 +241,8 @@ Keys marked *Legacy* are still read, so older files load, but they don't do anyt
 | `DebrisChance` | `0.5` | Chance that a destroyed piece drops anything. |
 | `BlockVehicleExitThroughWalls` | `1` | Nobody can get out of a vehicle through a wall. |
 
+With the charge table of `bs_raid.json` on, which is the default, the tier multipliers above don't apply to charges, because the table already sets how many charges each tier takes. The hinge and inner side multipliers still apply. See [[Limits and Raid Rules]].
+
 ## Decay
 
 | Key | Default | Description |
@@ -355,8 +357,8 @@ See [[Raiding]].
 | Key | Default | Description |
 |---|---|---|
 | `Enabled` | `1` | The mod's raid charges: crafting, planting and damage. With `0`, none of it. |
-| `HomemadeDamage` | `750.0` | Damage of a Homemade Explosive, before the hinge, side and tier multipliers in `Raid`. |
-| `HeavyDamage` | `1300.0` | Damage of a Heavy Charge. |
+| `HomemadeDamage` | `750.0` | Damage of a Homemade Explosive when the charge table of `bs_raid.json` is off, before the multipliers in `Raid`. |
+| `HeavyDamage` | `1300.0` | Damage of a Heavy Charge when the charge table is off. |
 | `ArmSeconds` | `60.0` | Countdown of a planted charge (s). |
 | `MaxTier` | `4` | Highest tier a charge works on. `1` frame, `2` wood, `3` armored, `4` bastion. |
 | `DoorsOnly` | `0` | Charges can only be planted on doors, gates, hatches, shutters and windows. |
@@ -375,7 +377,7 @@ See [[Raiding]].
 | `bs_finishes.json`, `bs_finishes_unlocks.json` | [[Paint Roller and Signs]] |
 | `bs_signs.json` | [[Paint Roller and Signs]] |
 | `bs_healing.json` | [[Upgrade Repair and Dismantle]] |
-| `bs_limits.json`, `bs_raid_schedule.json` | [[Limits and Raid Hours]] |
+| `bs_limits.json`, `bs_raid.json` | [[Limits and Raid Rules]] |
 
 > [!TIP]
 > Something isn't working? See [[FAQ and Troubleshooting]].

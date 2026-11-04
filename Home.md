@@ -59,7 +59,7 @@ Every piece starts as a blueprint. Upgrade it with a hammer to a frame, then woo
 ### ⚔️ Systems
 - [[Territory]]
 - [[Raiding]]
-- [[Limits and Raid Hours]]
+- [[Limits and Raid Rules]]
 - [[Doors and Code Locks]]
 - [[Paint Roller and Signs]]
 - [[Admin Hammer]]
@@ -89,7 +89,7 @@ Every piece starts as a blueprint. Upgrade it with a hammer to a frame, then woo
 | 🔨 **Blueprint and hammer** | One wheel to choose pieces and another to upgrade, repair, rotate and dismantle. You can place a row of walls or an area of floors at once. |
 | 🏴 **Territory** | Works with DayZ Expansion territories, LBmaster plotpoles and the vanilla flag. It also has its own command cabinet, with upkeep and members. |
 | 💥 **Raiding** | Bullets and melee don't damage finished pieces. Raid with the mod's charges. Hinges and the inner side of walls are weak points. |
-| 🔐 **Code locks** | Works with the vanilla 1.30 code lock. With an optional bridge, also with Expansion's code lock. |
+| 🔐 **Code locks** | Works with the vanilla 1.30 code lock. With optional bridges, also with Expansion's and Wardog's code locks. |
 | 🎨 **Paint roller and signs** | Paint the inside of your base and draw your own signs and murals. |
 | 📦 **Materials Rack** | A rack to store materials. Racks close to you pay for your building. |
 | 🌍 **13 languages** | All texts are in the 13 languages of DayZ. |

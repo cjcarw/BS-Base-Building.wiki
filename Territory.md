@@ -8,7 +8,7 @@ The mod uses a territory system to decide who can build where, which pieces deca
 - The default is `"auto"`. It uses DayZ Expansion or LBmaster if you have them. Without them it uses the vanilla flag, only for upkeep.
 - For protection without another mod, set `"bs"`. That is the mod's own territory, with the command cabinet.
 - Players don't need to change anything. The game follows the server.
-- Server owners can also limit how many pieces a territory or a player can build, and set raid hours. See [[Limits and Raid Hours]].
+- Server owners can also limit how many pieces a territory or a player can build, and set raid hours. See [[Limits and Raid Rules]].
 
 ## 🧭 What a territory decides
 
@@ -170,7 +170,7 @@ Outside the radius:
 
 ### Members and invitations
 
-Open the Build view (Numpad 7) and go to the Territory tab. With `"bs"` it has the Summary, Members and Rules tabs, plus an Admin tab for server admins. With other systems it only has Rules (see [[Limits and Raid Hours]]).
+Open the Build view (Numpad 7) and go to the Territory tab. With `"bs"` it has the Summary, Members and Rules tabs, plus an Admin tab for server admins. With other systems it only has Rules (see [[Limits and Raid Rules]]).
 
 - **Summary:** owner, your role, level and radius, whether it is maintained, days left, the fund, the daily cost, which items pay, and the raid history, newest first. If you have an invitation, it shows at the top with *Accept* and *Decline*. Players who aren't members only see the level, the radius and the owner.
 - **Members:** the list of members, with a dot for the ones online, and the buttons your role allows: *Kick*, *Make admin* or *Make member*, *Hand over* and *Leave territory*. With *Hand over*, the new owner gets the territory and the old owner stays as admin. *Kick*, *Hand over* and *Leave* ask you to click twice.

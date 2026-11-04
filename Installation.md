@@ -10,6 +10,7 @@ These mods are optional. The mod detects them on its own:
 | Mod | What it adds |
 |---|---|
 | 🔐 DayZ Expansion (BaseBuilding) | With the bridge `@BS_BaseBuilding_Expansion`, BS doors and windows can use Expansion's code lock. Expansion territories work without the bridge. |
+| 🔐 CodeLock by RoomService & Wardog | With the bridge `@BS_BaseBuilding_Wardog`, BS doors and windows can use Wardog's code lock. |
 | 🏴 DayZ Expansion, or LBmaster Advanced Groups with the Plotpole DLC | Can be used as the territory system. See [[Territory]]. |
 | 🗺️ LBmaster Groups | Its no-build zones are respected, and its GPS minimap is hidden while you build. |
 
@@ -31,8 +32,14 @@ With DayZ Expansion and its code lock, keep your Expansion mods as they are and 
 -mod=<your Expansion mods>;@BS_BaseBuilding;@BS_BaseBuilding_Expansion
 ```
 
+With Wardog's CodeLock mod, add its bridge the same way:
+
+```
+-mod=<your CodeLock mod>;@BS_BaseBuilding;@BS_BaseBuilding_Wardog
+```
+
 > [!IMPORTANT]
-> There is no server-only PBO. `BS_BaseBuilding.pbo` has the client part and the server part, so it goes in `-mod`, not in `-servermod`. The Expansion bridge also goes in `-mod`, on the server and on the clients.
+> There is no server-only PBO. `BS_BaseBuilding.pbo` has the client part and the server part, so it goes in `-mod`, not in `-servermod`. The bridges also go in `-mod`, on the server and on the clients. Each bridge only loads if its mod is loaded too.
 
 ### 2. Keys
 
@@ -71,8 +78,8 @@ Start the server once. It creates the folder `<profile>/BS_BaseBuilding/`. `<pro
 | `bs_finishes_unlocks.json` | Which players unlocked which finishes. |
 | `bs_signs.json` | Sign settings. The drawings are saved in the `signs/` folder. |
 | `bs_healing.json` | Healing of pieces in maintained territories. See [[Upgrade Repair and Dismantle]]. |
-| `bs_limits.json` | Building limits per territory and per player. See [[Limits and Raid Hours]]. |
-| `bs_raid_schedule.json` | Raid hours. See [[Limits and Raid Hours]]. |
+| `bs_limits.json` | Building limits per territory and per player, and vanilla building. See [[Limits and Raid Rules]]. |
+| `bs_raid.json` | Raid hours, and how many charges each piece takes. See [[Limits and Raid Rules]]. |
 | `blueprints.json` | Blueprint marks that haven't been built yet. |
 | `territories/` | Only with the mod's own territory. One file per command cabinet. See [[Territory]]. |
 | `bs_secret.json` | A random value the server uses to hide player ids in the data it sends to clients. Don't share it. |

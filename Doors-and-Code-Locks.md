@@ -70,5 +70,21 @@ You need DayZ Expansion and `@BS_BaseBuilding_Expansion` on the server and on th
 - Upgrading the door keeps the code and the players it knows.
 - The code is asked on both sides of the door.
 
+### Wardog code lock (optional bridge)
+
+You need the CodeLock mod by RoomService & Wardog and `@BS_BaseBuilding_Wardog` on the server and on the clients. See [[Installation]]. It works like on Wardog's fences, with its own menus.
+
+| To | Do this |
+|---|---|
+| Put it on | Hold the code lock, look at the door and choose *Attach*. Then choose the passcode in its menu. The door can be open or closed. You need permission to build there. |
+| Set the passcode | *Set passcode*, if the lock doesn't have one yet. |
+| Open | The owner and the guests choose *Open locked door*, without the passcode. Other players choose *Enter passcode*. With the right passcode the door opens, and the player becomes a guest, or the owner if the lock had none. |
+| Manage it | With the door closed, hold F. The owner gets *Manage lock*: enter, change the passcode or remove the lock. On a locked lock without an owner, *Claim ownership* with the passcode. |
+
+- Changing the passcode removes the guests, like in Wardog's mod.
+- Upgrading the door keeps the passcode, the owner and the guests.
+- When the piece is destroyed or dismantled, the lock drops and its passcode, owner and guests are erased.
+- Wardog's admin menu and saw don't work on BS doors. Raid the door as usual.
+
 > [!TIP]
 > Next: [[Paint Roller and Signs]].

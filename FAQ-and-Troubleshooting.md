@@ -106,13 +106,25 @@ Outside a maintained territory, pieces start to decay 72 hours after anyone last
 <details>
 <summary><b>The ghost says I reached a limit.</b></summary>
 
-The server limits how many pieces a territory or a player can build, for example *Territory limit: Doors (20/20)*. You can see the limits in the Build view (Numpad 7), in the Rules tab of the Territory tab. Server owners set them in `bs_limits.json`. See [[Limits and Raid Hours]].
+The server limits how many pieces a territory or a player can build, for example *Territory limit: Doors (20/20)*. You can see the limits in the Build view (Numpad 7), in the Rules tab of the Territory tab. Server owners set them in `bs_limits.json`. See [[Limits and Raid Rules]].
 </details>
 
 <details>
 <summary><b>I can't plant a charge: "Outside raid hours".</b></summary>
 
-The server only allows raids at certain times. The message shows when raids open. Server owners set the hours in `bs_raid_schedule.json`. See [[Limits and Raid Hours]].
+The server only allows raids at certain times. The message shows when raids open. Server owners set the hours in the `Schedule` section of `bs_raid.json`. See [[Limits and Raid Rules]].
+</details>
+
+<details>
+<summary><b>Grenades don't damage my walls.</b></summary>
+
+By default, grenades, mines and other explosions don't damage finished pieces. Use the mod's charges or the vanilla Plastic Explosive. Server owners can change this with `OtherExplosives` in `bs_raid.json`. See [[Limits and Raid Rules]].
+</details>
+
+<details>
+<summary><b>How many charges does a wall take?</b></summary>
+
+By default a plank wall takes 3 homemade explosives or 2 heavy charges, an armored wall 8 or 4, and a bastion wall 12 or 6. Doors, hatches and windows take half. The Rules tab of the Build view shows the numbers your server uses. See [[Raiding]].
 </details>
 
 <details>

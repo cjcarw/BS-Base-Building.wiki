@@ -15,7 +15,7 @@
 **⚔️ Systems**
 - [[Territory]]
 - [[Raiding]]
-- [[Limits and Raid Hours]]
+- [[Limits and Raid Rules]]
 - [[Doors and Code Locks]]
 - [[Paint Roller and Signs]]
 - [[Admin Hammer]]
