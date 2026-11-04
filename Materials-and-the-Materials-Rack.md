@@ -16,7 +16,7 @@
 - Materials count when they are in your **inventory or hands**, on the **ground within 2.5 m**, or on a **Materials Rack within 20 m**. Crates, barrels and cars don't count.
 - To charge nails and wire again, set `Pieces.FreeMaterials` to `[]`.
 - With `Pieces.ConcreteRecipe` = `"classic"` the bastion tier needs no concrete blocks: cement bags, metal sheets and wire instead.
-- `CostOverrides` replaces the cost of any class (see [[Configuration Reference]]).
+- `CostOverrides` replaces the cost of any class: see the [example](Configuration-Reference#costoverrides-example).
 
 ## 💰 Costs
 

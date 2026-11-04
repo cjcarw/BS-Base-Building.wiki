@@ -55,6 +55,38 @@ Keys marked *legacy* are still read, so older files load, but they do nothing in
 | `DisabledPieces` | `[]` | Pieces that can't be built, by piece id — the middle part of the class name, `BSBB_`**`WALL4`**`_T1`. Example: `["WATCHTOWER", "FAKEWALL"]`. |
 | `CostOverrides` | `[]` | Replace the cost of any class: `{"ClassName": "BSBB_WALL4_T2", "Materials": [{"ClassName": "MetalPlate", "Amount": 6}]}`. |
 
+### CostOverrides example
+
+```json
+"CostOverrides": [
+    {
+        "ClassName": "BSBB_WALL4_T2",
+        "Materials": [
+            { "ClassName": "MetalPlate", "Amount": 6 },
+            { "ClassName": "Nail", "Amount": 20 }
+        ]
+    },
+    {
+        "ClassName": "BSBB_FOUND4_T1",
+        "Materials": [
+            { "ClassName": "WoodenLog", "Amount": 2 },
+            { "ClassName": "WoodenPlank", "Amount": 10 }
+        ]
+    },
+    {
+        "ClassName": "BSBB_SIGNS_T1",
+        "Materials": []
+    }
+]
+```
+
+- `ClassName` is the tier you upgrade **to**: `BSBB_WALL4_T2` is the cost of armoring a wall, `BSBB_FOUND4_T1` the cost of turning a foundation frame into logs. It must match exactly. All class names: [[Piece Reference]].
+- The list replaces that step's whole recipe. Any item class works, vanilla or from another mod.
+- `"Materials": []` makes the step free (the sign above).
+- Nails and wire are still left out while they are in `Pieces.FreeMaterials`.
+- It also changes the repairs of that tier (bastion pieces keep their fixed repair cost), the dismantle refund, undo and debris. It wins over `Pieces.ConcreteRecipe`.
+- Players see the new costs in the game: the server sends them.
+
 ## Placement
 
 | Key | Default | Description |
