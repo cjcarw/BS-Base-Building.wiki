@@ -119,7 +119,7 @@ Use `"revoke"` as the action to take a finish away.
 
 ## 🪧 Signs
 
-![A wall mural with a drawing](images/sign-mural.jpg)
+![A Keep Out mural painted with the brush on a plank house](images/sign-mural.jpg)
 
 | Sign | Size | Where |
 |---|---|---|

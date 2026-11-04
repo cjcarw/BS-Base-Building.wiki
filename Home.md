@@ -12,7 +12,7 @@
 ![Languages](https://img.shields.io/badge/Languages-13-8a2be2?style=for-the-badge)
 [![Discord](https://img.shields.io/badge/Discord-Join-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/4JSeXnkJ8C)
 
-![A two-storey log building with the ghost of a new wall](images/hero-banner.jpg)
+![A two-storey plank house with a frame extension and the chalk ghost of its next wall](images/hero-banner.jpg)
 
 </div>
 

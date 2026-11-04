@@ -1,6 +1,6 @@
 # 💥 Raiding
 
-![A bastion wall with concrete panels and olive steel plates](images/bastion-wall.jpg)
+![A bastion bunker with board-formed concrete walls, a steel door, loopholes and an embrasure plate](images/bastion-wall.jpg)
 
 ## 🛡️ What damages a piece
 

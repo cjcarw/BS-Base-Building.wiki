@@ -1,6 +1,6 @@
 # 🚪 Doors and Code Locks
 
-![Doors and gates in log walls](images/doors.jpg)
+![A door, a double gate and a roll-up garage door in plank walls, then an armored door and a reinforced bastion door](images/doors.jpg)
 
 ## 🚪 Doors, gates and hatches
 
@@ -22,7 +22,7 @@
 - Window covers that open, like shutters, sliding steel shutters and louvred shutters, work like doors.
 - Door Frames stand on their own. Put one in the doorway of a map building, or anywhere, and add a door.
 
-![Compound gate with a wicket door](images/compound-gate.jpg)
+![A compound gate with its wicket door open](images/compound-gate.jpg)
 
 ### 🚁 Hangar roofs and railings
 

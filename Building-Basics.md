@@ -1,6 +1,6 @@
 # 🔨 Building Basics
 
-![A log house with the ghost of a roof piece](images/building-ghost.jpg)
+![A plank house with the chalk ghost of a flat roof piece](images/building-ghost.jpg)
 
 You need two things:
 

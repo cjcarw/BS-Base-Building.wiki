@@ -39,10 +39,10 @@ Some recipes include nails and wire, but they are free by default.
 These pieces can be bastion or reinforced at the last tier: Door, Door (right-hinged), Double gate, Roll-up garage door, Hangar door, the two hatches with ladder, Doorway wall, Narrow doorway wall and Gateway wall.
 
 - Armored adds a steel skin over the wood. From inside you still see the wood.
-- Bastion adds concrete panels and olive steel plates. Inside it is bare concrete.
+- Bastion turns walls, gables and the palisade into gray cast concrete with black trim. Bastion doors and hatches have olive steel plates, and the reinforced style adds yellow and black chevrons. Inside it is bare concrete.
 - A closed bastion door can switch between bastion and reinforced for free, with the hammer wheel (*Switch to …*).
 
-![A bastion wall](images/bastion-wall.jpg)
+![A bastion bunker with board-formed concrete walls, a steel door, loopholes and an embrasure plate](images/bastion-wall.jpg)
 
 ### Health
 
@@ -68,7 +68,7 @@ All pieces snap to a 4 m grid. Walls are 4 m wide (narrow walls 2 m), floors and
 
 ### Foundations and floors
 
-![Foundations, floors, a ramp and posts at the frame stage](images/foundations.jpg)
+![Foundations at the frame stage with their legs down to the ground, and posts holding a floor](images/foundations.jpg)
 
 | Piece | Notes |
 |---|---|
@@ -118,7 +118,7 @@ See [[Doors and Code Locks]].
 
 ### Stairs and ladders
 
-![Switchback stairs on a frame building](images/stairs.jpg)
+![Switchback stairs in a frame cell next to a plank room](images/stairs.jpg)
 
 | Piece | Notes |
 |---|---|
@@ -129,7 +129,7 @@ See [[Doors and Code Locks]].
 
 ### Compound
 
-![A palisade ring](images/compound-ring.jpg)
+![A palisade ring around a small plank house](images/compound-ring.jpg)
 
 | Piece | Notes |
 |---|---|
@@ -142,7 +142,7 @@ See [[Doors and Code Locks]].
 
 Other groups can't build within 5 m of your compound, so they can't use their own pieces to climb it.
 
-![The wall walk along a palisade](images/compound-walkway.jpg)
+![The wall walk along a palisade, with the bridge over the gate and a ladder](images/compound-walkway.jpg)
 
 ### Fences
 
@@ -170,7 +170,7 @@ Mesh fence, Fence gate, Barbed-wire fence and Concertina wire fence.
 
 ### Fake wall and fake floor
 
-![An open fake wall](images/fake-wall.jpg)
+![An open fake wall in a plank room](images/fake-wall.jpg)
 
 - When they are closed, they look and work like a normal Wall and Floor, with the same name, health and snapping.
 - They have a hidden panel. The wall's panel swings open on a hidden hinge. The floor has a 1.2 m trapdoor.

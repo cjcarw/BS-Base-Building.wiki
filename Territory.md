@@ -113,7 +113,7 @@ No territory, no cage and no history. Decay works everywhere and nothing protect
 
 ## 🗄️ The command cabinet (`"bs"`)
 
-![The command cabinet in a room](images/command-cabinet.jpg)
+![The command cabinet in a plank room](images/command-cabinet.jpg)
 
 It only works with `"Provider": "bs"`. With another system you can't place it, and cabinets that already exist do nothing (nothing is deleted). A cabinet without an owner, for example one spawned with an admin tool, doesn't make a territory either.
 
