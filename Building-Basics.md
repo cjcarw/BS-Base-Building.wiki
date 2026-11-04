@@ -30,7 +30,7 @@ The wheel also has these buttons:
 |---|---|
 | Free: yes / no | Turns free placement on or off. Same as Numpad 8. |
 | Mark: yes / no | Places blueprint marks instead of pieces. See below. |
-| Escuadra » | Opens the fine placement panel. |
+| Set square » | Opens the fine placement panel. |
 | Build view · Num7 | Opens the Build view. |
 
 > [!TIP]
@@ -95,9 +95,9 @@ Hold Left Ctrl and move the mouse:
 
 When you let go of Ctrl, the ghost stays frozen where it is.
 
-### 📏 The Escuadra panel
+### 📏 The Set square panel
 
-Press ↑ (or the *Escuadra »* button) to open the fine placement panel on the right. The camera stops, and the mouse moves a cross inside the panel.
+Press ↑ (or the *Set square »* button) to open the fine placement panel on the right. The camera stops, and the mouse moves a cross inside the panel.
 
 | Row | What it does |
 |---|---|
@@ -112,7 +112,7 @@ Press ↑ (or the *Escuadra »* button) to open the fine placement panel on the 
 Close it with ↑, the wheel, sprinting or any menu.
 
 > [!NOTE]
-> If the server sets `FreeBuild.ControlScheme` to `"classic"`, the four arrows move the piece forward, back, left and right. Then you open the panel with the wheel button, or bind *Escuadra: open / close* in Controls.
+> If the server sets `FreeBuild.ControlScheme` to `"classic"`, the four arrows move the piece forward, back, left and right. Then you open the panel with the wheel button, or bind *Set square: open / close (without arrows)* in Controls.
 
 ---
 
@@ -173,7 +173,7 @@ In Options > Controls:
 
 | Option | What it does |
 |---|---|
-| Blueprint sensitivity (BS) | Pointer speed in the wheels, the Escuadra panel and the Hand, from 25 to 300 %. It doesn't follow the camera sensitivity. |
+| Blueprint sensitivity (BS) | Pointer speed in the wheels, the Set square panel and the Hand, from 25 to 300 %. It doesn't follow the camera sensitivity. |
 | Health bar (BS) | Shows or hides the health bar. |
 | Teammates' ghosts (BS) | Filled, Outline only, or No. |
 
@@ -189,13 +189,13 @@ In Options > Controls:
 | Turn in free placement | Mouse wheel, or Ctrl + wheel |
 | Raise or lower | Page Up / Page Down |
 | Slide left or right (with Ctrl: turn) | ← / → |
-| Escuadra panel | ↑ |
+| Set square panel | ↑ |
 | Snapping on or off | ↓ or Numpad 8 |
 | Freeze or unfreeze hologram | Numpad 0 |
 | Reset hologram | Backspace |
 | Hand | Hold Left Ctrl and move the mouse |
 | Build view | Numpad 7 |
-| Escuadra: open / close (without arrows) | Not bound |
+| Set square: open / close (without arrows) | Not bound |
 | Freeze / unfreeze hologram (second key) | Not bound |
 
 > [!TIP]

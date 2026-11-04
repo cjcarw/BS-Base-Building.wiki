@@ -129,8 +129,8 @@ Keys marked *Legacy* are still read, so older files load, but they don't do anyt
 | `ArrowStep` | `0.05` | How far (m) ← / → slide the piece. With `"classic"`, the four arrows. With Shift, 1 cm. |
 | `FineRotateDegrees` | `1.0` | How much (degrees) Ctrl + ← / → turn the piece. |
 | `AutoFree` | `"base"` | Pieces that are placed free when nothing fits. `"base"`: foundations, posts, compound and other ground pieces. `"all"`: every piece. `"nothing"`: none. |
-| `ControlScheme` | `"square"` | Arrow keys. `"square"`: ↑ opens the Escuadra panel, ↓ turns snapping on or off, and ← / → slide the piece. `"classic"`: the four arrows move the piece. |
-| `PanelEnabled` | `1` | The Escuadra panel and its button on the wheel. |
+| `ControlScheme` | `"square"` | Arrow keys. `"square"`: ↑ opens the Set square panel, ↓ turns snapping on or off, and ← / → slide the piece. `"classic"`: the four arrows move the piece. |
+| `PanelEnabled` | `1` | The Set square panel and its button on the wheel. |
 | `HandEnabled` | `1` | The Hand: hold Ctrl and move the mouse to turn and raise a free piece. Only with keyboard and mouse. |
 | `StepDegreesFine` | `2.5` | Turn per wheel notch (degrees) with the Fine step. |
 | `StepDegreesNormal` | `15.0` | Turn per wheel notch with the Normal step. |

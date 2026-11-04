@@ -40,6 +40,7 @@ After you place or upgrade something, you have 60 seconds to undo it, as long as
 
 - You get back 50 % of what all its tiers cost, rounded down. The materials drop on the ground. Cement bags are never given back.
 - A door with a lock can't be dismantled.
+- If the server only allows raiding some kinds of pieces (`RaidableCategories`), the others can only be dismantled from the inside, even by their owner. See [[Limits and Raid Rules]].
 - Pieces that rest on it stay where they are. Doors and window covers mounted in it come down with it.
 - A Materials Rack drops everything stored in it.
 - Who can dismantle depends on the territory. See [[Territory]].

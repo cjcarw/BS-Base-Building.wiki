@@ -9,7 +9,7 @@
 - Frames and blueprints take normal damage.
 - Explosives bring pieces down: the mod's charges, and the vanilla Plastic Explosive, which counts as a heavy charge.
 - By default, grenades, mines and other explosions don't damage finished pieces.
-- The server can allow raiding only some kinds of pieces, for example only doors, gates and hatches. The Rules tab of the Build view shows it.
+- The server can allow raiding only some kinds of pieces, for example only doors, gates and hatches. The Rules tab of the Build view shows it. Then the pieces that can't be raided can only be dismantled from the inside. See [[Limits and Raid Rules]].
 
 The health of each piece and tier is in [[Pieces and Tiers]].
 

@@ -59,6 +59,7 @@ That is on purpose. Finished pieces only take damage from explosives. The except
 
 - A door with a lock can't be dismantled. Take the lock off first.
 - The territory system might not allow it. For example, DayZ Expansion has `DismantleOutsideTerritory` off by default. See [[Territory]].
+- If the server only allows raiding some kinds of pieces, the others can only be dismantled from the inside: walls from their inner side, floors standing on them and roofs from below. See [[Limits and Raid Rules]].
 </details>
 
 <details>
@@ -68,7 +69,7 @@ It doesn't open for 3 seconds after you get hit, or while another player with ra
 </details>
 
 <details>
-<summary><b>The camera stops while a wheel or the Escuadra panel is open.</b></summary>
+<summary><b>The camera stops while a wheel or the Set square panel is open.</b></summary>
 
 That is on purpose. The mouse moves the pointer instead. If the pointer is too slow or too fast, change *Blueprint sensitivity (BS)* in Options > Controls.
 </details>

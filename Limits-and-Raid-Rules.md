@@ -23,7 +23,7 @@ By default there are no limits, except one fake wall or floor per territory, and
 |---|---|---|
 | `Version` | `2` | Don't change it. |
 | `Enabled` | `1` | Turns the limits on or off. |
-| `AdminBypass` | `1` | Admins in `AdminHammer.SteamIds` have no limits, with or without the admin hammer. |
+| `AdminBypass` | `1` | Admins in `AdminHammer.SteamIds` have no limits, with or without the admin hammer. They can also dismantle from any side when `RaidableCategories` is set (see below). |
 | `Territory` | | Limits per territory. They count every piece inside the territory, no matter who built it. |
 | `OutsideTerritory` | | Limits per player, for the pieces each player built outside all territories. |
 | `PerPlayer` | | Limits per player, for all the pieces each player built anywhere. |
@@ -162,6 +162,8 @@ Example: only doors, gates and hatches can be raided.
 ]
 ```
 
+Fake walls count as `Doors` and fake floors as `Hatches`. With the example above they can be blown up, and they take as many charges as a normal wall or floor of the same tier.
+
 To make every tier take the same number of charges, add this row to `Charges.Tiers` and remove the rows of the tiers you don't want, because a row for a specific tier has priority:
 
 ```json
@@ -174,6 +176,21 @@ To make every tier take the same number of charges, add this row to `Charges.Tie
 ```
 
 The Rules tab shows players which pieces can be raided.
+
+#### 🔧 Dismantling from the inside
+
+When `RaidableCategories` has a list, the finished pieces that can't be raided can only be dismantled from the inside, even by their owner. Without this rule, a base without doors couldn't be raided, but its owner could still get in by dismantling a wall from outside.
+
+| Piece | Where you have to stand |
+|---|---|
+| Walls, gables, railings, parapets, fences, palisade sections, gates, door frames, doors and window covers | On the inner side |
+| Foundations, floors and the helipad marking | On top of the piece |
+| Roofs, flat roofs, hatches, roof hatches and the hangar | Under the piece |
+
+- Other pieces, like stairs, posts, the watchtower, signs and the Materials Rack, can be dismantled from anywhere. So can frames and blueprints.
+- Admins can dismantle from anywhere when `AdminBypass` is on in `bs_limits.json`.
+- From the wrong side, the player sees *Can only be dismantled from the inside: this piece can't be blown up.*
+- With `[]`, pieces can be dismantled from any side.
 
 ### ⏰ Raid hours: `Schedule`
 
