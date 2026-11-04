@@ -45,7 +45,7 @@ The **Paint roller** (`BSBB_Roller`, industrial and town loot) paints the **insi
 | `Costs` | `[]` | What one paint costs, per finish: `{"Id": "parquet", "Materials": [...]}`. |
 | `ColorFinishes` | `[]` | Extra plain colours: `{"Id": "red", "Name": "Red", "Color": "180,40,30"}`. |
 
-**Finish ids:** `barracks`, `hospital`, `office`, `revoke` (White plaster), `cement`, `olive`, `tile`, `brick`, `brick_bl`, `tongue`, `panel_wood`, `paper_flowers`, `paper_stripes`, `paper_70`, `parquet`, `metlaj`, `checker`, `linoleum`, `eraser` (Rubber flooring), `planks_paint`, `carpet`, `plate` (Ceiling tiles), `mural_beach`, `mural_loba`, `mural_christmas`, `mural_goku`, `concrete_seen`, `bunker`, `sheet_rem`, `wood`.
+**Finish ids:** `barracks`, `hospital`, `office`, `plaster` (White plaster), `cement`, `olive`, `tile`, `brick`, `brick_bl`, `tongue`, `panel_wood`, `paper_flowers`, `paper_stripes`, `paper_70`, `parquet`, `metlaj`, `checker`, `linoleum`, `rubber` (Rubber flooring), `planks_paint`, `carpet`, `plate` (Ceiling tiles), `mural_beach`, `mural_loba`, `mural_christmas`, `mural_goku`, `concrete_seen`, `bunker`, `sheet_rem`, `wood`.
 
 **Unlocking** finishes in `"unlock"` mode — the server keeps who has what in `bs_finishes_unlocks.json`:
 

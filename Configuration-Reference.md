@@ -91,7 +91,7 @@ Keys marked *legacy* are still read, so older files load, but they do nothing in
 | `SinkDepth` | `0.05` | How far (m) the base sinks into the terrain so it never floats. |
 | `ArrowStep` | `0.05` | Slide step (m) of ← / → (of all four arrows with `"classic"`); Shift: 1 cm. |
 | `FineRotateDegrees` | `1.0` | Turn (degrees) of Ctrl + ← / →. |
-| `AutoFree` | `"base"` | Pieces that go free when nothing fits: `"base"` (foundations, posts, compound and other ground pieces), `"todo"` (every piece) or `"nothing"`. |
+| `AutoFree` | `"base"` | Pieces that go free when nothing fits: `"base"` (foundations, posts, compound and other ground pieces), `"all"` (every piece) or `"nothing"`. |
 | `ControlScheme` | `"square"` | Arrow keys: `"square"` (↑ Escuadra panel, ↓ snapping on/off, ← / → slide) or `"classic"` (the four arrows nudge the piece). |
 | `PanelEnabled` | `1` | The Escuadra panel and its pill on the wheel. |
 | `HandEnabled` | `1` | The Hand: hold Ctrl and move the mouse to turn and raise a free piece (keyboard and mouse only). |
