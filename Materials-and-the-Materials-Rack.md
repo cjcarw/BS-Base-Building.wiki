@@ -58,6 +58,10 @@ A rack where you keep your building materials. You can see the materials on it, 
 - When you build, racks within 20 m pay first. The closest rack is used first, and the top shelves first. After that come your inventory and the ground.
 - A rack only pays where you are allowed to build.
 
+![The card of a Materials Rack with its stock](images/game-rack-card.jpg)
+
+*In the game: aim at a rack with a build tool in your hands to see its stock.*
+
 Each rack holds:
 
 | Material | Amount |

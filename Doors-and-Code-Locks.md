@@ -24,6 +24,10 @@
 
 ![A compound gate with its wicket door open](images/compound-gate.jpg)
 
+![The hangar door, with its wicket door and code lock](images/game-hangar-door.jpg)
+
+*In the game: the hangar door, with its wicket door and code lock.*
+
 ### 🚁 Hangar roofs and railings
 
 | Piece | How it works |
@@ -39,6 +43,10 @@
 Each door takes one lock. These pieces take a code lock: doors, gates, the garage door, hatches, the compound and lifting gates, the hangar door (on its wicket), the fence gate, and the window covers that open (shutters and sliding steel shutters).
 
 These pieces don't take one: louvred shutters, glass, grilles, embrasure plates, nailed boards, the hangar roof, the roof hatches 3 × 3 and 4 × 4, and the fake wall and floor.
+
+![A bastion door with a code lock](images/game-bastion-door.jpg)
+
+*In the game: a bastion door with a code lock.*
 
 ### Vanilla code lock (DayZ 1.30)
 

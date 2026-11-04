@@ -26,6 +26,10 @@ The Paint roller (`BSBB_Roller`) is found in industrial places and towns. It pai
 | Murals | Beach, Wolf, Christmas, Goku. Each mural is one picture over a whole wall, on 2 m and 4 m walls. |
 | Built-in | Exposed concrete, Painted bunker, Riveted sheet, Timber |
 
+![A room with wallpaper, exposed brick, a mural and carpet](images/game-painted-room.jpg)
+
+*In the game: wallpaper, exposed brick, a mural and carpet in one room.*
+
 ### For server owners: `bs_finishes.json`
 
 | Key | Default | What it does |
@@ -120,6 +124,10 @@ Use `"revoke"` as the action to take a finish away.
 ## 🪧 Signs
 
 ![A Keep Out mural painted with the brush on a plank house](images/sign-mural.jpg)
+
+![A hand-drawn sign on the palisade](images/game-sign.jpg)
+
+*In the game: a hand-drawn sign on the palisade.*
 
 | Sign | Size | Where |
 |---|---|---|

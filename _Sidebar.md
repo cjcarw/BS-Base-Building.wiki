@@ -25,6 +25,7 @@
 - [[Configuration Reference]]
 - [[FAQ and Troubleshooting]]
 - [[Support and License]]
+- [[Screenshots]]
 
 ---
 

@@ -72,6 +72,7 @@ Every piece starts as a blueprint. Upgrade it with a hammer to a frame, then woo
 - [[Configuration Reference]]
 - [[FAQ and Troubleshooting]]
 - [[Support and License]]
+- [[Screenshots]]
 
 </td>
 </tr>
@@ -93,3 +94,11 @@ Every piece starts as a blueprint. Upgrade it with a hammer to a frame, then woo
 | 🎨 **Paint roller and signs** | Paint the inside of your base and draw your own signs and murals. |
 | 📦 **Materials Rack** | A rack to store materials. Racks close to you pay for your building. |
 | 🌍 **13 languages** | All texts are in the 13 languages of DayZ. |
+
+---
+
+## 📸 In the game
+
+![A plank base with a flat roof inside a palisade, with two watchtowers at the gate](images/game-base.jpg)
+
+More pictures in [[Screenshots]].
