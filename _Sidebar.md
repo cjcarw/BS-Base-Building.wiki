@@ -20,6 +20,7 @@
 - [[Admin Hammer]]
 
 **📖 Reference & Help**
+- [[Piece Reference]]
 - [[Configuration Reference]]
 - [[FAQ and Troubleshooting]]
 - [[Support and License]]

@@ -64,8 +64,8 @@ Outside a maintained territory, a piece that nobody touches for **72 hours** sta
 | Tier | Health lost per hour | From full health to nothing |
 |---|---|---|
 | Frame | 2 % | about 2 days |
-| Logs | 1 % | about 4 days |
-| Planks | 1.5 % | about 3 days |
+| Wood: floors, foundations, roofs and the rest | 1 % | about 4 days |
+| Wood: plank walls and gables | 1.5 % | about 3 days |
 | Armored | 0.67 % | about 6 days |
 | Bastion | 0.45 % | about 9 days |
 

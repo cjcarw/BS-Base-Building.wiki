@@ -1,6 +1,6 @@
 # 🧱 Pieces and Tiers
 
-![The same 4 m wall as blueprint, frame, logs, planks, armored and bastion](images/tiers-wall.jpg)
+![The same 4 m wall as blueprint, frame, planks, armored and bastion](images/tiers-wall.jpg)
 
 ## 🪜 Tiers
 
@@ -10,13 +10,12 @@ A piece is placed as a free **blueprint** (a chalk hologram) and upgraded with a
 |---|---|---|
 | Blueprint | *blueprint* | nothing — placing is free |
 | Frame | *frame* | planks |
-| Logs | *logs* (*wood* on doors and windows) | logs and planks |
-| Planks | *planks* | planks — the wooden tier of walls and gables |
+| Wood | *planks* on walls and gables · *logs* on floors, foundations, roofs, stairs and the compound · *wood* on doors and windows | planks, or logs and planks |
 | Armored | *armored* | metal sheets |
 | Bastion | *bastion* | concrete blocks and cement bags |
 | Reinforced | *reinforced* | same as bastion: a second look for doors |
 
-Nails and wire appear in some recipes, but they are free by default.
+Walls and gables have no log tier: their wood is always planks. Nails and wire appear in some recipes, but they are free by default.
 
 ### Upgrade paths
 
@@ -40,25 +39,25 @@ Nails and wire appear in some recipes, but they are free by default.
 
 ### Health
 
-| Piece | Frame | Logs / wood | Planks | Armored | Bastion |
-|---|---|---|---|---|---|
-| Wall (4 m) | 500 | — | 1 500 | 5 000 | 9 000 |
-| Narrow wall (2 m) | 300 | — | 900 | 3 000 | 5 500 |
-| Foundation, floor, roof, stairs | 500 | 2 500 | — | 5 000 | 9 000 |
-| Palisade section | 800 | 3 000 | — | 5 000 | 9 000 |
-| Door | — | 1 250 | — | 2 500 | 4 500 |
-| Double gate | — | 1 500 | — | 3 000 | 5 000 |
-| Compound gate | — | 2 500 | — | 4 000 | 7 000 |
-| Shutters | — | 1 000 | — | 2 000 | 3 600 |
-| Watchtower | 800 | 2 500 | — | 4 000 | 7 000 |
+| Piece | Frame | Wood | Armored | Bastion |
+|---|---|---|---|---|
+| Wall (4 m) | 500 | 1 500 (planks) | 5 000 | 9 000 |
+| Narrow wall (2 m) | 300 | 900 (planks) | 3 000 | 5 500 |
+| Foundation, floor, roof, stairs | 500 | 2 500 | 5 000 | 9 000 |
+| Palisade section | 800 | 3 000 | 5 000 | 9 000 |
+| Door | — | 1 250 | 2 500 | 4 500 |
+| Double gate | — | 1 500 | 3 000 | 5 000 |
+| Compound gate | — | 2 500 | 4 000 | 7 000 |
+| Shutters | — | 1 000 | 2 000 | 3 600 |
+| Watchtower | 800 | 2 500 | 4 000 | 7 000 |
 
-A blueprint has 100. How pieces take damage: [[Raiding]].
+A blueprint has 100. Every piece, tier by tier: [[Piece Reference]]. How pieces take damage: [[Raiding]].
 
 ---
 
 ## 📦 Catalog
 
-Everything snaps to a **4 m grid**: walls are 4 m wide (narrow ones 2 m), floors and foundations 4 × 4 m, and triangles have 4 m sides.
+Everything snaps to a **4 m grid**: walls are 4 m wide (narrow ones 2 m), floors and foundations 4 × 4 m, and triangles have 4 m sides. Sizes, where each piece goes, costs and class names: [[Piece Reference]].
 
 ### Foundations and floors
 

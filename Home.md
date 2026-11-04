@@ -14,7 +14,7 @@
 
 </div>
 
-> Draw a **Building blueprint**, pick a piece from the wheel and click it into place on a 4 m grid — or place it freely, even inside map buildings. Then take a **hammer** and grow it from a wooden frame to planks or logs, armored steel and finally a concrete bastion.
+> Draw a **Building blueprint**, pick a piece from the wheel and click it into place on a 4 m grid — or place it freely, even inside map buildings. Then take a **hammer** and grow it from a wooden frame to planks, armored steel and finally a concrete bastion.
 
 ---
 
@@ -61,6 +61,7 @@
 <td valign="top" width="33%">
 
 ### 📖 Reference & Help
+- [[Piece Reference]]
 - [[Configuration Reference]]
 - [[FAQ and Troubleshooting]]
 - [[Support and License]]
@@ -77,7 +78,7 @@
 |---|---|
 | 🧱 **About 100 pieces** | Foundations, floors, walls, doors, windows, roofs, stairs, a palisade compound with wall walk and gates, a watchtower, a helicopter hangar, fences, signs and more. |
 | 🧩 **Snap or free** | Pieces snap to a 4 m grid. Switch to free placement and fine-tune with the **Escuadra** panel — map houses never get in the way. |
-| 🪜 **Five tiers** | Blueprint → frame → planks or logs → armored steel → concrete bastion. Doors also come in a *reinforced* style. |
+| 🪜 **Five tiers** | Blueprint → frame → wood → armored steel → concrete bastion. Walls are planks; doors also come in a *reinforced* style. |
 | 🔨 **Blueprint + hammer** | One wheel picks the piece, another upgrades, repairs, rotates and dismantles. Lay whole wall runs and floor areas in one go. |
 | 🏴 **Territory your way** | Works with DayZ Expansion territories, LBmaster plotpoles or the vanilla flag — or run the mod's own **command cabinet** with upkeep and members. |
 | 💥 **Raiding with rules** | Finished pieces shrug off bullets and melee. Bring the mod's own charges and aim for hinges and weak inner faces. |

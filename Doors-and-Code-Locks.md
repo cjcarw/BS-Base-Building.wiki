@@ -11,7 +11,7 @@
 | Roll-up garage door | Gateway wall | The slats roll up. Aim anywhere in the opening to open it. |
 | Hatch with ladder · Compact hatch with ladder | Floor with hatch · Triangle floor with hatch | A folding ladder you can climb. It won't close with someone on it. |
 | Roof hatch · Hatch cover | The same openings | Other lids; the cover is a plain lid without a ladder. |
-| Hangar door | Hangar wall | A folding door with a wicket. |
+| Hangar door | Hangar wall | Folds inwards, with a wicket door and a peephole. It won't close on a vehicle standing where the leaves fold. |
 | Compound gate | Palisade | Two leaves, a wicket door with a peephole, one lock for all of it. |
 | Lifting gate | Palisade | Lifts 3.5 m. Aim anywhere in the gateway to open it. |
 | Fence gate | Mesh fence | |
@@ -23,6 +23,14 @@
 - Door Frames are free-standing: put one in the doorway of a map building, or anywhere, and fit a door in it.
 
 ![Compound gate with wicket door](images/compound-gate.jpg)
+
+### 🚁 Hangar roofs and railings
+
+| Piece | How it works |
+|---|---|
+| Helicopter hangar | A telescopic roof opens over the whole hall. Open and close it from the lever inside. Opened, it takes 29 m: leave 3 m free on each side. |
+| Roof hatch 3 × 3 · Roof hatch 4 × 4 | The same opening roof, on the walls of a room of 3 × 3 or 4 × 4 cells (all four sides need walls). Aim at it to open or close it. |
+| Folding railing | *Raise railing* / *Lower railing*. |
 
 ---
 

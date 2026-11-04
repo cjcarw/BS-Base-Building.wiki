@@ -9,7 +9,7 @@ The **Paint roller** (`BSBB_Roller`, industrial and town loot) paints the **insi
 | Pick a finish | Hold **right mouse**: the finishes wheel. Pick a group, then a finish (*More…* turns the page). *Original* takes the paint off. |
 | Paint | Look at an inner face and **left click**. |
 
-- You paint your own finished pieces (logs or planks and up), from up close. Doors must be closed.
+- You paint your own finished pieces (the wooden tier and up), from up close. Doors must be closed.
 - The paint stays when the piece is upgraded.
 - Some finishes may be locked (padlock): the server decides who gets what.
 

@@ -5,7 +5,7 @@
 | Material | Class | Used for |
 |---|---|---|
 | Planks | `WoodenPlank` | frames, plank walls, doors, window covers, signs |
-| Logs | `WoodenLog` | the log tier, palisade, compound gates |
+| Logs | `WoodenLog` | the wooden tier of floors, foundations, roofs and stairs; the palisade and compound gates |
 | Metal sheets | `MetalPlate` | the armored tier, bastion doors |
 | Concrete blocks | `BSBB_ConcreteBlock` | the bastion tier — stacks of 8 |
 | Cement bags | `BSBB_CementBag` | the bastion tier — stacks of 8, 10 kg each |
@@ -22,24 +22,26 @@
 
 Each cell is the cost of **that step**. *Sheets* = metal sheets, *blocks* = concrete blocks, *bags* = cement bags. Nails and wire are left out (free by default).
 
-| Piece | Frame | Logs / wood | Planks | Armored | Bastion |
-|---|---|---|---|---|---|
-| Wall (4 m) | 3 planks | — | 13 planks | 8 sheets | 3 blocks + 3 bags |
-| Narrow wall (2 m) | 2 planks | — | 6 planks | 4 sheets | 2 blocks + 2 bags |
-| Stilted foundation | 3 planks | 4 logs + 7 planks | — | 10 sheets | 3 blocks + 5 bags |
-| Floor | 3 planks | 4 logs + 7 planks | — | 6 sheets | 2 blocks + 3 bags |
-| Roof | 3 planks | 4 logs + 7 planks | — | 8 sheets | 3 blocks + 2 bags |
-| Flat roof | 3 planks | 11 planks + 2 burlap sacks | — | 6 sheets | 2 blocks + 3 bags |
-| Switchback stairs | 3 planks | 4 logs + 7 planks | — | 4 sheets | 2 blocks + 2 bags |
-| Door | — | 8 planks | — | 3 sheets | 2 bags + 5 sheets |
-| Double gate | — | 14 planks | — | 6 sheets | 3 bags + 8 sheets |
-| Shutters | — | 4 planks | — | 2 sheets | 1 bag + 3 sheets |
-| Palisade section | 3 logs | 8 logs | — | 12 sheets | 4 blocks + 5 bags |
-| Compound gate | — | 12 logs | — | 12 sheets | 4 bags + 12 sheets |
-| Watchtower | 6 planks | 6 logs + 14 planks | — | 10 sheets | 5 blocks + 4 bags |
-| Command cabinet | — | Level 1: 10 planks + 4 sheets | — | Level 2: 6 sheets | Level 3: 4 blocks + 3 bags |
-| Materials Rack | — | 12 planks + 2 logs | — | — | — |
-| Sign on a post | — | 3 planks | — | 1 sheet (sheet metal) | — |
+| Piece | Frame | Wood | Armored | Bastion |
+|---|---|---|---|---|
+| Wall (4 m) | 3 planks | 13 planks | 8 sheets | 3 blocks + 3 bags |
+| Narrow wall (2 m) | 2 planks | 6 planks | 4 sheets | 2 blocks + 2 bags |
+| Stilted foundation | 3 planks | 4 logs + 7 planks | 10 sheets | 3 blocks + 5 bags |
+| Floor | 3 planks | 4 logs + 7 planks | 6 sheets | 2 blocks + 3 bags |
+| Roof | 3 planks | 4 logs + 7 planks | 8 sheets | 3 blocks + 2 bags |
+| Flat roof | 3 planks | 11 planks + 2 burlap sacks | 6 sheets | 2 blocks + 3 bags |
+| Switchback stairs | 3 planks | 4 logs + 7 planks | 4 sheets | 2 blocks + 2 bags |
+| Door | — | 8 planks | 3 sheets | 2 bags + 5 sheets |
+| Double gate | — | 14 planks | 6 sheets | 3 bags + 8 sheets |
+| Shutters | — | 4 planks | 2 sheets | 1 bag + 3 sheets |
+| Palisade section | 3 logs | 8 logs | 12 sheets | 4 blocks + 5 bags |
+| Compound gate | — | 12 logs | 12 sheets | 4 bags + 12 sheets |
+| Watchtower | 6 planks | 6 logs + 14 planks | 10 sheets | 5 blocks + 4 bags |
+| Command cabinet | — | Level 1: 10 planks + 4 sheets | Level 2: 6 sheets | Level 3: 4 blocks + 3 bags |
+| Materials Rack | — | 12 planks + 2 logs | — | — |
+| Sign on a post | — | 3 planks | 1 sheet (sheet metal) | — |
+
+Every piece and tier: [[Piece Reference]].
 
 Doors, gates and other moving pieces use cement bags and metal sheets for the bastion tier, not concrete blocks.
 

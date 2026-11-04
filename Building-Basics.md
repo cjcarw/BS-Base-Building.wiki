@@ -45,6 +45,14 @@ Aim where the piece should go. The ghost jumps to the nearest place it fits: the
 - Wall ends also snap to other wall ends: straight, or at 60°, 90°, 120° and 150°. Corner posts appear by themselves where finished walls meet.
 - Foundations, posts, compound pieces, fences and towers stand on the ground and always follow your aim on the terrain. Foundation legs reach down to the ground on slopes.
 
+### 💡 Good to know
+
+- **Palisade:** place it from outside. Its inside faces where you look, and the ground arrow points OUTSIDE. Snapped to another section, aim at the ground where the next one goes to choose the turn.
+- **Switchback stairs** go in the middle of a foundation or floor and climb a whole storey; **R** turns them.
+- **Hanging ladders** hook on the free edge of your own floor or foundation and reach 3 m (or 6 m) down to the ground or a slab.
+- **Hatches:** a floor with hatch takes a hatch with a folding ladder you can climb. Close it again from above.
+- **Upper floors** must be held up: a new floor can be at most 2 cells away from a floor that stands on a wall, post, stairs, tower or foundation.
+
 ## 🆓 Free placement
 
 Press **Numpad 8** (or **↓**, or the *Free* pill). The piece stops snapping and follows your aim. By default free placement is **open**:

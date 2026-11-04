@@ -4,7 +4,7 @@
 
 ## 🛡️ What hurts a piece
 
-- **Bullets and melee don't damage finished pieces** (logs or planks and up), with one exception: the **weak inner face** of walls and palisade sections. Doors, windows, floors, roofs and everything else only take **explosives**.
+- **Bullets and melee don't damage finished pieces** (the wooden tier and up), with one exception: the **weak inner face** of walls and palisade sections. Doors, windows, floors, roofs and everything else only take **explosives**.
 - **Frames and blueprints** take normal damage.
 - **Explosives** — vanilla ones and the mod's own charges — are what brings a base down.
 
