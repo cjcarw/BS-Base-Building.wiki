@@ -15,7 +15,7 @@
 - Concrete blocks and cement bags spawn as industrial loot. See [[Installation]].
 - Materials count if they are in your inventory or hands, on the ground within 2.5 m or on a Materials Rack within 20 m. Materials in crates, barrels or cars don't count.
 - To make players pay for nails and wire again, set `Pieces.FreeMaterials` to `[]`.
-- If `Pieces.ConcreteRecipe` is `"classic"`, the bastion tier doesn't use concrete blocks. It uses cement bags, metal sheets and wire instead.
+- If `Pieces.ConcreteRecipeType` is `1` (classic), the bastion tier doesn't use concrete blocks. It uses cement bags, metal sheets and wire instead.
 - `CostOverrides` changes the cost of any class. See the [example](Configuration-Reference#costoverrides-example).
 
 ## 💰 Costs

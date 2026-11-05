@@ -34,7 +34,7 @@ The wheel also has these buttons:
 | Build view · Num7 | Opens the Build view. |
 
 > [!TIP]
-> All keys can be changed in Options > Controls > BS Base Building. If right mouse doesn't work well on your server, the admin can make the wheel open with a held left click (`BuildPlan.WheelInput`).
+> All keys can be changed in Options > Controls > BS Base Building. If right mouse doesn't work well on your server, the admin can make the wheel open with a held left click (`BuildPlan.WheelButton` set to `1`).
 
 ---
 
@@ -112,7 +112,7 @@ Press ↑ (or the *Set square »* button) to open the fine placement panel on th
 Close it with ↑, the wheel, sprinting or any menu.
 
 > [!NOTE]
-> If the server sets `FreeBuild.ControlScheme` to `"classic"`, the four arrows move the piece forward, back, left and right. Then you open the panel with the wheel button, or bind *Set square: open / close (without arrows)* in Controls.
+> If the server sets `FreeBuild.ArrowKeys` to `1` (classic), the four arrows move the piece forward, back, left and right. Then you open the panel with the wheel button, or bind *Set square: open / close (without arrows)* in Controls.
 
 ---
 

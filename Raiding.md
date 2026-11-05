@@ -73,7 +73,7 @@ Each piece takes a set number of charges, whatever its health. These are the def
 - The Rules tab of the Build view shows the numbers your server uses.
 
 > [!NOTE]
-> Server owners set these numbers in the `Charges` section of `bs_raid.json`, per tier, per kind of piece or per class. It also sets what other explosives do and which charges from other mods count. In the same file, `RaidableCategories` and `DoorsOnly` choose which pieces can be raided. See [[Limits and Raid Rules]]. The countdown, the highest tier a charge works on, the defuse tools and time, the gunpowder per step and the crafting time are in the `RaidCharges` section of [[Configuration Reference]].
+> Server owners set these numbers in the `Charges` section of `bs_raid.json`, per tier, per kind of piece or per class. It also sets what other explosives do and which charges from other mods count. In the same file, `Raidable` and `DoorsOnly` choose which pieces can be raided. See [[Limits and Raid Rules]]. The countdown, the highest tier a charge works on, the defuse tools and time, the gunpowder per step and the crafting time are in the `Explosives` section of `bs_raid.json` ([[Configuration Reference]]).
 
 ---
 

@@ -40,7 +40,7 @@ After you place or upgrade something, you have 60 seconds to undo it, as long as
 
 - You get back 50 % of what all its tiers cost, rounded down. The materials drop on the ground. Cement bags are never given back.
 - A door with a lock can't be dismantled.
-- If the server only allows raiding some kinds of pieces (`RaidableCategories`), the others can only be dismantled from the inside, even by their owner. See [[Limits and Raid Rules]].
+- If the server only allows raiding some kinds of pieces (`Raidable`), the others can only be dismantled from the inside, even by their owner. See [[Limits and Raid Rules]].
 - Pieces that rest on it stay where they are. Doors and window covers mounted in it come down with it.
 - A Materials Rack drops everything stored in it.
 - Who can dismantle depends on the territory. See [[Territory]].
@@ -78,7 +78,7 @@ Pieces inside a maintained territory don't decay. See [[Territory]].
 
 Inside a maintained territory, a damaged piece heals 5 % of its maximum health per hour. It starts after 60 minutes without damage. After a server restart the wait starts again. Broken hinges still need a repair.
 
-Server settings are in `<profile>/BS_BaseBuilding/bs_healing.json`. The file is read again every 5 minutes.
+Server settings are in the `Healing` section of `<profile>/BS_BaseBuilding/bs_territory.json`. The file is read again every minute.
 
 | Key | Default | What it does |
 |---|---|---|
@@ -89,7 +89,7 @@ Server settings are in `<profile>/BS_BaseBuilding/bs_healing.json`. The file is 
 ## 💨 When a piece is destroyed
 
 - It disappears right away, with dust, splinters, sparks or rubble.
-- Half of the time it drops 30 % of its materials (`Raid.DebrisChance` and `Raid.DebrisFraction`).
+- Half of the time it drops 30 % of its materials (`Damage.DebrisChance` and `Damage.DebrisFraction` in `bs_raid.json`).
 - Doors and window covers mounted in it fall with it. Pieces that rest on it stay.
 
 ## 📐 Corner posts

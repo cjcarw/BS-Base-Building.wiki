@@ -1,11 +1,11 @@
 # 🚧 Limits and Raid Rules
 
-Server owners control two files in `<profile>/BS_BaseBuilding/`:
+Server owners set these rules in two of the config files in `<profile>/BS_BaseBuilding/`:
 
 | File | What it controls |
 |---|---|
-| `bs_limits.json` | How many pieces a territory or a player can build, and vanilla base building. |
-| `bs_raid.json` | Raid hours, and how many charges each piece takes. |
+| `bs_territory.json` | How many pieces a territory or a player can build (`Limits`), and vanilla base building (`VanillaBuilding`). |
+| `bs_raid.json` | Raid hours, what can be raided, and how many charges each piece takes. |
 
 - The server creates them with the default values the first time it starts.
 - It reads them again every 60 seconds, so you don't need to restart after a change.
@@ -15,19 +15,17 @@ Players can see these rules in the Build view (Numpad 7), in the Rules tab of th
 
 ---
 
-## 🧱 Building limits: `bs_limits.json`
+## 🧱 Building limits: `Limits` in `bs_territory.json`
 
 By default there are no limits, except one fake wall or floor per territory, and one per player outside territories.
 
 | Key | Default | What it does |
 |---|---|---|
-| `Version` | `2` | Don't change it. |
 | `Enabled` | `1` | Turns the limits on or off. |
-| `AdminBypass` | `1` | Admins in `AdminHammer.SteamIds` have no limits, with or without the admin hammer. They can also dismantle from any side when `RaidableCategories` is set (see below). |
 | `Territory` | | Limits per territory. They count every piece inside the territory, no matter who built it. |
 | `OutsideTerritory` | | Limits per player, for the pieces each player built outside all territories. |
 | `PerPlayer` | | Limits per player, for all the pieces each player built anywhere. |
-| `VanillaBuilding` | | Vanilla base building. See below. |
+| `VanillaBuilding` | | Vanilla base building. It is its own section of `bs_territory.json`, next to `Limits`. See below. |
 
 `Territory`, `OutsideTerritory` and `PerPlayer` have the same keys. `0` means no limit.
 
@@ -126,10 +124,10 @@ Example:
 
 - Dismantling vanilla structures still works.
 - Only the vanilla classes are checked. Fences from other mods that inherit from the vanilla fence aren't affected.
-- With `AdminBypass` on, admins skip these rules too.
+- With `AdminHammer.IgnoreLimits` on (in `bs_admin.json`), admins skip these rules too.
 
 > [!NOTE]
-> `bs_fake.json` isn't used anymore. The first time `bs_limits.json` is created, the server copies its values to `FakePanels`.
+> `bs_limits.json`, `bs_fake.json` and `bs_raid_schedule.json` aren't read anymore. The first start of config version 35 copies the values of `bs_limits.json` into `bs_territory.json` and moves the old files to `backups/`.
 
 ---
 
@@ -137,29 +135,43 @@ Example:
 
 | Key | Default | What it does |
 |---|---|---|
-| `Version` | `2` | Don't change it. A file from version 1 is updated automatically. |
-| `RaidableCategories` | `[]` | Which kinds of finished pieces can be raided. `[]` means all of them. See below. |
+| `Version` | `3` | Don't change it. Older files are updated automatically. |
+| `Raidable` | all `1` | Which kinds of finished pieces can be raided: `1` or `0` for each category. See below. |
 | `DoorsOnly` | `0` | With `1`, the mod's charges can only be planted on pieces that open: doors, gates, hatches, shutters and windows. |
 | `Schedule` | | The raid hours. |
 | `Charges` | | How many charges each piece takes. |
+| `Explosives` | | The mod's charges: countdown, highest tier, defusing and crafting. See [[Configuration Reference]]. |
+| `Damage` | | Raid damage multipliers and what a destroyed piece leaves. See [[Configuration Reference]]. |
+| `RaidLog` | `1` | Writes raids to the territory history. |
+| `RaidNotifications` | `1` | Sends *Base under attack* to the online members of the territory. |
 
 > [!NOTE]
-> `bs_raid_schedule.json` isn't used anymore. The first time `bs_raid.json` is created, the server copies it to `Schedule`. `DoorsOnly` used to be in the `RaidCharges` section of `bs_config.json`, and its value is copied here.
+> `DoorsOnly` used to be in the `RaidCharges` section of `bs_config.json`, and the `RaidableCategories` list is now `Raidable`. An old file is carried over automatically.
 
-### 🚪 What can be raided: `RaidableCategories`
+### 🚪 What can be raided: `Raidable`
 
-With a list of categories, only the finished pieces of those categories can be raided. The others take no damage from charges or explosions, and the mod's charges can't be planted on them. Frames and blueprints can always be raided.
+Each category is `1` (it can be raided) or `0` (it can't). The finished pieces of a category in `0` take no damage from charges or explosions, and the mod's charges can't be planted on them. Frames and blueprints can always be raided.
 
-The categories are the same as in `bs_limits.json`: `Foundations`, `Floors`, `Walls`, `Roofs`, `Doors`, `Gates`, `Hatches`, `Windows`, `Stairs`, `Compound`, `Signs`, `Shelves` and `FakePanels`.
+The categories are the same as in the building limits: `Foundations`, `Floors`, `Walls`, `Roofs`, `Doors`, `Gates`, `Hatches`, `Windows`, `Stairs`, `Compound`, `Signs`, `Shelves` and `FakePanels`. All in `1` means everything can be raided, and all in `0` means no finished piece can be raided.
 
 Example: only doors, gates and hatches can be raided.
 
 ```json
-"RaidableCategories": [
-    "Doors",
-    "Gates",
-    "Hatches"
-]
+"Raidable": {
+    "Foundations": 0,
+    "Floors": 0,
+    "Walls": 0,
+    "Roofs": 0,
+    "Doors": 1,
+    "Gates": 1,
+    "Hatches": 1,
+    "Windows": 0,
+    "Stairs": 0,
+    "Compound": 0,
+    "Signs": 0,
+    "Shelves": 0,
+    "FakePanels": 0
+}
 ```
 
 Fake walls count as `Doors` and fake floors as `Hatches`. With the example above they can be blown up, and they take as many charges as a normal wall or floor of the same tier.
@@ -179,7 +191,7 @@ The Rules tab shows players which pieces can be raided.
 
 #### 🔧 Dismantling from the inside
 
-When `RaidableCategories` has a list, the finished pieces that can't be raided can only be dismantled from the inside, even by their owner. Without this rule, a base without doors couldn't be raided, but its owner could still get in by dismantling a wall from outside.
+When some category of `Raidable` is `0`, the finished pieces that can't be raided can only be dismantled from the inside, even by their owner. Without this rule, a base without doors couldn't be raided, but its owner could still get in by dismantling a wall from outside.
 
 | Piece | Where you have to stand |
 |---|---|
@@ -188,9 +200,9 @@ When `RaidableCategories` has a list, the finished pieces that can't be raided c
 | Roofs, flat roofs, hatches, roof hatches and the hangar | Under the piece |
 
 - Other pieces, like stairs, posts, the watchtower, signs and the Materials Rack, can be dismantled from anywhere. So can frames and blueprints.
-- Admins can dismantle from anywhere when `AdminBypass` is on in `bs_limits.json`.
+- Admins can dismantle from anywhere when `AdminHammer.IgnoreLimits` is on in `bs_admin.json`.
 - From the wrong side, the player sees *Can only be dismantled from the inside: this piece can't be blown up.*
-- With `[]`, pieces can be dismantled from any side.
+- With every category in `1`, pieces can be dismantled from any side.
 
 ### ⏰ Raid hours: `Schedule`
 
@@ -260,7 +272,7 @@ By default each piece takes a set number of charges, whatever its health. The nu
 
 | Key | Default | What it does |
 |---|---|---|
-| `Enabled` | `1` | Uses the table. With `0`, charges do the damage set in the `RaidCharges` section of `bs_config.json`, with the multipliers of the `Raid` section. |
+| `Enabled` | `1` | Uses the table. With `0`, charges do the damage set in `Explosives` (`HomemadeDamage`, `HeavyDamage`), with the multipliers of `Damage`, both in this file. |
 | `OtherExplosives` | `0` | What grenades, mines, IEDs and other explosions do to finished pieces, as a part of a homemade explosive. `0` is nothing and `0.5` is half a homemade explosive. Frames and blueprints take their normal damage. |
 | `ExplosionReach` | `1.5` | An explosion only counts for pieces within this distance (m). |
 | `ExtraHomemadeClasses` | `[]` | Charges from other mods that count as a homemade explosive, by class or base class. |
@@ -273,9 +285,9 @@ By default each piece takes a set number of charges, whatever its health. The nu
 In `Tiers`:
 
 - `Tier` is `Frame`, `Planks`, `Logs`, `Metal`, `Concrete`, `Hologram` or `All`. A row with `All` counts for the tiers that have no row of their own, but never for blueprints.
-- `Category` is `All`, or one of the categories of `bs_limits.json`: `Doors`, `Gates`, `Hatches`, `Windows`, `Walls`, `Floors`, `Roofs`, `Foundations`, `Stairs`, `Compound`, `Signs`, `Shelves` or `FakePanels`.
+- `Category` is `All`, or one of the categories of the building limits: `Doors`, `Gates`, `Hatches`, `Windows`, `Walls`, `Floors`, `Roofs`, `Foundations`, `Stairs`, `Compound`, `Signs`, `Shelves` or `FakePanels`.
 - `0` means that charge doesn't damage the piece. `-1` means not set, so the `All` row of that tier is used.
-- To change a number, edit its row or add a new one. Keep the other rows: a tier without any row goes back to the damage in `RaidCharges`.
+- To change a number, edit its row or add a new one. Keep the other rows: a tier without any row goes back to the damage in `Explosives`.
 
 In `Classes`, `Name` works like in the building limits: a piece id, an exact class or a base class.
 

@@ -73,13 +73,13 @@ Start the server once. It creates the folder `<profile>/BS_BaseBuilding/`. `<pro
 
 | File | What it is |
 |---|---|
-| `bs_config.json` | The main config. See [[Configuration Reference]]. |
+| `bs_config.json` | How building works. See [[Configuration Reference]]. |
+| `bs_territory.json` | Territory system, command cabinet, decay, healing, building limits and vanilla building. See [[Configuration Reference]]. |
+| `bs_raid.json` | Raid hours, what can be raided, how many charges each piece takes and raid damage. See [[Limits and Raid Rules]]. |
+| `bs_admin.json` | Admins and logs. See [[Admin Hammer]]. |
 | `bs_finishes.json` | Paint roller finishes. See [[Paint Roller and Signs]]. |
 | `bs_finishes_unlocks.json` | Which players unlocked which finishes. |
 | `bs_signs.json` | Sign settings. The drawings are saved in the `signs/` folder. |
-| `bs_healing.json` | Healing of pieces in maintained territories. See [[Upgrade Repair and Dismantle]]. |
-| `bs_limits.json` | Building limits per territory and per player, and vanilla building. See [[Limits and Raid Rules]]. |
-| `bs_raid.json` | Raid hours, and how many charges each piece takes. See [[Limits and Raid Rules]]. |
 | `blueprints.json` | Blueprint marks that haven't been built yet. |
 | `territories/` | Only with the mod's own territory. One file per command cabinet. See [[Territory]]. |
 | `bs_secret.json` | A random value the server uses to hide player ids in the data it sends to clients. Don't share it. |
@@ -88,11 +88,11 @@ Start the server once. It creates the folder `<profile>/BS_BaseBuilding/`. `<pro
 
 Edit what you need. At least add your admins to `AdminHammer.SteamIds`. Then restart the server.
 
-The admin list is read again every 15 seconds. Everything else is only read at start.
+`bs_admin.json` is read again every 15 seconds, and `bs_territory.json` and `bs_raid.json` every minute (except `Territory.System`). `bs_config.json` is only read at start.
 
 ### 6. Log
 
-The server's `script_*.log` has lines that start with `[BS]`. They show the config that was loaded, the territory system in use and any warnings. Set `EnableDebugLog` to `1` for more lines.
+The server's `script_*.log` has lines that start with `[BS]`. They show the config that was loaded, the territory system in use and any warnings. Set `Logging.DebugLog` to `1` in `bs_admin.json` for more lines.
 
 > [!TIP]
 > Next: [[Building Basics]] for players, or [[Configuration Reference]] and [[Territory]] for server owners.
@@ -101,4 +101,4 @@ The server's `script_*.log` has lines that start with `[BS]`. They show the conf
 
 ## 🔄 Updating
 
-If your config is from an older version, the server updates it on the first start. It keeps a copy of the old file next to it, named `bs_config_v<old version>.json`, and writes a line in the log.
+If your config is from version 34 (one `bs_config.json`), the first start splits it into the four files with your values, keeps copies of the old files in `backups/` and writes a line in the log. See [[Configuration Reference]].

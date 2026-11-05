@@ -30,7 +30,7 @@ The card at the bottom right shows the reason. These are the most common ones:
 <summary><b>Right click does nothing with the blueprint in my hands.</b></summary>
 
 - Check *Build wheel (hold)* in Options > Controls > BS Base Building. Another mod might use the same key.
-- Server owners can make the wheel open with a held left click instead: set `BuildPlan.WheelInput` to `"lmb"`.
+- Server owners can make the wheel open with a held left click instead: set `BuildPlan.WheelButton` to `1`.
 </details>
 
 <details>
@@ -89,7 +89,7 @@ While a ghost is shown, the arrows and Page Up / Page Down are used to move the 
 <details>
 <summary><b>Cement bags and concrete blocks don't spawn.</b></summary>
 
-Add `extras/types_bs.xml` to your mission. See [[Installation]]. You can also use the bastion recipe without blocks: set `Pieces.ConcreteRecipe` to `"classic"`.
+Add `extras/types_bs.xml` to your mission. See [[Installation]]. You can also use the bastion recipe without blocks: set `Pieces.ConcreteRecipeType` to `1` (classic).
 </details>
 
 <details>
@@ -107,7 +107,7 @@ Outside a maintained territory, pieces start to decay 72 hours after anyone last
 <details>
 <summary><b>The ghost says I reached a limit.</b></summary>
 
-The server limits how many pieces a territory or a player can build, for example *Territory limit: Doors (20/20)*. You can see the limits in the Build view (Numpad 7), in the Rules tab of the Territory tab. Server owners set them in `bs_limits.json`. See [[Limits and Raid Rules]].
+The server limits how many pieces a territory or a player can build, for example *Territory limit: Doors (20/20)*. You can see the limits in the Build view (Numpad 7), in the Rules tab of the Territory tab. Server owners set them in the `Limits` section of `bs_territory.json`. See [[Limits and Raid Rules]].
 </details>
 
 <details>
@@ -119,7 +119,7 @@ The server only allows raids at certain times. The message shows when raids open
 <details>
 <summary><b>I can't plant a charge on a wall.</b></summary>
 
-The server might only allow raiding some kinds of pieces, like doors and gates (`RaidableCategories`), or only pieces that open (`DoorsOnly`). Both are in `bs_raid.json`, and the Rules tab of the Build view shows them. Also check the raid hours and `RaidCharges.MaxTier`. See [[Limits and Raid Rules]].
+The server might only allow raiding some kinds of pieces, like doors and gates (`Raidable`), or only pieces that open (`DoorsOnly`). Both are in `bs_raid.json`, and the Rules tab of the Build view shows them. Also check the raid hours and `Explosives.MaxTier`. See [[Limits and Raid Rules]].
 </details>
 
 <details>

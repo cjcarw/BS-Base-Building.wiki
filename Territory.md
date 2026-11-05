@@ -4,9 +4,9 @@ The mod uses a territory system to decide who can build where, which pieces deca
 
 ## 📌 In short
 
-- You choose the system with `Territory.Provider` in `bs_config.json`.
-- The default is `"auto"`. It uses DayZ Expansion or LBmaster if you have them. Without them it uses the vanilla flag, only for upkeep.
-- For protection without another mod, set `"bs"`. That is the mod's own territory, with the command cabinet.
+- You choose the system with `Territory.System` in `bs_territory.json`. It is a number.
+- The default is `0` (auto). It uses DayZ Expansion or LBmaster if you have them. Without them it uses the vanilla flag, only for upkeep.
+- For protection without another mod, set `1`. That is the mod's own territory, with the command cabinet.
 - Players don't need to change anything. The game follows the server.
 - Server owners can also limit how many pieces a territory or a player can build, and set raid hours. See [[Limits and Raid Rules]].
 
@@ -33,40 +33,40 @@ The command cabinet adds *Deposit* (paying upkeep), *Invite* and *Kick*. When an
 
 Two checks come first, whatever system you use:
 
-1. **Admin bypass,** off by default. With `Territory.AllowAdminBypass` set to `1`, the admins in `AdminHammer.SteamIds` ignore territories and no-build zones.
-2. **LBmaster no-build zones.** If `<profile>/LBmaster/Config/LBGroup/NoBuildZones.json` exists and is enabled, *Build*, *Upgrade*, *Repair* and *Codelock* aren't allowed inside its zones, with any system, even `"none"`. *Dismantle* and *Rotate* are still allowed. The file is read again every 60 seconds.
+1. **Admin bypass,** off by default. With `AdminHammer.IgnoreTerritory` set to `1` (in `bs_admin.json`), the admins in `AdminHammer.SteamIds` ignore territories and no-build zones.
+2. **LBmaster no-build zones.** If `<profile>/LBmaster/Config/LBGroup/NoBuildZones.json` exists and is enabled, *Build*, *Upgrade*, *Repair* and *Codelock* aren't allowed inside its zones, with any system, even `7` (no territory). *Dismantle* and *Rotate* are still allowed. The file is read again every 60 seconds.
 
 ---
 
 ## ⚙️ Choosing the system
 
-Set it in the `Territory` section of `bs_config.json` and restart:
+Set it in the `Territory` section of `bs_territory.json` and restart:
 
 ```json
 "Territory": {
-    "Provider": "bs"
+    "System": 1
 }
 ```
 
-| Value | System | Needs |
+| Number | System | Needs |
 |---|---|---|
-| `"auto"` (default) | The loaded system with the highest priority. | Nothing. |
-| `"expansion"` | Expansion territories. | DayZ Expansion BaseBuilding. |
-| `"lbmaster"` | LBmaster plotpole flags. | LBmaster Advanced Groups and the Plotpole DLC. |
-| `"vanilla"` | The vanilla territory flag, only for upkeep. | Nothing. |
-| `"bs"` | The mod's own command cabinet. | Nothing. |
-| `"none"` | No territory. | Nothing. |
+| `0` (default) | Auto: the loaded system with the highest priority. | Nothing. |
+| `1` | The mod's own command cabinet. | Nothing. |
+| `2` | The vanilla territory flag, only for upkeep. | Nothing. |
+| `3` | Expansion territories. | DayZ Expansion BaseBuilding. |
+| `4` | LBmaster plotpole flags. | LBmaster Advanced Groups and the Plotpole DLC. |
+| `7` | No territory. | Nothing. |
 
-- `"auto"` tries Expansion first, then LBmaster, then the vanilla flag. It never picks the command cabinet. For that, write `"bs"`.
-- Upper or lower case doesn't matter. An unknown value works as `"auto"` and writes a warning in the log.
+- `0` tries Expansion first, then LBmaster, then the vanilla flag. It never picks the command cabinet. For that, use `1`.
+- `5` and `6` are for other territory mods that this version doesn't support. A number that isn't in the table works as `0` and writes a warning in the log.
 - If you choose a system that isn't loaded, the log shows a warning and there is no territory, so everything is allowed.
 - When the server starts, `script_*.log` shows a `[BS] territory:` line with the system in use.
 
 Which one to use:
 
-- You already have Expansion territories or LBmaster plotpoles: leave `"auto"`.
-- You have neither and want protection: use `"bs"`.
-- You have neither and the vanilla flag is enough to stop decay: leave `"auto"`.
+- You already have Expansion territories or LBmaster plotpoles: leave `0`.
+- You have neither and want protection: use `1`.
+- You have neither and the vanilla flag is enough to stop decay: leave `0`.
 
 ---
 
@@ -96,7 +96,7 @@ Which one to use:
   - *Dismantle* and *Rotate* need the build right and the dismantle rule. The build right is checked even when `preventUnauthorizedDismantling` is 0, so a stranger with a hammer can't dismantle your base.
 - **Maintained:** inside a raised flag with `doObjectLifetimeReset` on.
 - **Raid:** the mod's history and alert, sent to the online members of the group that owns the flag.
-- If you have Groups but not the Plotpole DLC, `"auto"` uses the vanilla flag.
+- If you have Groups but not the Plotpole DLC, `0` (auto) uses the vanilla flag.
 
 ### Vanilla flag
 
@@ -111,11 +111,11 @@ No territory, no cage and no history. Decay works everywhere and nothing protect
 
 ---
 
-## 🗄️ The command cabinet (`"bs"`)
+## 🗄️ The command cabinet (`1`)
 
 ![The command cabinet in a plank room](images/command-cabinet.jpg)
 
-It only works with `"Provider": "bs"`. With another system you can't place it, and cabinets that already exist do nothing (nothing is deleted). A cabinet without an owner, for example one spawned with an admin tool, doesn't make a territory either.
+It only works with `"System": 1`. With another system you can't place it, and cabinets that already exist do nothing (nothing is deleted). A cabinet without an owner, for example one spawned with an admin tool, doesn't make a territory either.
 
 ### Placing and levels
 
@@ -133,7 +133,7 @@ It only works with `"Provider": "bs"`. With another system you can't place it, a
 | 2 | `BSBB_HQ_T2` | 30 m | 6 metal sheets | 6 000 | 20 points |
 | 3 | `BSBB_HQ_T3` | 40 m | 4 concrete blocks, 3 cement bags | 9 000 | 30 points |
 
-- Nails and wire are added if your server charges them. With `Pieces.ConcreteRecipe` set to `"classic"`, level 3 costs 3 cement bags, 8 metal sheets and 2 wire.
+- Nails and wire are added if your server charges them. With `Pieces.ConcreteRecipeType` set to `1` (classic), level 3 costs 3 cement bags, 8 metal sheets and 2 wire.
 - The territory is a cylinder: the radius above, 40 m up and 15 m down from the cabinet.
 
 ### Who can do what
@@ -141,11 +141,11 @@ It only works with `"Provider": "bs"`. With another system you can't place it, a
 | Who | Inside the radius |
 |---|---|
 | Owner (the player who placed the cabinet) | Everything. |
-| Admin of the territory | What `AdminActions` allows. By default, everything. |
-| Member | What `MemberActions` allows. By default, everything except *Invite* and *Kick*. |
+| Admin of the territory | What `AdminCan` allows, `1` or `0` for each action. By default, everything. |
+| Member | What `MemberCan` allows, `1` or `0` for each action. By default, everything except *Invite* and *Kick*. |
 | Other players | Nothing. |
 
-*Undo* counts as dismantling. If you take *Dismantle* away from members, they can't undo their own mistakes either.
+*Undo* counts as dismantling. If you set `Dismantle` to `0` for members, they can't undo their own mistakes either.
 
 Outside the radius:
 
@@ -170,7 +170,7 @@ Outside the radius:
 
 ### Members and invitations
 
-Open the Build view (Numpad 7) and go to the Territory tab. With `"bs"` it has the Summary, Members and Rules tabs, plus an Admin tab for server admins. With other systems it only has Rules (see [[Limits and Raid Rules]]).
+Open the Build view (Numpad 7) and go to the Territory tab. With `1` (the command cabinet) it has the Summary, Members and Rules tabs, plus an Admin tab for server admins. With other systems it only has Rules (see [[Limits and Raid Rules]]).
 
 - **Summary:** owner, your role, level and radius, whether it is maintained, days left, the fund, the daily cost, which items pay, and the raid history, newest first. If you have an invitation, it shows at the top with *Accept* and *Decline*. Players who aren't members only see the level, the radius and the owner.
 - **Members:** the list of members, with a dot for the ones online, and the buttons your role allows: *Kick*, *Make admin* or *Make member*, *Hand over* and *Leave territory*. With *Hand over*, the new owner gets the territory and the old owner stays as admin. *Kick*, *Hand over* and *Leave* ask you to click twice.
@@ -206,7 +206,7 @@ All territory keys are in [[Configuration Reference]], in the `Territory`, `BSTe
 
 **With any system**
 
-- Outside territories nobody owns pieces. With `"none"`, with the vanilla flag, or outside all territories and their rings, any player can upgrade, repair and dismantle a piece. Code locks still keep doors shut, and only the owner can rotate (`Pieces.RotateOwnerOnly`). A territory is what protects a base.
+- Outside territories nobody owns pieces. With `7` (no territory), with the vanilla flag, or outside all territories and their rings, any player can upgrade, repair and dismantle a piece. Code locks still keep doors shut, and only the owner can rotate (`Pieces.RotateOwnerOnly`). A territory is what protects a base.
 - The ghost is only a hint. Each player gets up to 32 territories and 16 no-build zones within 150 m, or the 6 closest raised flags with the vanilla flag. The server always decides, so a green ghost can still be refused.
 - The 3D cage only shows your own territory. Its height is fixed, from about 3 m below to 34 m above the cabinet, and it shows up to 40 m outside the radius.
 
@@ -240,10 +240,10 @@ All territory keys are in [[Configuration Reference]], in the `Territory`, `BSTe
 | someone else's territory | Inside another group's territory. |
 | too close to someone else's territory | In the ring around it: 25 m for the command cabinet, 5 m for LBmaster. |
 | you can only build inside your territory | Building outside territories is turned off (`AllowBuildOutsideTerritory`, LBmaster `forceDeployingInTerritory` or Expansion `AllowBuildingWithoutATerritory`). |
-| your territory rank does not allow it | That member or admin doesn't have the action (`MemberActions`, `AdminActions` or LBmaster `canDoBasebuilding`). |
+| your territory rank does not allow it | That member or admin doesn't have the action (`MemberCan`, `AdminCan` or LBmaster `canDoBasebuilding`). |
 | you cannot dismantle outside a territory | Expansion's `DismantleOutsideTerritory` is off. |
 | safe zone, outside the build zones | Expansion rules. |
-| this server does not use the BS territory | A command cabinet, while the system isn't `"bs"`. |
+| this server does not use the BS territory | A command cabinet, while `Territory.System` isn't `1`. |
 | another command cabinet N m away (minimum M m) | Two cabinets are too close. |
 | you already own N command cabinets (maximum M) | The player has the maximum number of cabinets. |
 

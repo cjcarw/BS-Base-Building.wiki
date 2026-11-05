@@ -6,7 +6,7 @@
 
 | Piece | Goes in | Notes |
 |---|---|---|
-| Door, Door (right-hinged) | Doorway wall, Narrow doorway wall, Door Frame | Has a peephole that you open from inside. |
+| Door, Door (right-hinged) | Doorway wall, Narrow doorway wall, Door Frame | Has a peephole that you open from inside. It closes by itself after 30 seconds. |
 | Double gate | Gateway wall, Double Door Frame | |
 | Roll-up garage door | Gateway wall | The slats roll up. Aim anywhere in the opening to open it. |
 | Hatch with ladder, Compact hatch with ladder | Floor with hatch, Triangle floor with hatch | The ladder folds down and you can climb it. It doesn't close while someone is on it. |

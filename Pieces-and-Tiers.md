@@ -178,7 +178,7 @@ Mesh fence, Fence gate, Barbed-wire fence and Concertina wire fence.
 - Only the owner and the members of their territory can open them. They can't take a lock.
 - If the server only allows raiding doors and hatches, the fake wall counts as a door and the fake floor as a hatch, so they can still be blown up.
 - A small, lighter patch on the panel can give them away.
-- By default each territory can have one, and each player one outside territories. Server owners can change this with `FakePanels` in `bs_limits.json`. See [[Limits and Raid Rules]].
+- By default each territory can have one, and each player one outside territories. Server owners can change this with `FakePanels` in the `Limits` section of `bs_territory.json`. See [[Limits and Raid Rules]].
 - The fake floor has no ladder, so plan how you get back up.
 
 ### Corner posts

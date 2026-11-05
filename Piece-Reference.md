@@ -4,7 +4,7 @@ All the pieces of the build wheel, with their size, where they go, their tiers, 
 
 - Each cost is for that step only.
 - Nails and wire are in italics. They are free by default (`Pieces.FreeMaterials`).
-- Bastion costs use the default recipe, `"blocks"` (`Pieces.ConcreteRecipe`).
+- Bastion costs use the default recipe, blocks (`Pieces.ConcreteRecipeType` set to `0`).
 - The id after each name is what `DisabledPieces` uses. The class names are for `CostOverrides`, `types.xml` and admin tools.
 - Tiers are listed in upgrade order. When a step has two options, like bastion or reinforced on a door, both are listed.
 

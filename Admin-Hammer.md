@@ -9,7 +9,7 @@ The Admin hammer (BS Base Building), class `BSBB_AdminHammer`, is a hammer for s
 
 ## Setup
 
-1. Add the Steam64 ids of your admins to `AdminHammer.SteamIds` in `bs_config.json`. Each id has 17 digits, and you can add up to 64.
+1. Add the Steam64 ids of your admins to `AdminHammer.SteamIds` in `bs_admin.json`. Each id has 17 digits, and you can add up to 64.
 
    ```json
    "AdminHammer": {
@@ -27,9 +27,9 @@ The Admin hammer (BS Base Building), class `BSBB_AdminHammer`, is a hammer for s
 
 ## Other uses of the list
 
-- `Territory.AllowAdminBypass` (off by default): admins can build, upgrade, repair, dismantle, rotate and put on locks anywhere. Territories and no-build zones don't apply to them.
+- `AdminHammer.IgnoreTerritory` (off by default): admins can build, upgrade, repair, dismantle, rotate and put on locks anywhere. Territories and no-build zones don't apply to them.
 - The Admin tab of the command cabinet. See [[Territory]].
-- `AdminBypass` in `bs_limits.json`, on by default: admins have no building limits, and they can dismantle from any side when only some pieces can be raided. See [[Limits and Raid Rules]].
+- `AdminHammer.IgnoreLimits` (on by default): admins have no building limits, and they can dismantle from any side when only some pieces can be raided. See [[Limits and Raid Rules]].
 
 > [!NOTE]
 > The paint roller and the signs have their own admin lists, in `bs_finishes.json` and `bs_signs.json`. See [[Paint Roller and Signs]].
