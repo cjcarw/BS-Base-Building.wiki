@@ -93,7 +93,7 @@ Upper or lower case doesn't matter. The piece ids and class names are in [[Piece
 - Inside a territory the `Territory` limits apply. Outside all territories, the `OutsideTerritory` limits apply. The `PerPlayer` limits always apply.
 - A piece counts in every category it belongs to. For example, a fake wall counts as a wall and as a fake panel. The stair top railing and the command cabinet only count in `Pieces`.
 - Limits are checked when you place a piece, which includes building in series and blueprint marks. They are also checked when you put a code lock on a door.
-- When you upgrade, only the `Classes` rules that name the new class are checked. A rule with a piece id doesn't stop upgrades, but `BSBB_WALL4_T3` stops walls from becoming bastion.
+- When you upgrade, only the `Classes` rules that name the new class are checked. A rule with a piece id doesn't stop upgrades, but `BSBB_WALL4_T3` stops walls from becoming concrete.
 - Pieces that already exist are never removed. A limit only stops new pieces.
 - The territory comes from the territory system. With the vanilla flag or without a territory system, everything counts as outside a territory.
 - Pieces that an admin spawned without an owner don't count for anyone.
@@ -147,7 +147,7 @@ Example:
 | `RaidNotifications` | `1` | Sends *Base under attack* to the online members of the territory. |
 
 > [!NOTE]
-> An older file is carried over automatically, with a copy in `backups/`: `Charges` is now `ChargesToDestroy`, `Explosives` is `ModCharges`, `Damage` is split into `WeakSpots` and `Destruction`, the old tier names become `Planks`, `Armored` and `Bastion`, `DoorsOnly` `1` becomes `RaidMode` `2`, and `Explosives.MaxTier` becomes rows in `0` for the tiers above it.
+> An older file is carried over automatically, with a copy in `backups/`: `Charges` is now `ChargesToDestroy`, `Explosives` is `ModCharges`, `Damage` is split into `WeakSpots` and `Destruction`, the old tier names become `Planks` and `Blueprint`, `DoorsOnly` `1` becomes `RaidMode` `2`, and `Explosives.MaxTier` becomes rows in `0` for the tiers above it.
 
 ### 🚪 What can be raided: `RaidMode`
 
@@ -260,11 +260,11 @@ By default each piece takes a set number of charges, whatever its health. The nu
 |---|---|---|
 | Frame | 1 / 1 | 1 / 1 |
 | Planks | 4 / 2 | 2 / 1 |
-| Armored | 8 / 4 | 4 / 2 |
-| Bastion | 12 / 6 | 6 / 3 |
+| Metal | 8 / 4 | 4 / 2 |
+| Concrete | 12 / 6 | 6 / 3 |
 
 - `Planks` is tier 1: plank walls and the log tier of floors, doors and the other pieces.
-- Reinforced doors are bastion with another look, so they use `Bastion`.
+- Reinforced doors are concrete doors with another look, so they use `Concrete`.
 - Gates, the compound, fake walls and the other pieces use the first column.
 - From the inner side of walls and on door hinges, fewer charges can be enough (`WeakSpots`). The Rules tab and the server log show how many.
 - A damaged piece needs fewer charges.
@@ -284,7 +284,7 @@ By default each piece takes a set number of charges, whatever its health. The nu
 
 In `Tiers`:
 
-- `Tier` is `Frame`, `Planks`, `Armored`, `Bastion`, `Blueprint` or `All`. A row with `All` counts for the tiers that have no row of their own, but never for blueprints. The old names still work: `Logs` is `Planks`, `Metal` is `Armored`, `Concrete` is `Bastion` and `Hologram` is `Blueprint`.
+- `Tier` is `Frame`, `Planks`, `Metal`, `Concrete`, `Blueprint` or `All`. A row with `All` counts for the tiers that have no row of their own, but never for blueprints. The old names still work: `Logs` is `Planks` and `Hologram` is `Blueprint`.
 - `Category` is `All`, or one of the categories of the building limits: `Doors`, `Gates`, `Hatches`, `Windows`, `Walls`, `Floors`, `Roofs`, `Foundations`, `Stairs`, `Compound`, `Signs`, `Shelves` or `FakePanels`.
 - `0` means that charge doesn't damage the piece, and it can't be planted on it. `-1` means not set, so the `All` row of that tier is used.
 - To change a number, edit its row or add a new one. A piece with no row at all uses the default row of its tier (the table above), and a blueprint without a row is destroyed by one charge of any kind.
@@ -294,7 +294,7 @@ In `Classes`, `Name` works like in the building limits: a piece id, an exact cla
 To find the row for a piece, the server checks `Classes` first. Then it checks the rows of the piece's tier, and then the rows with `"Tier": "All"`. Each time, a row for the piece's category comes before a row with `"Category": "All"`.
 
 > [!IMPORTANT]
-> A row for a category beats the `All` row of the same tier. The default table has rows for `Doors`, `Hatches` and `Windows` in `Planks`, `Armored` and `Bastion`. If you change only an `All` row, those pieces keep their own row. To change them too, edit their rows or write your own list, like the examples below.
+> A row for a category beats the `All` row of the same tier. The default table has rows for `Doors`, `Hatches` and `Windows` in `Planks`, `Metal` and `Concrete`. If you change only an `All` row, those pieces keep their own row. To change them too, edit their rows or write your own list, like the examples below.
 
 ### 📋 Examples
 
@@ -302,16 +302,16 @@ You can write each row on one line. A list in `Tiers` replaces the whole default
 
 #### Every tier with weaker doors
 
-Tier 1 takes 4 homemade or 2 heavy, and its doors 2 or 1. Armored takes 8 or 4, and its doors 4 or 2. Bastion takes 16 or 8, doors included.
+Tier 1 takes 4 homemade or 2 heavy, and its doors 2 or 1. Metal takes 8 or 4, and its doors 4 or 2. Concrete takes 16 or 8, doors included.
 
 ```json
 "Tiers": [
     {"Tier": "Frame",   "Category": "All",   "Homemade": 1,  "Heavy": 1},
     {"Tier": "Planks",  "Category": "All",   "Homemade": 4,  "Heavy": 2},
     {"Tier": "Planks",  "Category": "Doors", "Homemade": 2,  "Heavy": 1},
-    {"Tier": "Armored", "Category": "All",   "Homemade": 8,  "Heavy": 4},
-    {"Tier": "Armored", "Category": "Doors", "Homemade": 4,  "Heavy": 2},
-    {"Tier": "Bastion", "Category": "All",   "Homemade": 16, "Heavy": 8}
+    {"Tier": "Metal", "Category": "All",   "Homemade": 8,  "Heavy": 4},
+    {"Tier": "Metal", "Category": "Doors", "Homemade": 4,  "Heavy": 2},
+    {"Tier": "Concrete", "Category": "All",   "Homemade": 16, "Heavy": 8}
 ]
 ```
 
@@ -319,9 +319,9 @@ Tier 1 takes 4 homemade or 2 heavy, and its doors 2 or 1. Armored takes 8 or 4, 
 |---|---|---|---|
 | Planks walls, floors and the rest | 4 / 2 | 4 / 2 | |
 | Planks doors | 2 / 1 | | 2 / 1 |
-| Armored walls, floors and the rest | 8 / 4 | 7 / 4 | |
-| Armored doors | 4 / 2 | | 4 / 2 |
-| Bastion, doors included | 16 / 8 | 13 / 7 | 14 / 7 |
+| Metal walls, floors and the rest | 8 / 4 | 7 / 4 | |
+| Metal doors | 4 / 2 | | 4 / 2 |
+| Concrete, doors included | 16 / 8 | 13 / 7 | 14 / 7 |
 
 Gates, hatches and windows aren't `Doors`, so here they follow the `All` row of their tier. To make them like doors, add the same rows with `"Category": "Gates"`, `"Hatches"` or `"Windows"`.
 
@@ -339,55 +339,55 @@ Every tier takes 2 homemade or 1 heavy. Blueprints still fall to one charge.
 ]
 ```
 
-#### Harder bastion walls, the rest by default
+#### Harder concrete walls, the rest by default
 
-Add this row to the default table. Bastion walls take 16 homemade or 8 heavy, and the other bastion pieces keep 12 or 6.
+Add this row to the default table. Concrete walls take 16 homemade or 8 heavy, and the other concrete pieces keep 12 or 6.
 
 ```json
-{"Tier": "Bastion", "Category": "Walls", "Homemade": 16, "Heavy": 8}
+{"Tier": "Concrete", "Category": "Walls", "Homemade": 16, "Heavy": 8}
 ```
 
 #### Gates harder than doors
 
-Add these rows to the default table. Planks gates take 6 homemade or 3 heavy, and armored gates 12 or 6. Doors keep their default numbers.
+Add these rows to the default table. Planks gates take 6 homemade or 3 heavy, and metal gates 12 or 6. Doors keep their default numbers.
 
 ```json
 {"Tier": "Planks",  "Category": "Gates", "Homemade": 6,  "Heavy": 3},
-{"Tier": "Armored", "Category": "Gates", "Homemade": 12, "Heavy": 6}
+{"Tier": "Metal", "Category": "Gates", "Homemade": 12, "Heavy": 6}
 ```
 
-#### Only heavy charges on bastion
+#### Only heavy charges on concrete
 
-Homemade explosives do nothing to bastion pieces and can't be planted on them. Heavy charges take 6.
+Homemade explosives do nothing to concrete pieces and can't be planted on them. Heavy charges take 6.
 
 ```json
-{"Tier": "Bastion", "Category": "All", "Homemade": 0, "Heavy": 6}
+{"Tier": "Concrete", "Category": "All", "Homemade": 0, "Heavy": 6}
 ```
 
-If you start from the default table, set `Homemade` to `0` in its `Bastion` rows for `Doors`, `Hatches` and `Windows` too, or remove those rows.
+If you start from the default table, set `Homemade` to `0` in its `Concrete` rows for `Doors`, `Hatches` and `Windows` too, or remove those rows.
 
-#### Bastion can't be blown up
+#### Concrete can't be blown up
 
-No charge can be planted on bastion pieces. Write your own list without bastion rows for categories:
+No charge can be planted on concrete pieces. Write your own list without concrete rows for categories:
 
 ```json
 "Tiers": [
     {"Tier": "Frame",   "Category": "All", "Homemade": 1, "Heavy": 1},
     {"Tier": "Planks",  "Category": "All", "Homemade": 4, "Heavy": 2},
-    {"Tier": "Armored", "Category": "All", "Homemade": 8, "Heavy": 4},
-    {"Tier": "Bastion", "Category": "All", "Homemade": 0, "Heavy": 0}
+    {"Tier": "Metal", "Category": "All", "Homemade": 8, "Heavy": 4},
+    {"Tier": "Concrete", "Category": "All", "Homemade": 0, "Heavy": 0}
 ]
 ```
 
-Careful: if you only set the `Bastion` / `All` row of the default table to `0`, bastion doors, hatches and windows keep their own rows and still take 6 / 3.
+Careful: if you only set the `Concrete` / `All` row of the default table to `0`, concrete doors, hatches and windows keep their own rows and still take 6 / 3.
 
 #### Set only one of the two numbers
 
-`-1` means not set. Here armored doors take 3 heavy charges, and homemade explosives follow the `Armored` / `All` row (8).
+`-1` means not set. Here metal doors take 3 heavy charges, and homemade explosives follow the `Metal` / `All` row (8).
 
 ```json
-{"Tier": "Armored", "Category": "All",   "Homemade": 8,  "Heavy": 4},
-{"Tier": "Armored", "Category": "Doors", "Homemade": -1, "Heavy": 3}
+{"Tier": "Metal", "Category": "All",   "Homemade": 8,  "Heavy": 4},
+{"Tier": "Metal", "Category": "Doors", "Homemade": -1, "Heavy": 3}
 ```
 
 #### One specific piece

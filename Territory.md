@@ -15,7 +15,7 @@ The mod uses a territory system to decide who can build where, which pieces deca
 **Permissions.** These actions are checked where the piece is:
 
 - *Build*, which also covers building in series and blueprint marks.
-- *Upgrade*, which also covers switching the style of a bastion door.
+- *Upgrade*, which also covers switching the style of a concrete door.
 - *Repair*.
 - *Dismantle*, which also covers *Undo*.
 - *Rotate*: turning walls and changing the side a door opens to.

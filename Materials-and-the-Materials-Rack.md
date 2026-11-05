@@ -6,23 +6,23 @@
 |---|---|---|
 | Planks | `WoodenPlank` | Frames, plank walls, doors, window covers and signs. |
 | Logs | `WoodenLog` | The wood tier of floors, foundations, roofs and stairs. Also the palisade and the compound gates. |
-| Metal sheets | `MetalPlate` | The armored tier and bastion doors. |
-| Concrete blocks | `BSBB_ConcreteBlock` | The bastion tier. Stacks of 8. |
-| Cement bags | `BSBB_CementBag` | The bastion tier. Stacks of 8, 10 kg each. |
+| Metal sheets | `MetalPlate` | The metal tier and concrete doors. |
+| Concrete blocks | `BSBB_ConcreteBlock` | The concrete tier. Stacks of 8. |
+| Cement bags | `BSBB_CementBag` | The concrete tier. Stacks of 8, 10 kg each. |
 | Burlap sacks | `BurlapSack` | Sandbags and flat roofs. |
 | Nails and wire | `Nail`, `MetalWire` | Free by default (`Pieces.FreeMaterials`). |
 
 - Concrete blocks and cement bags spawn as industrial loot. See [[Installation]].
 - Materials count if they are in your inventory or hands, on the ground within 2.5 m or on a Materials Rack within 20 m. Materials in crates, barrels or cars don't count.
 - To make players pay for nails and wire again, set `Pieces.FreeMaterials` to `[]`.
-- If `Pieces.ConcreteRecipeType` is `1` (classic), the bastion tier doesn't use concrete blocks. It uses cement bags, metal sheets and wire instead.
+- If `Pieces.ConcreteRecipeType` is `1` (classic), the concrete tier doesn't use concrete blocks. It uses cement bags, metal sheets and wire instead.
 - `CostOverrides` changes the cost of any class. See the [example](Configuration-Reference#costoverrides-example).
 
 ## 💰 Costs
 
 Each cell is the cost of that step only. Nails and wire are left out because they are free by default.
 
-| Piece | Frame | Wood | Armored | Bastion |
+| Piece | Frame | Wood | Metal | Concrete |
 |---|---|---|---|---|
 | Wall (4 m) | 3 planks | 13 planks | 8 metal sheets | 3 concrete blocks, 3 cement bags |
 | Narrow wall (2 m) | 2 planks | 6 planks | 4 metal sheets | 2 concrete blocks, 2 cement bags |
@@ -41,7 +41,7 @@ Each cell is the cost of that step only. Nails and wire are left out because the
 | Materials Rack | | 12 planks, 2 logs | | |
 | Sign on a post | | 3 planks | 1 metal sheet (sheet metal) | |
 
-Doors, gates and other pieces that move use cement bags and metal sheets for the bastion tier, not concrete blocks. Every piece and tier is in [[Piece Reference]].
+Doors, gates and other pieces that move use cement bags and metal sheets for the concrete tier, not concrete blocks. Every piece and tier is in [[Piece Reference]].
 
 ---
 

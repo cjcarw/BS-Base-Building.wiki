@@ -38,7 +38,7 @@ The card at the bottom right shows the reason. These are the most common ones:
 
 - Doors, gates, hatches and window covers must be closed.
 - The materials must be in your inventory or hands, on the ground within 2.5 m, or on a Materials Rack within 20 m. Crates, barrels and cars don't count.
-- To upgrade to bastion, wait 5 minutes after the piece took damage.
+- To upgrade to concrete, wait 5 minutes after the piece took damage.
 - The territory has to allow it (see [[Territory]]), and the server has to allow that tier (`AllowPlankWalls`, `AllowMetalUpgrade` and `AllowConcreteUpgrade`).
 </details>
 
@@ -89,7 +89,7 @@ While a ghost is shown, the arrows and Page Up / Page Down are used to move the 
 <details>
 <summary><b>Cement bags and concrete blocks don't spawn.</b></summary>
 
-Add `extras/types_bs.xml` to your mission. See [[Installation]]. You can also use the bastion recipe without blocks: set `Pieces.ConcreteRecipeType` to `1` (classic).
+Add `extras/types_bs.xml` to your mission. See [[Installation]]. You can also use the concrete recipe without blocks: set `Pieces.ConcreteRecipeType` to `1` (classic).
 </details>
 
 <details>
@@ -131,7 +131,7 @@ By default, grenades, mines and other explosions don't damage finished pieces. U
 <details>
 <summary><b>How many charges does a wall take?</b></summary>
 
-By default a plank wall takes 3 homemade explosives or 2 heavy charges, an armored wall 8 or 4, and a bastion wall 12 or 6. Doors, hatches and windows take half. The Rules tab of the Build view shows the numbers your server uses. See [[Raiding]].
+By default a plank wall takes 4 homemade explosives or 2 heavy charges, a metal wall 8 or 4, and a concrete wall 12 or 6. Doors, hatches and windows take half. The Rules tab of the Build view shows the numbers your server uses. See [[Raiding]].
 </details>
 
 <details>

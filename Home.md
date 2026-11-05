@@ -20,7 +20,7 @@ BS Base Building is a base building mod for DayZ 1.30.
 
 You place pieces with a Building blueprint. They snap to a 4 m grid, or you can place them freely, even inside map buildings.
 
-Every piece starts as a blueprint. Upgrade it with a hammer to a frame, then wood, armored and bastion.
+Every piece starts as a blueprint. Upgrade it with a hammer to a frame, then wood, metal and concrete.
 
 ---
 
@@ -86,7 +86,7 @@ Every piece starts as a blueprint. Upgrade it with a hammer to a frame, then woo
 |---|---|
 | 🧱 **About 100 pieces** | Foundations, floors, walls, doors, windows, roofs and stairs. Also a palisade with a wall walk and gates, a watchtower, a helicopter hangar, fences and signs. |
 | 🧩 **Snapping and free placement** | Pieces snap to a 4 m grid. In free placement you move and turn them as you like, and the Set square panel helps with fine adjustments. Map buildings don't block pieces. |
-| 🪜 **Tiers** | Blueprint, frame, wood, armored and bastion. Walls use planks. Some doors have a second bastion style, reinforced. |
+| 🪜 **Tiers** | Blueprint, frame, wood, metal and concrete. Walls use planks. Some doors have a second concrete style, reinforced. |
 | 🔨 **Blueprint and hammer** | One wheel to choose pieces and another to upgrade, repair, rotate and dismantle. You can place a row of walls or an area of floors at once. |
 | 🏴 **Territory** | Works with DayZ Expansion territories, LBmaster plotpoles and the vanilla flag. It also has its own command cabinet, with upkeep and members. |
 | 💥 **Raiding** | Bullets and melee don't damage finished pieces. Raid with the mod's charges. Hinges and the inner side of walls are weak points. |

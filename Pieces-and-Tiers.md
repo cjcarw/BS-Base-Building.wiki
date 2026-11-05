@@ -1,6 +1,6 @@
 # 🧱 Pieces and Tiers
 
-![The same 4 m wall as blueprint, frame, planks, armored and bastion](images/tiers-wall.jpg)
+![The same 4 m wall as blueprint, frame, planks, metal and concrete](images/tiers-wall.jpg)
 
 ## 🪜 Tiers
 
@@ -11,9 +11,9 @@ You place a piece as a blueprint (a chalk hologram), which costs nothing. Then y
 | Blueprint | Nothing. Placing is free. |
 | Frame | Planks. |
 | Wood | Planks, or logs and planks. |
-| Armored | Metal sheets. |
-| Bastion | Concrete blocks and cement bags. |
-| Reinforced | Same as bastion. It is a second look for some doors. |
+| Metal | Metal sheets. |
+| Concrete | Concrete blocks and cement bags. |
+| Reinforced | Same as concrete. It is a second look for some doors. |
 
 About the wood tier:
 
@@ -27,26 +27,26 @@ Some recipes include nails and wire, but they are free by default.
 
 | Pieces | Path |
 |---|---|
-| Walls and gables | Blueprint, frame, planks, armored, bastion |
-| Foundations, floors, roofs, stairs, posts, ramp, palisade, watchtower | Blueprint, frame, logs, armored, bastion |
-| Doors, gates, hatches, compound gates, wall walk | Blueprint, wood or logs, armored, bastion |
-| Window covers | Blueprint, first tier, armored. Shutters, sliding steel shutters and embrasure plates also have bastion. |
-| Fences | Blueprint, wood, armored (only the mesh fence and the fence gate) |
+| Walls and gables | Blueprint, frame, planks, metal, concrete |
+| Foundations, floors, roofs, stairs, posts, ramp, palisade, watchtower | Blueprint, frame, logs, metal, concrete |
+| Doors, gates, hatches, compound gates, wall walk | Blueprint, wood or logs, metal, concrete |
+| Window covers | Blueprint, first tier, metal. Shutters, sliding steel shutters and embrasure plates also have concrete. |
+| Fences | Blueprint, wood, metal (only the mesh fence and the fence gate) |
 | Signs | Blueprint, wooden, sheet metal |
 | Command cabinet | Hologram, level 1, level 2, level 3 |
 | Materials Rack | Blueprint, wood |
 
-These pieces can be bastion or reinforced at the last tier: Door, Door (right-hinged), Double gate, Roll-up garage door, Hangar door, the two hatches with ladder, Doorway wall, Narrow doorway wall and Gateway wall.
+These pieces can be concrete or reinforced at the last tier: Door, Door (right-hinged), Double gate, Roll-up garage door, Hangar door, the two hatches with ladder, Doorway wall, Narrow doorway wall and Gateway wall.
 
-- Armored adds a steel skin over the wood. From inside you still see the wood.
-- Bastion turns walls, gables and the palisade into gray cast concrete with black trim. Bastion doors and hatches have olive steel plates, and the reinforced style adds yellow and black chevrons. Inside it is bare concrete.
-- A closed bastion door can switch between bastion and reinforced for free, with the hammer wheel (*Switch to …*).
+- Metal adds a steel skin over the wood. From inside you still see the wood.
+- Concrete turns walls, gables and the palisade into gray cast concrete with black trim. Concrete doors and hatches have olive steel plates, and the reinforced style adds yellow and black chevrons. Inside it is bare concrete.
+- A closed concrete door can switch between concrete and reinforced for free, with the hammer wheel (*Switch to …*).
 
-![A bastion bunker with board-formed concrete walls, a steel door, loopholes and an embrasure plate](images/bastion-wall.jpg)
+![A concrete bunker with board-formed concrete walls, a steel door, loopholes and an embrasure plate](images/bastion-wall.jpg)
 
 ### Health
 
-| Piece | Frame | Wood | Armored | Bastion |
+| Piece | Frame | Wood | Metal | Concrete |
 |---|---|---|---|---|
 | Wall (4 m) | 500 | 1 500 | 5 000 | 9 000 |
 | Narrow wall (2 m) | 300 | 900 | 3 000 | 5 500 |

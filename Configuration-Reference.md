@@ -52,8 +52,8 @@ The first start of this version splits an old `bs_config.json` (version 34) and 
 | `bs_raid.json` version 2: `RaidableCategories` | `bs_raid.json` version 4: `Raidable`, with `RaidMode` `3` |
 | `bs_raid.json` version 3: `Charges`, `Explosives`, `Damage` | `bs_raid.json` version 4: `ChargesToDestroy`, `ModCharges`, `WeakSpots` and `Destruction` |
 | `bs_raid.json` version 3: `DoorsOnly` `1` | `RaidMode` `2` |
-| `Damage.HingeMultiplier`, `MetalHingeMultiplier`, `ConcreteHingeMultiplier`, `SoftSideMultiplier` | `WeakSpots.PlanksHingeMultiplier`, `ArmoredHingeMultiplier`, `BastionHingeMultiplier`, `InnerSideMultiplier` |
-| Tiers `Hologram`, `Logs`, `Metal`, `Concrete` | `Blueprint`, `Planks`, `Armored`, `Bastion`. Tier 1 is only `Planks` now. The old default table becomes the new one. |
+| `Damage.HingeMultiplier`, `SoftSideMultiplier` | `WeakSpots.PlanksHingeMultiplier`, `InnerSideMultiplier` |
+| Tiers `Hologram`, `Logs` | `Blueprint`, `Planks`. Tier 1 is only `Planks` now. The old default table becomes the new one. |
 | `Explosives.MaxTier` | The rows of the tiers above it in `ChargesToDestroy` are set to `0` |
 
 Options that were words are numbers now, and lists of names are a `1` or `0` for each item. Old values are converted:
@@ -113,11 +113,11 @@ How building works. Read at start.
 ]
 ```
 
-- `ClassName` is the tier you upgrade to. `BSBB_WALL4_T2` is the cost of making a wall armored, and `BSBB_DOOR1_T2` the cost of making a door armored. The name must match exactly. All class names are in [[Piece Reference]].
+- `ClassName` is the tier you upgrade to. `BSBB_WALL4_T2` is the cost of upgrading a wall to metal, and `BSBB_DOOR1_T2` the cost of making a door metal. The name must match exactly. All class names are in [[Piece Reference]].
 - The list replaces the whole recipe of that step. You can use any item class, from vanilla or from another mod.
 - `"Materials": []` makes the step free, like the sign in the example.
 - Nails and wire are still left out while they are in `Pieces.FreeMaterials`.
-- It also changes the repairs of that tier, the dismantle refund, *Undo* and the materials a destroyed piece drops. Bastion pieces keep their fixed repair cost.
+- It also changes the repairs of that tier, the dismantle refund, *Undo* and the materials a destroyed piece drops. Concrete pieces keep their fixed repair cost.
 - It has priority over `Pieces.ConcreteRecipeType`.
 - Players see the new costs in the game, because the server sends them.
 
@@ -212,19 +212,19 @@ How building works. Read at start.
 | `RepairCostFactor` | `0.5` | The repair cost is the tier cost, times this value, times the health given back. |
 | `UndoSeconds` | `60.0` | After placing or upgrading, the same player can undo it within this time and get back everything paid for that step. |
 | `AllowPlankWalls` | `1` | Wall and gable frames can be upgraded with planks. With `0`, they stay frames. |
-| `AllowMetalUpgrade` | `1` | Pieces can be upgraded to armored. With `0`, the armored pieces that already exist stay. |
+| `AllowMetalUpgrade` | `1` | Pieces can be upgraded to metal. With `0`, the metal pieces that already exist stay. |
 | `EnableAutoCornerPosts` | `1` | A corner post appears where two finished walls meet. |
 | `AllowRotate` | `1` | Built walls can be turned 180°, and doors can change the side they open to. |
 | `RotateOwnerOnly` | `1` | Only the owner, or a territory member, can rotate. Turning a wall moves its weak side. |
-| `RotateCooldownSeconds` | `300.0` | For this long after taking damage, a piece can't be rotated or upgraded to bastion. |
+| `RotateCooldownSeconds` | `300.0` | For this long after taking damage, a piece can't be rotated or upgraded to concrete. |
 | `PeepholeAutoCloseSeconds` | `30.0` | A door peephole closes by itself after this time. With `0`, it stays open. |
 | `EnableBuildEffects` | `1` | Dust, sawdust or sparks and a short sound when a building step finishes. |
-| `AllowConcreteUpgrade` | `1` | Armored pieces can be upgraded to bastion. With `0`, the bastion pieces that already exist stay. |
-| `ConcreteUpgradeSeconds` | `12.0` | How long the upgrade to bastion takes. |
-| `DefaultT3DoorStyle` | `0` | The door style offered first when upgrading an armored door. `0`: bastion. `1`: reinforced. |
-| `ConcreteRecipeType` | `0` | Bastion recipe. `0`: concrete blocks and cement bags. `1` (classic): cement bags, metal sheets and wire, without blocks. |
+| `AllowConcreteUpgrade` | `1` | Metal pieces can be upgraded to concrete. With `0`, the concrete pieces that already exist stay. |
+| `ConcreteUpgradeSeconds` | `12.0` | How long the upgrade to concrete takes. |
+| `DefaultT3DoorStyle` | `0` | The door style offered first when upgrading a metal door. `0`: concrete. `1`: reinforced. |
+| `ConcreteRecipeType` | `0` | Concrete recipe. `0`: concrete blocks and cement bags. `1` (classic): cement bags, metal sheets and wire, without blocks. |
 | `MaxFloorOverhang` | `2` | A new floor can be at most this many cells away from a floor that rests on a wall, post, stairs, tower or foundation. `0` means no limit. Only checked when you place a floor. |
-| `UpgradeSeconds` | `4.0` | How long an upgrade takes, except the upgrade to bastion. |
+| `UpgradeSeconds` | `4.0` | How long an upgrade takes, except the upgrade to concrete. |
 | `UndoActionSeconds` | `2.0` | How long *Undo* takes. |
 | `BlockVehicleExitThroughWalls` | `1` | Nobody can get out of a vehicle through a wall. |
 | `NonRefundableMaterials` | `["BSBB_CementBag"]` | Materials that are never given back when you dismantle, and never dropped by destroyed pieces. *Undo* still gives them back. |
@@ -358,8 +358,8 @@ Pieces outside a maintained territory lose health after some time without activi
 | `FramePerHour` | `0.02` | Health lost per hour by frames, as a part of the maximum. `0.02` is 2 % per hour. |
 | `LogPerHour` | `0.01` | Health lost per hour by the logs tier. `0.01` is 1 % per hour. |
 | `PlankPerHour` | `0.015` | Health lost per hour by plank walls. |
-| `MetalPerHour` | `0.0067` | Health lost per hour by armored pieces. About 150 hours from full health to zero. |
-| `ConcretePerHour` | `0.0045` | Health lost per hour by bastion pieces. About 220 hours from full health to zero. |
+| `MetalPerHour` | `0.0067` | Health lost per hour by metal pieces. About 150 hours from full health to zero. |
+| `ConcretePerHour` | `0.0045` | Health lost per hour by concrete pieces. About 220 hours from full health to zero. |
 | `CheckIntervalMinutes` | `30.0` | *Advanced.* How often decay is applied. |
 | `PiecesPerCheck` | `200` | *Advanced.* Pieces processed in each check, to spread the load. |
 
@@ -421,9 +421,9 @@ Raid hours, what can be raided and the explosives. Read again every minute.
 > - [`ModCharges`](#modcharges): the mod's own charges, like the countdown, defusing and crafting.
 > - [`Destruction`](#destruction): what a destroyed piece leaves.
 >
-> The tiers are named like in the game: `Frame`, `Planks`, `Armored` and `Bastion`. `Planks` is tier 1: plank walls and the log tier of floors, doors and the other pieces. Reinforced doors are bastion with another look, so they use `Bastion`.
+> The tiers are named like in the game: `Frame`, `Planks`, `Metal` and `Concrete`. `Planks` is tier 1: plank walls and the log tier of floors, doors and the other pieces. Reinforced doors are concrete doors with another look, so they use `Concrete`.
 >
-> A `bs_raid.json` from version 2 or 3 is copied to `backups/` and converted with your values: `Charges` is now `ChargesToDestroy`, `Explosives` is `ModCharges`, and `Damage` is split into `WeakSpots` and `Destruction`. The old tier names become the new ones, `DoorsOnly` `1` becomes `RaidMode` `2`, and an `Explosives.MaxTier` below `4` sets the rows of the tiers above it to `0`.
+> A `bs_raid.json` from version 2 or 3 is copied to `backups/` and converted with your values: `Charges` is now `ChargesToDestroy`, `Explosives` is `ModCharges`, and `Damage` is split into `WeakSpots` and `Destruction`. `Logs` becomes `Planks` and `Hologram` becomes `Blueprint`, `DoorsOnly` `1` becomes `RaidMode` `2`, and an `Explosives.MaxTier` below `4` sets the rows of the tiers above it to `0`.
 
 ### Schedule
 
@@ -443,13 +443,13 @@ How many charges each piece takes, from the strong side. A `0` means that charge
 
 ### WeakSpots
 
-A charge on these spots counts for more. You don't have to do the math: the Rules tab of the Build view and the server log show how many charges that makes for each tier, for example `raid charges from the inside of a wall (x1.25): Planks 4/2 -> 4/2, Armored 8/4 -> 7/4, Bastion 12/6 -> 10/5`.
+A charge on these spots counts for more. You don't have to do the math: the Rules tab of the Build view and the server log show how many charges that makes for each tier, for example `raid charges from the inside of a wall (x1.25): Planks 4/2 -> 4/2, Metal 8/4 -> 7/4, Concrete 12/6 -> 10/5`.
 
 | Key | Default | Description |
 |---|---|---|
 | `PlanksHingeMultiplier` | `1.5` | A charge on the hinge of a planks door counts 1.5 times. |
-| `ArmoredHingeMultiplier` | `1.2` | The same on the hinge of an armored door. |
-| `BastionHingeMultiplier` | `1.2` | The same on the hinge of a bastion or reinforced door. |
+| `MetalHingeMultiplier` | `1.2` | The same on the hinge of a metal door. |
+| `ConcreteHingeMultiplier` | `1.2` | The same on the hinge of a concrete or reinforced door. |
 | `InnerSideMultiplier` | `1.25` | A charge on the inner side of a wall or a palisade section counts 1.25 times. |
 | `HingeRadius` | `0.35` | *Advanced.* A charge this close (m) to a hinge counts as on the hinge. |
 
@@ -458,8 +458,8 @@ With the default table these are the charges (homemade / heavy):
 | Tier | Strong side of a wall | Inner side of a wall | Door, strong side | Door hinge |
 |---|---|---|---|---|
 | Planks | 4 / 2 | 4 / 2 | 2 / 1 | 2 / 1 |
-| Armored | 8 / 4 | 7 / 4 | 4 / 2 | 4 / 2 |
-| Bastion | 12 / 6 | 10 / 5 | 6 / 3 | 5 / 3 |
+| Metal | 8 / 4 | 7 / 4 | 4 / 2 | 4 / 2 |
+| Concrete | 12 / 6 | 10 / 5 | 6 / 3 | 5 / 3 |
 
 ### ModCharges
 

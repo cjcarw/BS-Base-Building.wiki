@@ -154,7 +154,7 @@ The blueprint unfolds like a map. It has these tabs:
 Hold a hammer and look at a piece:
 
 - Hold left click to do the main job. It upgrades the piece, or repairs it if it is damaged or already at its last tier.
-- Hold right click to open the hammer wheel: *Upgrade*, *Repair*, *Rotate* and *Dismantle*. Right after you build something it also shows *Undo*, and on bastion doors *Switch to …*. Let go on an option to start it.
+- Hold right click to open the hammer wheel: *Upgrade*, *Repair*, *Rotate* and *Dismantle*. Right after you build something it also shows *Undo*, and on concrete doors *Switch to …*. Let go on an option to start it.
 - The wheel doesn't open for 3 seconds after you are hit, or if another player with raised hands is within 5 m.
 
 Hatchets, axes and the sledgehammer upgrade and repair with a held click. The crowbar only dismantles. More in [[Upgrade Repair and Dismantle]].

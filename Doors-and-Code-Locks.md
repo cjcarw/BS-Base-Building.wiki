@@ -1,6 +1,6 @@
 # 🚪 Doors and Code Locks
 
-![A door, a double gate and a roll-up garage door in plank walls, then an armored door and a reinforced bastion door](images/doors.jpg)
+![A door, a double gate and a roll-up garage door in plank walls, then a metal door and a reinforced concrete door](images/doors.jpg)
 
 ## 🚪 Doors, gates and hatches
 
@@ -44,9 +44,9 @@ Each door takes one lock. These pieces take a code lock: doors, gates, the garag
 
 These pieces don't take one: louvred shutters, glass, grilles, embrasure plates, nailed boards, the hangar roof, the roof hatches 3 × 3 and 4 × 4, and the fake wall and floor.
 
-![A bastion door with a code lock](images/game-bastion-door.jpg)
+![A concrete door with a code lock](images/game-bastion-door.jpg)
 
-*In the game: a bastion door with a code lock.*
+*In the game: a concrete door with a code lock.*
 
 ### Vanilla code lock (DayZ 1.30)
 

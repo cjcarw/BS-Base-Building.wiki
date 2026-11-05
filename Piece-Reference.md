@@ -4,9 +4,9 @@ All the pieces of the build wheel, with their size, where they go, their tiers, 
 
 - Each cost is for that step only.
 - Nails and wire are in italics. They are free by default (`Pieces.FreeMaterials`).
-- Bastion costs use the default recipe, blocks (`Pieces.ConcreteRecipeType` set to `0`).
+- Concrete costs use the default recipe, blocks (`Pieces.ConcreteRecipeType` set to `0`).
 - The id after each name is what `DisabledPieces` uses. The class names are for `CostOverrides`, `types.xml` and admin tools.
-- Tiers are listed in upgrade order. When a step has two options, like bastion or reinforced on a door, both are listed.
+- Tiers are listed in upgrade order. When a step has two options, like concrete or reinforced on a door, both are listed.
 
 ### 🔗 Groups
 
@@ -38,8 +38,8 @@ A triangle: 60° corners and towers.
 | blueprint | `BSBB_FOUND3_HOLO` | free | 100 |
 | frame | `BSBB_FOUND3_FR` | 3 planks, *6 nails* | 500 |
 | logs | `BSBB_FOUND3_T1` | 4 logs, 7 planks, *26 nails* | 2500 |
-| armored | `BSBB_FOUND3_T2` | 8 metal sheets, *30 nails*, *2 wire rolls* | 5000 |
-| bastion | `BSBB_FOUND3_T3` | 3 concrete blocks, 4 cement bags, *2 wire rolls* | 9000 |
+| metal | `BSBB_FOUND3_T2` | 8 metal sheets, *30 nails*, *2 wire rolls* | 5000 |
+| concrete | `BSBB_FOUND3_T3` | 3 concrete blocks, 4 cement bags, *2 wire rolls* | 9000 |
 
 ### Stilted foundation (`FOUND4`)
 
@@ -53,8 +53,8 @@ The legs reach down to the ground by themselves. Next to another foundation it e
 | blueprint | `BSBB_FOUND4_HOLO` | free | 100 |
 | frame | `BSBB_FOUND4_FR` | 3 planks, *6 nails* | 500 |
 | logs | `BSBB_FOUND4_T1` | 4 logs, 7 planks, *26 nails* | 2500 |
-| armored | `BSBB_FOUND4_T2` | 10 metal sheets, *40 nails*, *2 wire rolls* | 5000 |
-| bastion | `BSBB_FOUND4_T3` | 3 concrete blocks, 5 cement bags, *2 wire rolls* | 9000 |
+| metal | `BSBB_FOUND4_T2` | 10 metal sheets, *40 nails*, *2 wire rolls* | 5000 |
+| concrete | `BSBB_FOUND4_T3` | 3 concrete blocks, 5 cement bags, *2 wire rolls* | 9000 |
 
 ### Triangular floor (`FLOOR3`)
 
@@ -68,8 +68,8 @@ Triangular floor, above a triangular foundation.
 | blueprint | `BSBB_FLOOR3_HOLO` | free | 100 |
 | frame | `BSBB_FLOOR3_FR` | 3 planks, *6 nails* | 500 |
 | logs | `BSBB_FLOOR3_T1` | 4 logs, 7 planks, *26 nails* | 2500 |
-| armored | `BSBB_FLOOR3_T2` | 4 metal sheets, *16 nails* | 5000 |
-| bastion | `BSBB_FLOOR3_T3` | 2 concrete blocks, 2 cement bags | 9000 |
+| metal | `BSBB_FLOOR3_T2` | 4 metal sheets, *16 nails* | 5000 |
+| concrete | `BSBB_FLOOR3_T3` | 2 concrete blocks, 2 cement bags | 9000 |
 
 ### Floor (`FLOOR4`)
 
@@ -83,8 +83,8 @@ Triangular floor, above a triangular foundation.
 | blueprint | `BSBB_FLOOR4_HOLO` | free | 100 |
 | frame | `BSBB_FLOOR4_FR` | 3 planks, *6 nails* | 500 |
 | logs | `BSBB_FLOOR4_T1` | 4 logs, 7 planks, *26 nails* | 2500 |
-| armored | `BSBB_FLOOR4_T2` | 6 metal sheets, *24 nails* | 5000 |
-| bastion | `BSBB_FLOOR4_T3` | 2 concrete blocks, 3 cement bags, *1 wire roll* | 9000 |
+| metal | `BSBB_FLOOR4_T2` | 6 metal sheets, *24 nails* | 5000 |
+| concrete | `BSBB_FLOOR4_T3` | 2 concrete blocks, 3 cement bags, *1 wire roll* | 9000 |
 
 ### Stairwell floor (`FLOORSTAIR`)
 
@@ -98,8 +98,8 @@ The floor with the well for the stairs coming up from below.
 | blueprint | `BSBB_FLOORSTAIR_HOLO` | free | 100 |
 | frame | `BSBB_FLOORSTAIR_FR` | 3 planks, *6 nails* | 500 |
 | logs | `BSBB_FLOORSTAIR_T1` | 4 logs, 7 planks, *26 nails* | 2500 |
-| armored | `BSBB_FLOORSTAIR_T2` | 5 metal sheets, *20 nails* | 5000 |
-| bastion | `BSBB_FLOORSTAIR_T3` | 2 concrete blocks, 3 cement bags | 9000 |
+| metal | `BSBB_FLOORSTAIR_T2` | 5 metal sheets, *20 nails* | 5000 |
+| concrete | `BSBB_FLOORSTAIR_T3` | 2 concrete blocks, 3 cement bags | 9000 |
 
 ### Fake Floor (`FAKEFLOOR`)
 
@@ -113,8 +113,8 @@ A common floor with a hidden hatch. To climb back from the room below you need a
 | blueprint | `BSBB_FAKEFLOOR_HOLO` | free | 100 |
 | frame | `BSBB_FAKEFLOOR_FR` | 3 planks, *6 nails* | 500 |
 | logs | `BSBB_FAKEFLOOR_T1` | 4 logs, 7 planks, *26 nails*, *1 wire roll* | 2500 |
-| armored | `BSBB_FAKEFLOOR_T2` | 6 metal sheets, *24 nails* | 5000 |
-| bastion | `BSBB_FAKEFLOOR_T3` | 2 concrete blocks, 3 cement bags, *1 wire roll* | 9000 |
+| metal | `BSBB_FAKEFLOOR_T2` | 6 metal sheets, *24 nails* | 5000 |
+| concrete | `BSBB_FAKEFLOOR_T3` | 2 concrete blocks, 3 cement bags, *1 wire roll* | 9000 |
 
 ### Floor with hatch (`FLOORHATCH`)
 
@@ -128,8 +128,8 @@ The same floor with an opening for a hatch with a ladder.
 | blueprint | `BSBB_FLOORHATCH_HOLO` | free | 100 |
 | frame | `BSBB_FLOORHATCH_FR` | 3 planks, *6 nails* | 500 |
 | logs | `BSBB_FLOORHATCH_T1` | 4 logs, 7 planks, *26 nails* | 2500 |
-| armored | `BSBB_FLOORHATCH_T2` | 6 metal sheets, *24 nails* | 5000 |
-| bastion | `BSBB_FLOORHATCH_T3` | 2 concrete blocks, 3 cement bags, *1 wire roll* | 9000 |
+| metal | `BSBB_FLOORHATCH_T2` | 6 metal sheets, *24 nails* | 5000 |
+| concrete | `BSBB_FLOORHATCH_T3` | 2 concrete blocks, 3 cement bags, *1 wire roll* | 9000 |
 
 ### Triangle floor with hatch (`FLOORHATCH3`)
 
@@ -143,8 +143,8 @@ Triangular floor with an opening for the compact hatch.
 | blueprint | `BSBB_FLOORHATCH3_HOLO` | free | 100 |
 | frame | `BSBB_FLOORHATCH3_FR` | 3 planks, *6 nails* | 500 |
 | logs | `BSBB_FLOORHATCH3_T1` | 4 logs, 7 planks, *26 nails* | 2500 |
-| armored | `BSBB_FLOORHATCH3_T2` | 4 metal sheets, *18 nails* | 5000 |
-| bastion | `BSBB_FLOORHATCH3_T3` | 2 concrete blocks, 2 cement bags | 9000 |
+| metal | `BSBB_FLOORHATCH3_T2` | 4 metal sheets, *18 nails* | 5000 |
+| concrete | `BSBB_FLOORHATCH3_T3` | 2 concrete blocks, 2 cement bags | 9000 |
 
 ### Short post (`POST15`)
 
@@ -158,8 +158,8 @@ Short post, for a floor at half height.
 | blueprint | `BSBB_POST15_HOLO` | free | 100 |
 | frame | `BSBB_POST15_FR` | 2 planks, *3 nails* | 300 |
 | logs | `BSBB_POST15_T1` | 2 logs, 3 planks, *13 nails* | 1500 |
-| armored | `BSBB_POST15_T2` | 1 metal sheet, *6 nails*, *1 wire roll* | 3000 |
-| bastion | `BSBB_POST15_T3` | 1 concrete block, 1 cement bag, *1 wire roll* | 5500 |
+| metal | `BSBB_POST15_T2` | 1 metal sheet, *6 nails*, *1 wire roll* | 3000 |
+| concrete | `BSBB_POST15_T3` | 1 concrete block, 1 cement bag, *1 wire roll* | 5500 |
 
 ### Post (`POST3`)
 
@@ -173,8 +173,8 @@ Corner post: holds up a floor with no walls under it.
 | blueprint | `BSBB_POST3_HOLO` | free | 100 |
 | frame | `BSBB_POST3_FR` | 2 planks, *3 nails* | 500 |
 | logs | `BSBB_POST3_T1` | 2 logs, 3 planks, *13 nails* | 2500 |
-| armored | `BSBB_POST3_T2` | 2 metal sheets, *8 nails*, *1 wire roll* | 5000 |
-| bastion | `BSBB_POST3_T3` | 1 concrete block, 1 cement bag, *1 wire roll* | 9000 |
+| metal | `BSBB_POST3_T2` | 2 metal sheets, *8 nails*, *1 wire roll* | 5000 |
+| concrete | `BSBB_POST3_T3` | 1 concrete block, 1 cement bag, *1 wire roll* | 9000 |
 
 ### Log ramp (`RAMP4`)
 
@@ -188,8 +188,8 @@ Climbs 1.5 m between a foundation and a lower one.
 | blueprint | `BSBB_RAMP4_HOLO` | free | 100 |
 | frame | `BSBB_RAMP4_FR` | 3 planks, *6 nails* | 500 |
 | logs | `BSBB_RAMP4_T1` | 4 logs, 7 planks, *26 nails* | 2500 |
-| armored | `BSBB_RAMP4_T2` | 4 metal sheets, *16 nails* | 5000 |
-| bastion | `BSBB_RAMP4_T3` | 2 concrete blocks, 2 cement bags | 9000 |
+| metal | `BSBB_RAMP4_T2` | 4 metal sheets, *16 nails* | 5000 |
+| concrete | `BSBB_RAMP4_T3` | 2 concrete blocks, 2 cement bags | 9000 |
 
 
 ---
@@ -208,8 +208,8 @@ For the edge of a terrace or a porch.
 | blueprint | `BSBB_RAIL4_HOLO` | free | 100 |
 | frame | `BSBB_RAIL4_FR` | 2 planks, *3 nails* | 300 |
 | logs | `BSBB_RAIL4_T1` | 2 logs, 3 planks, *13 nails* | 1500 |
-| armored | `BSBB_RAIL4_T2` | 4 metal sheets, *15 nails*, *1 wire roll* | 3000 |
-| bastion | `BSBB_RAIL4_T3` | 1 cement bag, 4 metal sheets, *1 wire roll* | 5500 |
+| metal | `BSBB_RAIL4_T2` | 4 metal sheets, *15 nails*, *1 wire roll* | 3000 |
+| concrete | `BSBB_RAIL4_T3` | 1 cement bag, 4 metal sheets, *1 wire roll* | 5500 |
 
 ### Narrow wall (`WALL2`)
 
@@ -223,8 +223,8 @@ For the edge of a terrace or a porch.
 | blueprint | `BSBB_WALL2_HOLO` | free | 100 |
 | frame | `BSBB_WALL2_FR` | 2 planks, *3 nails* | 300 |
 | planks | `BSBB_WALL2_PLK` | 6 planks, *18 nails*, *1 wire roll* | 900 |
-| armored | `BSBB_WALL2_T2` | 4 metal sheets, *15 nails*, *1 wire roll* | 3000 |
-| bastion | `BSBB_WALL2_T3` | 2 concrete blocks, 2 cement bags, *1 wire roll* | 5500 |
+| metal | `BSBB_WALL2_T2` | 4 metal sheets, *15 nails*, *1 wire roll* | 3000 |
+| concrete | `BSBB_WALL2_T3` | 2 concrete blocks, 2 cement bags, *1 wire roll* | 5500 |
 
 ### Narrow doorway wall (`WALL2DOOR`)
 
@@ -238,8 +238,8 @@ For the edge of a terrace or a porch.
 | blueprint | `BSBB_WALL2DOOR_HOLO` | free | 100 |
 | frame | `BSBB_WALL2DOOR_FR` | 2 planks, *3 nails* | 300 |
 | planks | `BSBB_WALL2DOOR_PLK` | 6 planks, *18 nails*, *1 wire roll* | 900 |
-| armored | `BSBB_WALL2DOOR_T2` | 4 metal sheets, *15 nails*, *1 wire roll* | 3000 |
-| bastion | `BSBB_WALL2DOOR_T3` | 2 concrete blocks, 2 cement bags, *1 wire roll* | 5500 |
+| metal | `BSBB_WALL2DOOR_T2` | 4 metal sheets, *15 nails*, *1 wire roll* | 3000 |
+| concrete | `BSBB_WALL2DOOR_T3` | 2 concrete blocks, 2 cement bags, *1 wire roll* | 5500 |
 | reinforced | `BSBB_WALL2DOOR_T3B` | 2 concrete blocks, 2 cement bags, *1 wire roll* | 5500 |
 
 ### Narrow window wall (`WALL2WIN`)
@@ -254,8 +254,8 @@ For the edge of a terrace or a porch.
 | blueprint | `BSBB_WALL2WIN_HOLO` | free | 100 |
 | frame | `BSBB_WALL2WIN_FR` | 2 planks, *3 nails* | 300 |
 | planks | `BSBB_WALL2WIN_PLK` | 6 planks, *18 nails*, *1 wire roll* | 900 |
-| armored | `BSBB_WALL2WIN_T2` | 4 metal sheets, *15 nails*, *1 wire roll* | 3000 |
-| bastion | `BSBB_WALL2WIN_T3` | 2 concrete blocks, 2 cement bags, *1 wire roll* | 5500 |
+| metal | `BSBB_WALL2WIN_T2` | 4 metal sheets, *15 nails*, *1 wire roll* | 3000 |
+| concrete | `BSBB_WALL2WIN_T3` | 2 concrete blocks, 2 cement bags, *1 wire roll* | 5500 |
 
 ### Wall (`WALL4`)
 
@@ -269,8 +269,8 @@ Takes the whole edge. It goes up as a frame; Upgrade adds the planks.
 | blueprint | `BSBB_WALL4_HOLO` | free | 100 |
 | frame | `BSBB_WALL4_FR` | 3 planks, *6 nails* | 500 |
 | planks | `BSBB_WALL4_PLK` | 13 planks, *36 nails*, *1 wire roll* | 1500 |
-| armored | `BSBB_WALL4_T2` | 8 metal sheets, *30 nails*, *2 wire rolls* | 5000 |
-| bastion | `BSBB_WALL4_T3` | 3 concrete blocks, 3 cement bags, *2 wire rolls* | 9000 |
+| metal | `BSBB_WALL4_T2` | 8 metal sheets, *30 nails*, *2 wire rolls* | 5000 |
+| concrete | `BSBB_WALL4_T3` | 3 concrete blocks, 3 cement bags, *2 wire rolls* | 9000 |
 
 ### Loophole wall (`WALLSLIT`)
 
@@ -284,8 +284,8 @@ Three narrow loopholes to shoot from inside.
 | blueprint | `BSBB_WALLSLIT_HOLO` | free | 100 |
 | frame | `BSBB_WALLSLIT_FR` | 3 planks, *6 nails* | 500 |
 | planks | `BSBB_WALLSLIT_PLK` | 13 planks, *36 nails*, *1 wire roll* | 1500 |
-| armored | `BSBB_WALLSLIT_T2` | 8 metal sheets, *30 nails*, *2 wire rolls* | 5000 |
-| bastion | `BSBB_WALLSLIT_T3` | 3 concrete blocks, 3 cement bags, *2 wire rolls* | 9000 |
+| metal | `BSBB_WALLSLIT_T2` | 8 metal sheets, *30 nails*, *2 wire rolls* | 5000 |
+| concrete | `BSBB_WALLSLIT_T3` | 3 concrete blocks, 3 cement bags, *2 wire rolls* | 9000 |
 
 ### Gateway wall (`WALLDOUBLE`)
 
@@ -299,8 +299,8 @@ Three narrow loopholes to shoot from inside.
 | blueprint | `BSBB_WALLDOUBLE_HOLO` | free | 100 |
 | frame | `BSBB_WALLDOUBLE_FR` | 3 planks, *6 nails* | 500 |
 | planks | `BSBB_WALLDOUBLE_PLK` | 13 planks, *36 nails*, *1 wire roll* | 1500 |
-| armored | `BSBB_WALLDOUBLE_T2` | 8 metal sheets, *30 nails*, *2 wire rolls* | 5000 |
-| bastion | `BSBB_WALLDOUBLE_T3` | 3 concrete blocks, 3 cement bags, *2 wire rolls* | 9000 |
+| metal | `BSBB_WALLDOUBLE_T2` | 8 metal sheets, *30 nails*, *2 wire rolls* | 5000 |
+| concrete | `BSBB_WALLDOUBLE_T3` | 3 concrete blocks, 3 cement bags, *2 wire rolls* | 9000 |
 | reinforced | `BSBB_WALLDOUBLE_T3B` | 3 concrete blocks, 3 cement bags, *2 wire rolls* | 9000 |
 
 ### Fake Wall (`FAKEWALL`)
@@ -315,8 +315,8 @@ A common wall with a panel that opens toward its inner face. Only you and your t
 | blueprint | `BSBB_FAKEWALL_HOLO` | free | 100 |
 | frame | `BSBB_FAKEWALL_FR` | 3 planks, *6 nails* | 500 |
 | planks | `BSBB_FAKEWALL_PLK` | 13 planks, *36 nails*, *2 wire rolls* | 1500 |
-| armored | `BSBB_FAKEWALL_T2` | 8 metal sheets, *30 nails*, *2 wire rolls* | 5000 |
-| bastion | `BSBB_FAKEWALL_T3` | 3 concrete blocks, 3 cement bags, *2 wire rolls* | 9000 |
+| metal | `BSBB_FAKEWALL_T2` | 8 metal sheets, *30 nails*, *2 wire rolls* | 5000 |
+| concrete | `BSBB_FAKEWALL_T3` | 3 concrete blocks, 3 cement bags, *2 wire rolls* | 9000 |
 
 ### Hangar wall (`WALLHANGAR`)
 
@@ -330,8 +330,8 @@ Two-module wall for a vehicle bay: it sits on the edge of two slabs in a row.
 | blueprint | `BSBB_WALLHANGAR_HOLO` | free | 100 |
 | frame | `BSBB_WALLHANGAR_FR` | 6 planks, *15 nails*, *1 wire roll* | 600 |
 | planks | `BSBB_WALLHANGAR_PLK` | 24 planks, *65 nails*, *3 wire rolls* | 1800 |
-| armored | `BSBB_WALLHANGAR_T2` | 12 metal sheets, *50 nails*, *3 wire rolls* | 6000 |
-| bastion | `BSBB_WALLHANGAR_T3` | 5 concrete blocks, 5 cement bags, *3 wire rolls* | 10800 |
+| metal | `BSBB_WALLHANGAR_T2` | 12 metal sheets, *50 nails*, *3 wire rolls* | 6000 |
+| concrete | `BSBB_WALLHANGAR_T3` | 5 concrete blocks, 5 cement bags, *3 wire rolls* | 10800 |
 
 ### Parapet (`WALLHALF`)
 
@@ -345,8 +345,8 @@ Half wall, 1.5 m: covers you up to the chest and you shoot over it.
 | blueprint | `BSBB_WALLHALF_HOLO` | free | 100 |
 | frame | `BSBB_WALLHALF_FR` | 2 planks, *3 nails* | 300 |
 | planks | `BSBB_WALLHALF_PLK` | 6 planks, *18 nails*, *1 wire roll* | 900 |
-| armored | `BSBB_WALLHALF_T2` | 4 metal sheets, *15 nails*, *1 wire roll* | 3000 |
-| bastion | `BSBB_WALLHALF_T3` | 2 concrete blocks, 2 cement bags, *1 wire roll* | 5500 |
+| metal | `BSBB_WALLHALF_T2` | 4 metal sheets, *15 nails*, *1 wire roll* | 3000 |
+| concrete | `BSBB_WALLHALF_T3` | 2 concrete blocks, 2 cement bags, *1 wire roll* | 5500 |
 
 ### Doorway wall (`WALLDOOR`)
 
@@ -360,8 +360,8 @@ The doorway; the door leaf goes into it later.
 | blueprint | `BSBB_WALLDOOR_HOLO` | free | 100 |
 | frame | `BSBB_WALLDOOR_FR` | 3 planks, *6 nails* | 500 |
 | planks | `BSBB_WALLDOOR_PLK` | 13 planks, *36 nails*, *1 wire roll* | 1500 |
-| armored | `BSBB_WALLDOOR_T2` | 8 metal sheets, *30 nails*, *2 wire rolls* | 5000 |
-| bastion | `BSBB_WALLDOOR_T3` | 3 concrete blocks, 3 cement bags, *2 wire rolls* | 9000 |
+| metal | `BSBB_WALLDOOR_T2` | 8 metal sheets, *30 nails*, *2 wire rolls* | 5000 |
+| concrete | `BSBB_WALLDOOR_T3` | 3 concrete blocks, 3 cement bags, *2 wire rolls* | 9000 |
 | reinforced | `BSBB_WALLDOOR_T3B` | 3 concrete blocks, 3 cement bags, *2 wire rolls* | 9000 |
 
 ### Window wall (`WALLWIN`)
@@ -376,8 +376,8 @@ The doorway; the door leaf goes into it later.
 | blueprint | `BSBB_WALLWIN_HOLO` | free | 100 |
 | frame | `BSBB_WALLWIN_FR` | 3 planks, *6 nails* | 500 |
 | planks | `BSBB_WALLWIN_PLK` | 13 planks, *36 nails*, *1 wire roll* | 1500 |
-| armored | `BSBB_WALLWIN_T2` | 8 metal sheets, *30 nails*, *2 wire rolls* | 5000 |
-| bastion | `BSBB_WALLWIN_T3` | 3 concrete blocks, 3 cement bags, *2 wire rolls* | 9000 |
+| metal | `BSBB_WALLWIN_T2` | 8 metal sheets, *30 nails*, *2 wire rolls* | 5000 |
+| concrete | `BSBB_WALLWIN_T3` | 3 concrete blocks, 3 cement bags, *2 wire rolls* | 9000 |
 
 ### Double window wall (`WALLWIN2`)
 
@@ -391,8 +391,8 @@ Two windows in the same wall.
 | blueprint | `BSBB_WALLWIN2_HOLO` | free | 100 |
 | frame | `BSBB_WALLWIN2_FR` | 3 planks, *6 nails* | 500 |
 | planks | `BSBB_WALLWIN2_PLK` | 13 planks, *36 nails*, *1 wire roll* | 1500 |
-| armored | `BSBB_WALLWIN2_T2` | 8 metal sheets, *30 nails*, *2 wire rolls* | 5000 |
-| bastion | `BSBB_WALLWIN2_T3` | 3 concrete blocks, 3 cement bags, *2 wire rolls* | 9000 |
+| metal | `BSBB_WALLWIN2_T2` | 8 metal sheets, *30 nails*, *2 wire rolls* | 5000 |
+| concrete | `BSBB_WALLWIN2_T3` | 3 concrete blocks, 3 cement bags, *2 wire rolls* | 9000 |
 
 ### Wide window wall (`WALLWINL`)
 
@@ -406,8 +406,8 @@ A wide opening to watch the whole front.
 | blueprint | `BSBB_WALLWINL_HOLO` | free | 100 |
 | frame | `BSBB_WALLWINL_FR` | 3 planks, *6 nails* | 500 |
 | planks | `BSBB_WALLWINL_PLK` | 13 planks, *36 nails*, *1 wire roll* | 1500 |
-| armored | `BSBB_WALLWINL_T2` | 8 metal sheets, *30 nails*, *2 wire rolls* | 5000 |
-| bastion | `BSBB_WALLWINL_T3` | 3 concrete blocks, 3 cement bags, *2 wire rolls* | 9000 |
+| metal | `BSBB_WALLWINL_T2` | 8 metal sheets, *30 nails*, *2 wire rolls* | 5000 |
+| concrete | `BSBB_WALLWINL_T3` | 3 concrete blocks, 3 cement bags, *2 wire rolls* | 9000 |
 
 ### Embrasure wall (`WALLWINS`)
 
@@ -421,8 +421,8 @@ A slit at eye level: shoot without leaning out.
 | blueprint | `BSBB_WALLWINS_HOLO` | free | 100 |
 | frame | `BSBB_WALLWINS_FR` | 3 planks, *6 nails* | 500 |
 | planks | `BSBB_WALLWINS_PLK` | 13 planks, *36 nails*, *1 wire roll* | 1500 |
-| armored | `BSBB_WALLWINS_T2` | 8 metal sheets, *30 nails*, *2 wire rolls* | 5000 |
-| bastion | `BSBB_WALLWINS_T3` | 3 concrete blocks, 3 cement bags, *2 wire rolls* | 9000 |
+| metal | `BSBB_WALLWINS_T2` | 8 metal sheets, *30 nails*, *2 wire rolls* | 5000 |
+| concrete | `BSBB_WALLWINS_T3` | 3 concrete blocks, 3 cement bags, *2 wire rolls* | 9000 |
 
 
 ---
@@ -440,8 +440,8 @@ Roll-up door: lets a vehicle through.
 |---|---|---|---|
 | blueprint | `BSBB_SHUTTER_HOLO` | free | 100 |
 | wood | `BSBB_SHUTTER_T1` | 12 planks, *30 nails*, 1 metal sheet, *1 wire roll* | 1500 |
-| armored | `BSBB_SHUTTER_T2` | 8 metal sheets, *20 nails*, *2 wire rolls* | 3000 |
-| bastion | `BSBB_SHUTTER_T3` | 2 cement bags, 8 metal sheets, *2 wire rolls* | 5000 |
+| metal | `BSBB_SHUTTER_T2` | 8 metal sheets, *20 nails*, *2 wire rolls* | 3000 |
+| concrete | `BSBB_SHUTTER_T3` | 2 cement bags, 8 metal sheets, *2 wire rolls* | 5000 |
 | reinforced | `BSBB_SHUTTER_T3B` | 2 cement bags, 8 metal sheets, *2 wire rolls* | 5000 |
 
 ### Double Door Frame (`FRAMEDOUBLE`)
@@ -455,8 +455,8 @@ The gateway of the gateway wall, without the wall. The double gate goes into it 
 |---|---|---|---|
 | blueprint | `BSBB_FRAMEDOUBLE_HOLO` | free | 100 |
 | wood | `BSBB_FRAMEDOUBLE_T1` | 8 planks, *20 nails* | 2000 |
-| armored | `BSBB_FRAMEDOUBLE_T2` | 4 metal sheets, *16 nails*, *1 wire roll* | 4000 |
-| bastion | `BSBB_FRAMEDOUBLE_T3` | 2 concrete blocks, 2 cement bags, *1 wire roll* | 7500 |
+| metal | `BSBB_FRAMEDOUBLE_T2` | 4 metal sheets, *16 nails*, *1 wire roll* | 4000 |
+| concrete | `BSBB_FRAMEDOUBLE_T3` | 2 concrete blocks, 2 cement bags, *1 wire roll* | 7500 |
 
 ### Door Frame (`FRAMEDOOR`)
 
@@ -469,8 +469,8 @@ The doorway of the doorway wall, without the wall: on the ground, on a floor or 
 |---|---|---|---|
 | blueprint | `BSBB_FRAMEDOOR_HOLO` | free | 100 |
 | wood | `BSBB_FRAMEDOOR_T1` | 6 planks, *16 nails* | 2000 |
-| armored | `BSBB_FRAMEDOOR_T2` | 3 metal sheets, *12 nails*, *1 wire roll* | 4000 |
-| bastion | `BSBB_FRAMEDOOR_T3` | 1 concrete block, 1 cement bag, *1 wire roll* | 7500 |
+| metal | `BSBB_FRAMEDOOR_T2` | 3 metal sheets, *12 nails*, *1 wire roll* | 4000 |
+| concrete | `BSBB_FRAMEDOOR_T3` | 1 concrete block, 1 cement bag, *1 wire roll* | 7500 |
 
 ### Door (`DOOR1`)
 
@@ -483,8 +483,8 @@ Door leaf with a lock; hinges on the left.
 |---|---|---|---|
 | blueprint | `BSBB_DOOR1_HOLO` | free | 100 |
 | wood | `BSBB_DOOR1_T1` | 8 planks, *20 nails*, *1 wire roll* | 1250 |
-| armored | `BSBB_DOOR1_T2` | 3 metal sheets, *20 nails*, *1 wire roll* | 2500 |
-| bastion | `BSBB_DOOR1_T3` | 2 cement bags, 5 metal sheets, *1 wire roll* | 4500 |
+| metal | `BSBB_DOOR1_T2` | 3 metal sheets, *20 nails*, *1 wire roll* | 2500 |
+| concrete | `BSBB_DOOR1_T3` | 2 cement bags, 5 metal sheets, *1 wire roll* | 4500 |
 | reinforced | `BSBB_DOOR1_T3B` | 2 cement bags, 5 metal sheets, *1 wire roll* | 4500 |
 
 ### Door (right-hinged) (`DOOR1R`)
@@ -498,8 +498,8 @@ The same door with the hinges on the right.
 |---|---|---|---|
 | blueprint | `BSBB_DOOR1R_HOLO` | free | 100 |
 | wood | `BSBB_DOOR1R_T1` | 8 planks, *20 nails*, *1 wire roll* | 1250 |
-| armored | `BSBB_DOOR1R_T2` | 3 metal sheets, *20 nails*, *1 wire roll* | 2500 |
-| bastion | `BSBB_DOOR1R_T3` | 2 cement bags, 5 metal sheets, *1 wire roll* | 4500 |
+| metal | `BSBB_DOOR1R_T2` | 3 metal sheets, *20 nails*, *1 wire roll* | 2500 |
+| concrete | `BSBB_DOOR1R_T3` | 2 cement bags, 5 metal sheets, *1 wire roll* | 4500 |
 | reinforced | `BSBB_DOOR1R_T3B` | 2 cement bags, 5 metal sheets, *1 wire roll* | 4500 |
 
 ### Double gate (`DOOR2`)
@@ -513,8 +513,8 @@ Two-leaf gate for the gateway.
 |---|---|---|---|
 | blueprint | `BSBB_DOOR2_HOLO` | free | 100 |
 | wood | `BSBB_DOOR2_T1` | 14 planks, *30 nails*, *2 wire rolls* | 1500 |
-| armored | `BSBB_DOOR2_T2` | 6 metal sheets, *30 nails*, *2 wire rolls* | 3000 |
-| bastion | `BSBB_DOOR2_T3` | 3 cement bags, 8 metal sheets, *2 wire rolls* | 5000 |
+| metal | `BSBB_DOOR2_T2` | 6 metal sheets, *30 nails*, *2 wire rolls* | 3000 |
+| concrete | `BSBB_DOOR2_T3` | 3 cement bags, 8 metal sheets, *2 wire rolls* | 5000 |
 | reinforced | `BSBB_DOOR2_T3B` | 3 cement bags, 8 metal sheets, *2 wire rolls* | 5000 |
 
 ### Hangar door (`HANGARDOOR`)
@@ -528,8 +528,8 @@ Folds inwards; wicket door with a peephole. It won't close on a vehicle where th
 |---|---|---|---|
 | blueprint | `BSBB_HANGARDOOR_HOLO` | free | 100 |
 | logs | `BSBB_HANGARDOOR_T1` | 24 planks, *60 nails*, *3 wire rolls*, 1 metal sheet | 1800 |
-| armored | `BSBB_HANGARDOOR_T2` | 14 metal sheets, *60 nails*, *4 wire rolls* | 3600 |
-| bastion | `BSBB_HANGARDOOR_T3` | 4 cement bags, 16 metal sheets, *4 wire rolls* | 6000 |
+| metal | `BSBB_HANGARDOOR_T2` | 14 metal sheets, *60 nails*, *4 wire rolls* | 3600 |
+| concrete | `BSBB_HANGARDOOR_T3` | 4 cement bags, 16 metal sheets, *4 wire rolls* | 6000 |
 | reinforced | `BSBB_HANGARDOOR_T3B` | 4 cement bags, 16 metal sheets, *4 wire rolls* | 6000 |
 
 ### Roof hatch (`ROOFLID`)
@@ -543,8 +543,8 @@ Flush lid with a fixed ladder and posts that rise when opened: it does not get i
 |---|---|---|---|
 | blueprint | `BSBB_ROOFLID_HOLO` | free | 100 |
 | wood | `BSBB_ROOFLID_T1` | 8 planks, *20 nails*, *1 wire roll* | 1250 |
-| armored | `BSBB_ROOFLID_T2` | 3 metal sheets, *16 nails*, *1 wire roll* | 2500 |
-| bastion | `BSBB_ROOFLID_T3` | 1 cement bag, 4 metal sheets, *1 wire roll* | 4500 |
+| metal | `BSBB_ROOFLID_T2` | 3 metal sheets, *16 nails*, *1 wire roll* | 2500 |
+| concrete | `BSBB_ROOFLID_T3` | 1 cement bag, 4 metal sheets, *1 wire roll* | 4500 |
 
 ### Hatch cover (`BLINDLID`)
 
@@ -557,8 +557,8 @@ Covers a murder hole: walk on it when closed.
 |---|---|---|---|
 | blueprint | `BSBB_BLINDLID_HOLO` | free | 100 |
 | wood | `BSBB_BLINDLID_T1` | 5 planks, *12 nails*, *1 wire roll* | 1250 |
-| armored | `BSBB_BLINDLID_T2` | 2 metal sheets, *10 nails*, *1 wire roll* | 2500 |
-| bastion | `BSBB_BLINDLID_T3` | 1 cement bag, 3 metal sheets, *1 wire roll* | 4500 |
+| metal | `BSBB_BLINDLID_T2` | 2 metal sheets, *10 nails*, *1 wire roll* | 2500 |
+| concrete | `BSBB_BLINDLID_T3` | 1 cement bag, 3 metal sheets, *1 wire roll* | 4500 |
 
 ### Hatch with ladder (`HATCHLADDER`)
 
@@ -571,8 +571,8 @@ Lid with a folding ladder for the floor opening.
 |---|---|---|---|
 | blueprint | `BSBB_HATCHLADDER_HOLO` | free | 100 |
 | wood | `BSBB_HATCHLADDER_T1` | 10 planks, *24 nails*, *1 wire roll* | 1250 |
-| armored | `BSBB_HATCHLADDER_T2` | 3 metal sheets, *16 nails*, *1 wire roll* | 2500 |
-| bastion | `BSBB_HATCHLADDER_T3` | 1 cement bag, 4 metal sheets, *1 wire roll* | 4500 |
+| metal | `BSBB_HATCHLADDER_T2` | 3 metal sheets, *16 nails*, *1 wire roll* | 2500 |
+| concrete | `BSBB_HATCHLADDER_T3` | 1 cement bag, 4 metal sheets, *1 wire roll* | 4500 |
 | reinforced | `BSBB_HATCHLADDER_T3B` | 1 cement bag, 4 metal sheets, *1 wire roll* | 4500 |
 
 ### Compact hatch with ladder (`HATCHLADDER3`)
@@ -586,8 +586,8 @@ The compact lid: fits the triangular floor and the square one.
 |---|---|---|---|
 | blueprint | `BSBB_HATCHLADDER3_HOLO` | free | 100 |
 | wood | `BSBB_HATCHLADDER3_T1` | 10 planks, *28 nails*, *1 wire roll* | 1250 |
-| armored | `BSBB_HATCHLADDER3_T2` | 3 metal sheets, *18 nails*, *1 wire roll* | 2500 |
-| bastion | `BSBB_HATCHLADDER3_T3` | 1 cement bag, 4 metal sheets, *1 wire roll* | 4500 |
+| metal | `BSBB_HATCHLADDER3_T2` | 3 metal sheets, *18 nails*, *1 wire roll* | 2500 |
+| concrete | `BSBB_HATCHLADDER3_T3` | 1 cement bag, 4 metal sheets, *1 wire roll* | 4500 |
 | reinforced | `BSBB_HATCHLADDER3_T3B` | 1 cement bag, 4 metal sheets, *1 wire roll* | 4500 |
 
 
@@ -642,8 +642,8 @@ Sliding steel shutter: opened and closed from inside.
 |---|---|---|---|
 | blueprint | `BSBB_WINSLIDE_HOLO` | free | 100 |
 | steel | `BSBB_WINSLIDE_T1` | 2 metal sheets, *10 nails* | 2200 |
-| armored | `BSBB_WINSLIDE_T2` | 2 metal sheets, *10 nails* | 3500 |
-| bastion | `BSBB_WINSLIDE_T3` | 1 cement bag, 3 metal sheets | 6300 |
+| metal | `BSBB_WINSLIDE_T2` | 2 metal sheets, *10 nails* | 3500 |
+| concrete | `BSBB_WINSLIDE_T3` | 1 cement bag, 3 metal sheets | 6300 |
 
 ### Sliding steel shutter (wide window) (`WINSLIDEL`)
 
@@ -656,8 +656,8 @@ Sliding steel shutter: opened and closed from inside.
 |---|---|---|---|
 | blueprint | `BSBB_WINSLIDEL_HOLO` | free | 100 |
 | steel | `BSBB_WINSLIDEL_T1` | 3 metal sheets, *14 nails* | 2600 |
-| armored | `BSBB_WINSLIDEL_T2` | 3 metal sheets, *14 nails* | 4200 |
-| bastion | `BSBB_WINSLIDEL_T3` | 2 cement bags, 4 metal sheets | 7600 |
+| metal | `BSBB_WINSLIDEL_T2` | 3 metal sheets, *14 nails* | 4200 |
+| concrete | `BSBB_WINSLIDEL_T3` | 2 cement bags, 4 metal sheets | 7600 |
 
 ### Sliding steel shutter (embrasure) (`WINSLIDES`)
 
@@ -670,8 +670,8 @@ Sliding steel shutter: opened and closed from inside.
 |---|---|---|---|
 | blueprint | `BSBB_WINSLIDES_HOLO` | free | 100 |
 | steel | `BSBB_WINSLIDES_T1` | 1 metal sheet, *6 nails* | 1800 |
-| armored | `BSBB_WINSLIDES_T2` | 1 metal sheet, *6 nails* | 2900 |
-| bastion | `BSBB_WINSLIDES_T3` | 1 cement bag, 1 metal sheet, *1 wire roll* | 5200 |
+| metal | `BSBB_WINSLIDES_T2` | 1 metal sheet, *6 nails* | 2900 |
+| concrete | `BSBB_WINSLIDES_T3` | 1 cement bag, 1 metal sheet, *1 wire roll* | 5200 |
 
 ### Louvred shutter (`WINLOUVER`)
 
@@ -684,7 +684,7 @@ Steel louvres: open, you see down and out, from afar nobody sees in.
 |---|---|---|---|
 | blueprint | `BSBB_WINLOUVER_HOLO` | free | 100 |
 | steel | `BSBB_WINLOUVER_T1` | 2 metal sheets, *10 nails* | 2200 |
-| armored | `BSBB_WINLOUVER_T2` | 2 metal sheets, *10 nails* | 3500 |
+| metal | `BSBB_WINLOUVER_T2` | 2 metal sheets, *10 nails* | 3500 |
 
 ### Louvred shutter (wide window) (`WINLOUVERL`)
 
@@ -697,7 +697,7 @@ Steel louvres: open, you see down and out, from afar nobody sees in.
 |---|---|---|---|
 | blueprint | `BSBB_WINLOUVERL_HOLO` | free | 100 |
 | steel | `BSBB_WINLOUVERL_T1` | 3 metal sheets, *14 nails* | 2600 |
-| armored | `BSBB_WINLOUVERL_T2` | 3 metal sheets, *14 nails* | 4200 |
+| metal | `BSBB_WINLOUVERL_T2` | 3 metal sheets, *14 nails* | 4200 |
 
 ### Louvred shutter (embrasure) (`WINLOUVERS`)
 
@@ -710,7 +710,7 @@ Steel louvres: open, you see down and out, from afar nobody sees in.
 |---|---|---|---|
 | blueprint | `BSBB_WINLOUVERS_HOLO` | free | 100 |
 | steel | `BSBB_WINLOUVERS_T1` | 1 metal sheet, *6 nails* | 1800 |
-| armored | `BSBB_WINLOUVERS_T2` | 1 metal sheet, *6 nails* | 2900 |
+| metal | `BSBB_WINLOUVERS_T2` | 1 metal sheet, *6 nails* | 2900 |
 
 ### Shutters (`WINSHUTTER`)
 
@@ -723,8 +723,8 @@ Two shutter leaves, opened from inside.
 |---|---|---|---|
 | blueprint | `BSBB_WINSHUTTER_HOLO` | free | 100 |
 | wood | `BSBB_WINSHUTTER_T1` | 4 planks, *12 nails* | 1000 |
-| armored | `BSBB_WINSHUTTER_T2` | 2 metal sheets, *8 nails* | 2000 |
-| bastion | `BSBB_WINSHUTTER_T3` | 1 cement bag, 3 metal sheets, *1 wire roll* | 3600 |
+| metal | `BSBB_WINSHUTTER_T2` | 2 metal sheets, *8 nails* | 2000 |
+| concrete | `BSBB_WINSHUTTER_T3` | 1 cement bag, 3 metal sheets, *1 wire roll* | 3600 |
 
 ### Shutters (wide window) (`WINSHUTTERL`)
 
@@ -737,8 +737,8 @@ Two shutter leaves, opened from inside.
 |---|---|---|---|
 | blueprint | `BSBB_WINSHUTTERL_HOLO` | free | 100 |
 | wood | `BSBB_WINSHUTTERL_T1` | 6 planks, *18 nails* | 1200 |
-| armored | `BSBB_WINSHUTTERL_T2` | 3 metal sheets, *12 nails* | 2400 |
-| bastion | `BSBB_WINSHUTTERL_T3` | 2 cement bags, 5 metal sheets, *1 wire roll* | 4300 |
+| metal | `BSBB_WINSHUTTERL_T2` | 3 metal sheets, *12 nails* | 2400 |
+| concrete | `BSBB_WINSHUTTERL_T3` | 2 cement bags, 5 metal sheets, *1 wire roll* | 4300 |
 
 ### Rebar grille (`WINBARS`)
 
@@ -751,7 +751,7 @@ Iron grille: you can see and shoot through it, but not climb through.
 |---|---|---|---|
 | blueprint | `BSBB_WINBARS_HOLO` | free | 100 |
 | steel | `BSBB_WINBARS_T1` | *2 wire rolls*, 1 metal sheet | 1500 |
-| armored | `BSBB_WINBARS_T2` | 2 metal sheets, *2 wire rolls* | 2400 |
+| metal | `BSBB_WINBARS_T2` | 2 metal sheets, *2 wire rolls* | 2400 |
 
 ### Grille (wide window) (`WINBARSL`)
 
@@ -764,7 +764,7 @@ Iron grille: you can see and shoot through it, but not climb through.
 |---|---|---|---|
 | blueprint | `BSBB_WINBARSL_HOLO` | free | 100 |
 | steel | `BSBB_WINBARSL_T1` | *3 wire rolls*, 2 metal sheets | 1800 |
-| armored | `BSBB_WINBARSL_T2` | 3 metal sheets, *3 wire rolls* | 2900 |
+| metal | `BSBB_WINBARSL_T2` | 3 metal sheets, *3 wire rolls* | 2900 |
 
 ### Grille (embrasure) (`WINBARSS`)
 
@@ -777,7 +777,7 @@ Iron grille: you can see and shoot through it, but not climb through.
 |---|---|---|---|
 | blueprint | `BSBB_WINBARSS_HOLO` | free | 100 |
 | steel | `BSBB_WINBARSS_T1` | *1 wire roll*, 1 metal sheet | 1200 |
-| armored | `BSBB_WINBARSS_T2` | 1 metal sheet, *1 wire roll* | 1900 |
+| metal | `BSBB_WINBARSS_T2` | 1 metal sheet, *1 wire roll* | 1900 |
 
 ### Embrasure plate (`WINSLIT`)
 
@@ -790,8 +790,8 @@ Steel plate with a slit to shoot through.
 |---|---|---|---|
 | blueprint | `BSBB_WINSLIT_HOLO` | free | 100 |
 | steel | `BSBB_WINSLIT_T1` | 2 metal sheets, *8 nails* | 2000 |
-| armored | `BSBB_WINSLIT_T2` | 2 metal sheets, *8 nails* | 3200 |
-| bastion | `BSBB_WINSLIT_T3` | 2 cement bags, 2 metal sheets | 5800 |
+| metal | `BSBB_WINSLIT_T2` | 2 metal sheets, *8 nails* | 3200 |
+| concrete | `BSBB_WINSLIT_T3` | 2 cement bags, 2 metal sheets | 5800 |
 
 ### Embrasure plate (wide window) (`WINSLITL`)
 
@@ -804,8 +804,8 @@ Steel plate with three firing slits: two standing, one crouching.
 |---|---|---|---|
 | blueprint | `BSBB_WINSLITL_HOLO` | free | 100 |
 | steel | `BSBB_WINSLITL_T1` | 3 metal sheets, *12 nails* | 2400 |
-| armored | `BSBB_WINSLITL_T2` | 3 metal sheets, *12 nails* | 3800 |
-| bastion | `BSBB_WINSLITL_T3` | 3 cement bags, 3 metal sheets | 7000 |
+| metal | `BSBB_WINSLITL_T2` | 3 metal sheets, *12 nails* | 3800 |
+| concrete | `BSBB_WINSLITL_T3` | 3 cement bags, 3 metal sheets | 7000 |
 
 ### Glass window (`WINGLASS`)
 
@@ -818,7 +818,7 @@ Glass: you can see through it; it breaks easily.
 |---|---|---|---|
 | blueprint | `BSBB_WINGLASS_HOLO` | free | 100 |
 | wood | `BSBB_WINGLASS_T1` | 2 planks, *10 nails* | 400 |
-| armored | `BSBB_WINGLASS_T2` | 1 metal sheet, *2 wire rolls*, *6 nails* | 800 |
+| metal | `BSBB_WINGLASS_T2` | 1 metal sheet, *2 wire rolls*, *6 nails* | 800 |
 
 ### Glass (wide window) (`WINGLASSL`)
 
@@ -831,7 +831,7 @@ Glass: you can see through it; it breaks easily.
 |---|---|---|---|
 | blueprint | `BSBB_WINGLASSL_HOLO` | free | 100 |
 | wood | `BSBB_WINGLASSL_T1` | 3 planks, *14 nails* | 500 |
-| armored | `BSBB_WINGLASSL_T2` | 2 metal sheets, *3 wire rolls*, *8 nails* | 1000 |
+| metal | `BSBB_WINGLASSL_T2` | 2 metal sheets, *3 wire rolls*, *8 nails* | 1000 |
 
 ### Glass (embrasure) (`WINGLASSS`)
 
@@ -844,7 +844,7 @@ Glass: you can see through it; it breaks easily.
 |---|---|---|---|
 | blueprint | `BSBB_WINGLASSS_HOLO` | free | 100 |
 | wood | `BSBB_WINGLASSS_T1` | 1 plank, *6 nails* | 300 |
-| armored | `BSBB_WINGLASSS_T2` | 1 metal sheet, *1 wire roll*, *4 nails* | 600 |
+| metal | `BSBB_WINGLASSS_T2` | 1 metal sheet, *1 wire roll*, *4 nails* | 600 |
 
 
 ---
@@ -863,8 +863,8 @@ For the low roof, towards the other side.
 | blueprint | `BSBB_GABLELOWR_HOLO` | free | 100 |
 | frame | `BSBB_GABLELOWR_FR` | 2 planks, *3 nails* | 300 |
 | planks | `BSBB_GABLELOWR_PLK` | 6 planks, *18 nails*, *1 wire roll* | 900 |
-| armored | `BSBB_GABLELOWR_T2` | 4 metal sheets, *15 nails*, *1 wire roll* | 3000 |
-| bastion | `BSBB_GABLELOWR_T3` | 2 concrete blocks, 2 cement bags, *1 wire roll* | 5500 |
+| metal | `BSBB_GABLELOWR_T2` | 4 metal sheets, *15 nails*, *1 wire roll* | 3000 |
+| concrete | `BSBB_GABLELOWR_T3` | 2 concrete blocks, 2 cement bags, *1 wire roll* | 5500 |
 
 ### Low gable (left) (`GABLELOWL`)
 
@@ -878,8 +878,8 @@ For the low roof.
 | blueprint | `BSBB_GABLELOWL_HOLO` | free | 100 |
 | frame | `BSBB_GABLELOWL_FR` | 2 planks, *3 nails* | 300 |
 | planks | `BSBB_GABLELOWL_PLK` | 6 planks, *18 nails*, *1 wire roll* | 900 |
-| armored | `BSBB_GABLELOWL_T2` | 4 metal sheets, *15 nails*, *1 wire roll* | 3000 |
-| bastion | `BSBB_GABLELOWL_T3` | 2 concrete blocks, 2 cement bags, *1 wire roll* | 5500 |
+| metal | `BSBB_GABLELOWL_T2` | 4 metal sheets, *15 nails*, *1 wire roll* | 3000 |
+| concrete | `BSBB_GABLELOWL_T3` | 2 concrete blocks, 2 cement bags, *1 wire roll* | 5500 |
 
 ### Gable (right) (`GABLER`)
 
@@ -893,8 +893,8 @@ The same triangle, rising towards the other side.
 | blueprint | `BSBB_GABLER_HOLO` | free | 100 |
 | frame | `BSBB_GABLER_FR` | 2 planks, *3 nails* | 300 |
 | planks | `BSBB_GABLER_PLK` | 6 planks, *18 nails*, *1 wire roll* | 900 |
-| armored | `BSBB_GABLER_T2` | 4 metal sheets, *15 nails*, *1 wire roll* | 3000 |
-| bastion | `BSBB_GABLER_T3` | 2 concrete blocks, 2 cement bags, *1 wire roll* | 5500 |
+| metal | `BSBB_GABLER_T2` | 4 metal sheets, *15 nails*, *1 wire roll* | 3000 |
+| concrete | `BSBB_GABLER_T3` | 2 concrete blocks, 2 cement bags, *1 wire roll* | 5500 |
 
 ### Gable (left) (`GABLEL`)
 
@@ -908,8 +908,8 @@ The roof triangle: closes the side under a roof.
 | blueprint | `BSBB_GABLEL_HOLO` | free | 100 |
 | frame | `BSBB_GABLEL_FR` | 2 planks, *3 nails* | 300 |
 | planks | `BSBB_GABLEL_PLK` | 6 planks, *18 nails*, *1 wire roll* | 900 |
-| armored | `BSBB_GABLEL_T2` | 4 metal sheets, *15 nails*, *1 wire roll* | 3000 |
-| bastion | `BSBB_GABLEL_T3` | 2 concrete blocks, 2 cement bags, *1 wire roll* | 5500 |
+| metal | `BSBB_GABLEL_T2` | 4 metal sheets, *15 nails*, *1 wire roll* | 3000 |
+| concrete | `BSBB_GABLEL_T3` | 2 concrete blocks, 2 cement bags, *1 wire roll* | 5500 |
 
 ### Triangular flat roof (`FLATROOF3`)
 
@@ -923,8 +923,8 @@ For the triangular rooms. The eave hides itself where another roof, a floor or a
 | blueprint | `BSBB_FLATROOF3_HOLO` | free | 100 |
 | frame | `BSBB_FLATROOF3_FR` | 3 planks, *6 nails* | 500 |
 | roofing felt | `BSBB_FLATROOF3_T1` | 9 planks, *22 nails*, 1 burlap sack | 2500 |
-| armored | `BSBB_FLATROOF3_T2` | 4 metal sheets, *16 nails* | 5000 |
-| bastion | `BSBB_FLATROOF3_T3` | 2 concrete blocks, 2 cement bags | 9000 |
+| metal | `BSBB_FLATROOF3_T2` | 4 metal sheets, *16 nails* | 5000 |
+| concrete | `BSBB_FLATROOF3_T3` | 2 concrete blocks, 2 cement bags | 9000 |
 
 ### Flat roof (`FLATROOF4`)
 
@@ -938,8 +938,8 @@ Closes the room from above. The eave hides itself where another roof, a floor or
 | blueprint | `BSBB_FLATROOF4_HOLO` | free | 100 |
 | frame | `BSBB_FLATROOF4_FR` | 3 planks, *6 nails* | 500 |
 | roofing felt | `BSBB_FLATROOF4_T1` | 11 planks, *26 nails*, 2 burlap sacks | 2500 |
-| armored | `BSBB_FLATROOF4_T2` | 6 metal sheets, *24 nails* | 5000 |
-| bastion | `BSBB_FLATROOF4_T3` | 2 concrete blocks, 3 cement bags, *1 wire roll* | 9000 |
+| metal | `BSBB_FLATROOF4_T2` | 6 metal sheets, *24 nails* | 5000 |
+| concrete | `BSBB_FLATROOF4_T3` | 2 concrete blocks, 3 cement bags, *1 wire roll* | 9000 |
 
 ### Roof parapet (`ROOFPARAPET`)
 
@@ -952,8 +952,8 @@ A solid roof parapet: it takes that side's eave; a corner post comes at the corn
 |---|---|---|---|
 | blueprint | `BSBB_ROOFPARAPET_HOLO` | free | 100 |
 | planks | `BSBB_ROOFPARAPET_T1` | 4 planks, *10 nails*, 1 burlap sack | 1500 |
-| armored | `BSBB_ROOFPARAPET_T2` | 2 metal sheets, *8 nails*, *1 wire roll* | 3000 |
-| bastion | `BSBB_ROOFPARAPET_T3` | 1 concrete block, 1 cement bag, *1 wire roll* | 5500 |
+| metal | `BSBB_ROOFPARAPET_T2` | 2 metal sheets, *8 nails*, *1 wire roll* | 3000 |
+| concrete | `BSBB_ROOFPARAPET_T3` | 1 concrete block, 1 cement bag, *1 wire roll* | 5500 |
 
 ### Roof (`ROOF4`)
 
@@ -967,8 +967,8 @@ A solid roof parapet: it takes that side's eave; a corner post comes at the corn
 | blueprint | `BSBB_ROOF4_HOLO` | free | 100 |
 | frame | `BSBB_ROOF4_FR` | 3 planks, *6 nails* | 500 |
 | logs | `BSBB_ROOF4_T1` | 4 logs, 7 planks, *26 nails* | 2500 |
-| armored | `BSBB_ROOF4_T2` | 8 metal sheets, *30 nails*, *1 wire roll* | 5000 |
-| bastion | `BSBB_ROOF4_T3` | 3 concrete blocks, 2 cement bags, *1 wire roll* | 9000 |
+| metal | `BSBB_ROOF4_T2` | 8 metal sheets, *30 nails*, *1 wire roll* | 5000 |
+| concrete | `BSBB_ROOF4_T3` | 3 concrete blocks, 2 cement bags, *1 wire roll* | 9000 |
 
 ### Low roof (`ROOFLOW`)
 
@@ -982,8 +982,8 @@ The same roof with half the pitch (rises 1.5 m).
 | blueprint | `BSBB_ROOFLOW_HOLO` | free | 100 |
 | frame | `BSBB_ROOFLOW_FR` | 3 planks, *6 nails* | 500 |
 | logs | `BSBB_ROOFLOW_T1` | 4 logs, 7 planks, *26 nails* | 2500 |
-| armored | `BSBB_ROOFLOW_T2` | 8 metal sheets, *30 nails*, *1 wire roll* | 5000 |
-| bastion | `BSBB_ROOFLOW_T3` | 3 concrete blocks, 2 cement bags, *1 wire roll* | 9000 |
+| metal | `BSBB_ROOFLOW_T2` | 8 metal sheets, *30 nails*, *1 wire roll* | 5000 |
+| concrete | `BSBB_ROOFLOW_T3` | 3 concrete blocks, 2 cement bags, *1 wire roll* | 9000 |
 
 ### Triangular roof (`TRIROOF`)
 
@@ -997,8 +997,8 @@ Three slopes over a triangular room: it needs a wall on every side. The peak ris
 | blueprint | `BSBB_TRIROOF_HOLO` | free | 100 |
 | frame | `BSBB_TRIROOF_FR` | 2 planks, *3 nails* | 300 |
 | logs | `BSBB_TRIROOF_T1` | 2 logs, 3 planks, *13 nails* | 1500 |
-| armored | `BSBB_TRIROOF_T2` | 4 metal sheets, *16 nails*, *1 wire roll* | 3000 |
-| bastion | `BSBB_TRIROOF_T3` | 2 concrete blocks, 2 cement bags, *1 wire roll* | 5500 |
+| metal | `BSBB_TRIROOF_T2` | 4 metal sheets, *16 nails*, *1 wire roll* | 3000 |
+| concrete | `BSBB_TRIROOF_T3` | 2 concrete blocks, 2 cement bags, *1 wire roll* | 5500 |
 
 ### Triangular prow roof (`TRIROOFP`)
 
@@ -1012,8 +1012,8 @@ Two slopes for a triangular bay against a house: the gable goes under a 4 m wall
 | blueprint | `BSBB_TRIROOFP_HOLO` | free | 100 |
 | frame | `BSBB_TRIROOFP_FR` | 2 planks, *3 nails* | 300 |
 | logs | `BSBB_TRIROOFP_T1` | 2 logs, 5 planks, *13 nails* | 1500 |
-| armored | `BSBB_TRIROOFP_T2` | 5 metal sheets, *16 nails*, *1 wire roll* | 3000 |
-| bastion | `BSBB_TRIROOFP_T3` | 2 concrete blocks, 2 cement bags, *1 wire roll* | 5500 |
+| metal | `BSBB_TRIROOFP_T2` | 5 metal sheets, *16 nails*, *1 wire roll* | 3000 |
+| concrete | `BSBB_TRIROOFP_T3` | 2 concrete blocks, 2 cement bags, *1 wire roll* | 5500 |
 
 
 ---
@@ -1032,8 +1032,8 @@ Railing for the top landing of the stairs.
 | blueprint | `BSBB_STAIRRAIL_HOLO` | free | 100 |
 | frame | `BSBB_STAIRRAIL_FR` | 2 planks, *3 nails* | 300 |
 | logs | `BSBB_STAIRRAIL_T1` | 2 logs, 3 planks, *13 nails* | 1500 |
-| armored | `BSBB_STAIRRAIL_T2` | 2 metal sheets, *8 nails* | 3000 |
-| bastion | `BSBB_STAIRRAIL_T3` | 1 cement bag, 2 metal sheets | 5500 |
+| metal | `BSBB_STAIRRAIL_T2` | 2 metal sheets, *8 nails* | 3000 |
+| concrete | `BSBB_STAIRRAIL_T3` | 1 cement bag, 2 metal sheets | 5500 |
 
 ### Short stairs (`STAIRSHORT`)
 
@@ -1047,8 +1047,8 @@ Half a storey (1.5 m): up to a parapet or a lower foundation.
 | blueprint | `BSBB_STAIRSHORT_HOLO` | free | 100 |
 | frame | `BSBB_STAIRSHORT_FR` | 2 planks, *3 nails* | 300 |
 | logs | `BSBB_STAIRSHORT_T1` | 2 logs, 3 planks, *13 nails* | 1500 |
-| armored | `BSBB_STAIRSHORT_T2` | 2 metal sheets, *12 nails* | 3000 |
-| bastion | `BSBB_STAIRSHORT_T3` | 1 concrete block, 1 cement bag, *1 wire roll* | 5500 |
+| metal | `BSBB_STAIRSHORT_T2` | 2 metal sheets, *12 nails* | 3000 |
+| concrete | `BSBB_STAIRSHORT_T3` | 1 concrete block, 1 cement bag, *1 wire roll* | 5500 |
 
 ### Hanging ladder 3 m (`HOOKLADDER3`)
 
@@ -1086,8 +1086,8 @@ Fills the cell and climbs a whole storey (3 m), with a landing halfway.
 | blueprint | `BSBB_STAIRU_HOLO` | free | 100 |
 | frame | `BSBB_STAIRU_FR` | 3 planks, *6 nails* | 500 |
 | logs | `BSBB_STAIRU_T1` | 4 logs, 7 planks, *26 nails* | 2500 |
-| armored | `BSBB_STAIRU_T2` | 4 metal sheets, *24 nails*, *1 wire roll* | 5000 |
-| bastion | `BSBB_STAIRU_T3` | 2 concrete blocks, 2 cement bags, *1 wire roll* | 9000 |
+| metal | `BSBB_STAIRU_T2` | 4 metal sheets, *24 nails*, *1 wire roll* | 5000 |
+| concrete | `BSBB_STAIRU_T3` | 2 concrete blocks, 2 cement bags, *1 wire roll* | 9000 |
 
 
 ---
@@ -1117,8 +1117,8 @@ Walkway on the inner face, to look out over the top.
 |---|---|---|---|
 | blueprint | `BSBB_WALKWAY_HOLO` | free | 100 |
 | logs | `BSBB_WALKWAY_T1` | 3 logs, *12 nails* | 1500 |
-| armored | `BSBB_WALKWAY_T2` | 3 metal sheets, *12 nails* | 2500 |
-| bastion | `BSBB_WALKWAY_T3` | 1 concrete block, 2 cement bags | 4500 |
+| metal | `BSBB_WALKWAY_T2` | 3 metal sheets, *12 nails* | 2500 |
+| concrete | `BSBB_WALKWAY_T3` | 1 concrete block, 2 cement bags | 4500 |
 
 ### Wall-walk ladder (`WALKLADDER`)
 
@@ -1131,8 +1131,8 @@ Walkway on the inner face, to look out over the top.
 |---|---|---|---|
 | blueprint | `BSBB_WALKLADDER_HOLO` | free | 100 |
 | logs | `BSBB_WALKLADDER_T1` | 2 logs, *8 nails* | 500 |
-| armored | `BSBB_WALKLADDER_T2` | 1 metal sheet, *8 nails*, *2 wire rolls* | 800 |
-| bastion | `BSBB_WALKLADDER_T3` | 1 concrete block, 1 cement bag, *1 wire roll* | 1400 |
+| metal | `BSBB_WALKLADDER_T2` | 1 metal sheet, *8 nails*, *2 wire rolls* | 800 |
+| concrete | `BSBB_WALKLADDER_T3` | 1 concrete block, 1 cement bag, *1 wire roll* | 1400 |
 
 ### Lifting gate (`LIFTGATE`)
 
@@ -1145,8 +1145,8 @@ A single log leaf that rises 3.5 m.
 |---|---|---|---|
 | blueprint | `BSBB_LIFTGATE_HOLO` | free | 100 |
 | logs | `BSBB_LIFTGATE_T1` | 14 logs, *40 nails*, *3 wire rolls* | 2500 |
-| armored | `BSBB_LIFTGATE_T2` | 12 metal sheets, *40 nails*, *3 wire rolls* | 4000 |
-| bastion | `BSBB_LIFTGATE_T3` | 4 cement bags, 12 metal sheets, *3 wire rolls* | 7000 |
+| metal | `BSBB_LIFTGATE_T2` | 12 metal sheets, *40 nails*, *3 wire rolls* | 4000 |
+| concrete | `BSBB_LIFTGATE_T3` | 4 cement bags, 12 metal sheets, *3 wire rolls* | 7000 |
 
 ### Compound gate (`COMPGATE4`)
 
@@ -1159,8 +1159,8 @@ Two log leaves, with a wicket door and a peephole.
 |---|---|---|---|
 | blueprint | `BSBB_COMPGATE4_HOLO` | free | 100 |
 | logs | `BSBB_COMPGATE4_T1` | 12 logs, *40 nails*, *2 wire rolls* | 2500 |
-| armored | `BSBB_COMPGATE4_T2` | 12 metal sheets, *40 nails*, *2 wire rolls* | 4000 |
-| bastion | `BSBB_COMPGATE4_T3` | 4 cement bags, 12 metal sheets, *2 wire rolls* | 7000 |
+| metal | `BSBB_COMPGATE4_T2` | 12 metal sheets, *40 nails*, *2 wire rolls* | 4000 |
+| concrete | `BSBB_COMPGATE4_T3` | 4 cement bags, 12 metal sheets, *2 wire rolls* | 7000 |
 
 ### Gate bridge (`WALKBRIDGE`)
 
@@ -1173,8 +1173,8 @@ Walkway over the compound gate.
 |---|---|---|---|
 | blueprint | `BSBB_WALKBRIDGE_HOLO` | free | 100 |
 | logs | `BSBB_WALKBRIDGE_T1` | 4 logs, *16 nails* | 2000 |
-| armored | `BSBB_WALKBRIDGE_T2` | 6 metal sheets, *20 nails* | 3200 |
-| bastion | `BSBB_WALKBRIDGE_T3` | 2 concrete blocks, 3 cement bags | 5800 |
+| metal | `BSBB_WALKBRIDGE_T2` | 6 metal sheets, *20 nails* | 3200 |
+| concrete | `BSBB_WALKBRIDGE_T3` | 2 concrete blocks, 3 cement bags | 5800 |
 
 ### Palisade (`PALISADE`)
 
@@ -1188,8 +1188,8 @@ Walkway over the compound gate.
 | blueprint | `BSBB_PALISADE_HOLO` | free | 100 |
 | frame | `BSBB_PALISADE_FR` | 3 logs, *12 nails* | 800 |
 | logs | `BSBB_PALISADE_T1` | 8 logs, *16 nails*, *1 wire roll* | 3000 |
-| armored | `BSBB_PALISADE_T2` | 12 metal sheets, *40 nails*, *3 wire rolls* | 5000 |
-| bastion | `BSBB_PALISADE_T3` | 4 concrete blocks, 5 cement bags, *3 wire rolls* | 9000 |
+| metal | `BSBB_PALISADE_T2` | 12 metal sheets, *40 nails*, *3 wire rolls* | 5000 |
+| concrete | `BSBB_PALISADE_T3` | 4 concrete blocks, 5 cement bags, *3 wire rolls* | 9000 |
 
 ### End post (`GATEPOST`)
 
@@ -1203,8 +1203,8 @@ Post that closes the end of a palisade.
 | blueprint | `BSBB_GATEPOST_HOLO` | free | 100 |
 | frame | `BSBB_GATEPOST_FR` | 1 log, *4 nails* | 400 |
 | logs | `BSBB_GATEPOST_T1` | *1 wire roll* | 1500 |
-| armored | `BSBB_GATEPOST_T2` | 2 metal sheets, *8 nails*, *1 wire roll* | 2500 |
-| bastion | `BSBB_GATEPOST_T3` | 1 concrete block, 2 cement bags, *1 wire roll* | 6000 |
+| metal | `BSBB_GATEPOST_T2` | 2 metal sheets, *8 nails*, *1 wire roll* | 2500 |
+| concrete | `BSBB_GATEPOST_T3` | 1 concrete block, 2 cement bags, *1 wire roll* | 6000 |
 
 
 ---
@@ -1277,7 +1277,7 @@ On the walls of a 3 × 3 room. The rails stick out 1.1 m past two walls.
 |---|---|---|---|
 | blueprint | `BSBB_ROOFHATCH3_HOLO` | free | 100 |
 | planks | `BSBB_ROOFHATCH3_PLK` | 6 logs, 24 planks, *60 nails*, 2 metal sheets, *4 wire rolls* | 2000 |
-| armored | `BSBB_ROOFHATCH3_T2` | 12 metal sheets, *40 nails*, *4 wire rolls* | 4000 |
+| metal | `BSBB_ROOFHATCH3_T2` | 12 metal sheets, *40 nails*, *4 wire rolls* | 4000 |
 
 ### Roof hatch 4 × 4 (`ROOFHATCH4`)
 
@@ -1290,7 +1290,7 @@ On the walls of a 4 × 4 room. The rails stick out 1.3 m past two walls.
 |---|---|---|---|
 | blueprint | `BSBB_ROOFHATCH4_HOLO` | free | 100 |
 | planks | `BSBB_ROOFHATCH4_PLK` | 10 logs, 36 planks, *90 nails*, 3 metal sheets, *6 wire rolls* | 2500 |
-| armored | `BSBB_ROOFHATCH4_T2` | 18 metal sheets, *60 nails*, *6 wire rolls* | 5000 |
+| metal | `BSBB_ROOFHATCH4_T2` | 18 metal sheets, *60 nails*, *6 wire rolls* | 5000 |
 
 ### Helicopter hangar (`HANGAR`)
 
@@ -1303,7 +1303,7 @@ Open it takes 29 m: leave 3 m free on each side.
 |---|---|---|---|
 | blueprint | `BSBB_HANGAR_HOLO` | free | 100 |
 | planks | `BSBB_HANGAR_PLK` | 30 logs, 60 planks, *160 nails*, *8 wire rolls* | 6000 |
-| armored | `BSBB_HANGAR_T2` | 40 metal sheets, *120 nails*, *10 wire rolls* | 12000 |
+| metal | `BSBB_HANGAR_T2` | 40 metal sheets, *120 nails*, *10 wire rolls* | 12000 |
 
 ### Helipad marking (`HELIPAD`)
 
@@ -1329,8 +1329,8 @@ Open ground: the 4 legs reach down by themselves, up to 1.2 m. The ladder (from 
 | blueprint | `BSBB_WATCHTOWER_HOLO` | free | 100 |
 | frame | `BSBB_WATCHTOWER_FR` | 6 planks, *15 nails*, *1 wire roll* | 800 |
 | logs | `BSBB_WATCHTOWER_T1` | 6 logs, 14 planks, *55 nails*, *3 wire rolls* | 2500 |
-| armored | `BSBB_WATCHTOWER_T2` | 10 metal sheets, *40 nails*, *3 wire rolls* | 4000 |
-| bastion | `BSBB_WATCHTOWER_T3` | 5 concrete blocks, 4 cement bags, *3 wire rolls* | 7000 |
+| metal | `BSBB_WATCHTOWER_T2` | 10 metal sheets, *40 nails*, *3 wire rolls* | 4000 |
+| concrete | `BSBB_WATCHTOWER_T3` | 5 concrete blocks, 4 cement bags, *3 wire rolls* | 7000 |
 
 ### Folding railing (`HELIRAIL`)
 
@@ -1342,8 +1342,8 @@ Folds outwards into a safety net under the edge (you cannot stand on it).
 | Tier | Class | Cost | Health |
 |---|---|---|---|
 | blueprint | `BSBB_HELIRAIL_HOLO` | free | 100 |
-| armored | `BSBB_HELIRAIL_T2` | 3 metal sheets, *2 wire rolls*, *10 nails* | 2000 |
-| bastion | `BSBB_HELIRAIL_T3` | 1 cement bag, 2 metal sheets, *1 wire roll* | 3500 |
+| metal | `BSBB_HELIRAIL_T2` | 3 metal sheets, *2 wire rolls*, *10 nails* | 2000 |
+| concrete | `BSBB_HELIRAIL_T3` | 1 cement bag, 2 metal sheets, *1 wire roll* | 3500 |
 
 
 ---
@@ -1489,7 +1489,7 @@ Claims a BS territory around it. It stands inside your base, on the ground or on
 |---|---|---|
 | Building blueprint | `BSBB_Blueprint` | Hold right click to choose the piece and left click to place it. R flips it. The hammer upgrades and repairs. |
 | Cement bag | `BSBB_CementBag` | Counts in your inventory or on the ground within 2.5 m; in crates, barrels or a car it does not count. |
-| Concrete block | `BSBB_ConcreteBlock` | With the cement bags it builds the bastion. Stacks of 8. Counts in your inventory or on the ground within 2.5 m; in crates, barrels or a car it does not count. |
+| Concrete block | `BSBB_ConcreteBlock` | With the cement bags it builds the concrete. Stacks of 8. Counts in your inventory or on the ground within 2.5 m; in crates, barrels or a car it does not count. |
 | Paint roller | `BSBB_Roller` | Paints the inner face of your walls, floors and ceilings. Hold right mouse: finishes. Hold left mouse: paint. |
 | Admin hammer (BS Base Building) | `BSBB_AdminHammer` | For server admins: builds, upgrades and repairs without using materials and never wears out. For anyone else it is a regular hammer. |
 | Charge Casing | `BSBB_ChargeCasing` | The empty casing of a breaching charge. Pack it with gunpowder to prime it. |

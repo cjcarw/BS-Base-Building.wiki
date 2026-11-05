@@ -1,6 +1,6 @@
 # 💥 Raiding
 
-![A bastion bunker with board-formed concrete walls, a steel door, loopholes and an embrasure plate](images/bastion-wall.jpg)
+![A concrete bunker with board-formed concrete walls, a steel door, loopholes and an embrasure plate](images/bastion-wall.jpg)
 
 ## 🛡️ What damages a piece
 
@@ -18,7 +18,7 @@ The health of each piece and tier is in [[Pieces and Tiers]].
 | Weak point | Effect (default) |
 |---|---|
 | Inner side of walls and palisade sections | Charges do 1.25 times the damage. Rotating a wall moves its inner side, so only the owner can rotate. |
-| Door hinges | A charge within 0.35 m of a hinge does 1.5 times the damage on wooden doors, and 1.2 times on armored and bastion doors. |
+| Door hinges | A charge within 0.35 m of a hinge does 1.5 times the damage on wooden doors, and 1.2 times on metal and concrete doors. |
 | Broken hinges | The door falls open and its lock drops. |
 
 ---
@@ -63,10 +63,10 @@ Each piece takes a set number of charges, whatever its health. These are the def
 |---|---|---|
 | Frame | 1 / 1 | 1 / 1 |
 | Planks | 4 / 2 | 2 / 1 |
-| Armored | 8 / 4 | 4 / 2 |
-| Bastion | 12 / 6 | 6 / 3 |
+| Metal | 8 / 4 | 4 / 2 |
+| Concrete | 12 / 6 | 6 / 3 |
 
-- Planks is tier 1: plank walls and the log tier of floors, doors and the rest. Reinforced doors count as bastion.
+- Planks is tier 1: plank walls and the log tier of floors, doors and the rest. Reinforced doors count as concrete.
 - Gates, the compound, fake walls and the other pieces use the first column.
 - From the inner side of walls and on door hinges, fewer charges can be enough.
 - A damaged piece needs fewer charges.

@@ -18,18 +18,18 @@
 
 ## ⬆️ Upgrade
 
-- It takes 4 seconds. Upgrading to bastion takes 12 seconds.
+- It takes 4 seconds. Upgrading to concrete takes 12 seconds.
 - Materials can be in your inventory, in your hands, on the ground within 2.5 m or on a Materials Rack within 20 m. Materials in crates, barrels or cars don't count. See [[Materials and the Materials Rack]].
 - The frame costs half. The other half is added to the next tier.
 - Doors, gates, hatches and window covers must be closed.
-- You can't upgrade a piece to bastion for 5 minutes after it took damage. When it becomes bastion it keeps its health %. Other upgrades give the piece full health.
+- You can't upgrade a piece to concrete for 5 minutes after it took damage. When it becomes concrete it keeps its health %. Other upgrades give the piece full health.
 - A code lock stays on the door, with its code and the players it remembers.
-- An armored door can become bastion or reinforced. The hammer wheel shows both. A held click uses the server's default (`Pieces.DefaultT3DoorStyle`).
+- A metal door can become concrete or reinforced. The hammer wheel shows both. A held click uses the server's default (`Pieces.DefaultT3DoorStyle`).
 
 ## 🩹 Repair
 
 - Each repair gives back 25 % of the piece's maximum health.
-- It costs half of the cost of the piece's tier, depending on how much health it gives back. Bastion pieces have a small fixed cost per repair.
+- It costs half of the cost of the piece's tier, depending on how much health it gives back. Concrete pieces have a small fixed cost per repair.
 - A repair also fixes broken door hinges.
 
 ## ↩️ Undo
@@ -56,7 +56,7 @@ After you place or upgrade something, you have 60 seconds to undo it, as long as
 
 ## 🎨 Switch style
 
-A closed bastion door can switch to reinforced and back. It is free and takes 3 seconds. Use the hammer wheel (*Switch to …*). The owner and the territory members can do it.
+A closed concrete door can switch to reinforced and back. It is free and takes 3 seconds. Use the hammer wheel (*Switch to …*). The owner and the territory members can do it.
 
 ---
 
@@ -69,8 +69,8 @@ Outside a maintained territory, a piece that nobody touches for 72 hours starts 
 | Frame | 2 % | about 2 days |
 | Wood (floors, foundations, roofs and the rest) | 1 % | about 4 days |
 | Wood (plank walls and gables) | 1.5 % | about 3 days |
-| Armored | 0.67 % | about 6 days |
-| Bastion | 0.45 % | about 9 days |
+| Metal | 0.67 % | about 6 days |
+| Concrete | 0.45 % | about 9 days |
 
 Pieces inside a maintained territory don't decay. See [[Territory]].
 
