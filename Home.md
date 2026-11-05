@@ -33,7 +33,7 @@ Every piece starts as a blueprint. Upgrade it with a hammer to a frame, then woo
 1. Load `@BS_BaseBuilding` on the server and on every client. One PBO has both parts.
 2. Add `extras/types_bs.xml` to your mission.
 3. Start the server once. The config files are created in `<profile>/BS_BaseBuilding/`.
-4. In the game, craft a Building blueprint from paper and a pen. Hold right mouse to open the build wheel and left click to place.
+4. In the game, hold a piece of paper and hold left mouse to draw a Building blueprint. Hold right mouse to open the build wheel and left click to place.
 
 > [!TIP]
 > New here? Read [[Installation]], then [[Building Basics]] and [[Pieces and Tiers]].

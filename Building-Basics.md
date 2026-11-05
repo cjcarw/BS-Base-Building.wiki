@@ -13,7 +13,7 @@ You need two things:
 
 ## 📐 The Building blueprint
 
-- Craft it from paper and any pen (*Draw a building blueprint*). The paper is used up. You keep the pen.
+- Take a piece of paper in your hands and hold the left mouse button (*Draw a building blueprint*, 3 seconds). The paper becomes the blueprint. No pen needed.
 - With the blueprint in your hands, press Numpad 7 to open the Build view (see below).
 
 ## 🎡 The build wheel

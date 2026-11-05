@@ -5,8 +5,8 @@ The mod uses a territory system to decide who can build where, which pieces deca
 ## 📌 In short
 
 - You choose the system with `Territory.System` in `bs_territory.json`. It is a number.
-- The default is `0` (auto). It uses DayZ Expansion or LBmaster if you have them. Without them it uses the vanilla flag, only for upkeep.
-- For protection without another mod, set `1`. That is the mod's own territory, with the command cabinet.
+- The default is `1`: the mod's own territory, with the command cabinet.
+- If you already use Expansion territories or LBmaster plotpoles, set `0` (auto) and the mod uses them instead. With `0` and neither of them, it uses the vanilla flag, only for upkeep.
 - Players don't need to change anything. The game follows the server.
 - Server owners can also limit how many pieces a territory or a player can build, and set raid hours. See [[Limits and Raid Rules]].
 
@@ -50,23 +50,23 @@ Set it in the `Territory` section of `bs_territory.json` and restart:
 
 | Number | System | Needs |
 |---|---|---|
-| `0` (default) | Auto: the loaded system with the highest priority. | Nothing. |
-| `1` | The mod's own command cabinet. | Nothing. |
+| `0` | Auto: the loaded system with the highest priority. | Nothing. |
+| `1` (default) | The mod's own command cabinet. | Nothing. |
 | `2` | The vanilla territory flag, only for upkeep. | Nothing. |
 | `3` | Expansion territories. | DayZ Expansion BaseBuilding. |
 | `4` | LBmaster plotpole flags. | LBmaster Advanced Groups and the Plotpole DLC. |
 | `7` | No territory. | Nothing. |
 
-- `0` tries Expansion first, then LBmaster, then the vanilla flag. It never picks the command cabinet. For that, use `1`.
+- `0` tries Expansion first, then LBmaster, then the vanilla flag. It never picks the command cabinet, which is `1`.
 - `5` and `6` are for other territory mods that this version doesn't support. A number that isn't in the table works as `0` and writes a warning in the log.
 - If you choose a system that isn't loaded, the log shows a warning and there is no territory, so everything is allowed.
 - When the server starts, `script_*.log` shows a `[BS] territory:` line with the system in use.
 
 Which one to use:
 
-- You already have Expansion territories or LBmaster plotpoles: leave `0`.
-- You have neither and want protection: use `1`.
-- You have neither and the vanilla flag is enough to stop decay: leave `0`.
+- You already have Expansion territories or LBmaster plotpoles: set `0`.
+- You have neither and want protection: leave `1`.
+- You have neither and the vanilla flag is enough to stop decay: set `0`.
 
 ---
 

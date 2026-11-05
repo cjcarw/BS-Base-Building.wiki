@@ -3,7 +3,7 @@
 <details>
 <summary><b>How do I get a Building blueprint?</b></summary>
 
-Craft it from paper and any pen. The paper is used up and you keep the pen. It doesn't spawn as loot.
+Take a piece of paper in your hands and hold the left mouse button (*Draw a building blueprint*). The paper becomes the blueprint. No pen needed. It doesn't spawn as loot.
 </details>
 
 <details>

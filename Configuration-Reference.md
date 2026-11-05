@@ -275,7 +275,7 @@ The territory and everything that depends on it. Read again every minute (`Terri
 
 | Key | Default | Description |
 |---|---|---|
-| `System` | `0` | Territory system. `0`: auto, the loaded system with the highest priority. `1`: the mod's own command cabinet. `2`: the vanilla flag, only for upkeep. `3`: Expansion territories. `4`: LBmaster plotpole flags. `7`: no territory. See [[Territory]]. |
+| `System` | `1` | Territory system. `1`: the mod's own command cabinet. `0`: auto, the loaded system with the highest priority. `2`: the vanilla flag, only for upkeep. `3`: Expansion territories. `4`: LBmaster plotpole flags. `7`: no territory. See [[Territory]]. |
 | `EnableRangeCage` | `1` | Shows the 3D range of your territory when you hold the Building blueprint or a hammer. |
 
 ### BSTerritory
