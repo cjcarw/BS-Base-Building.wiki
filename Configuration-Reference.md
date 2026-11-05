@@ -78,6 +78,17 @@ How building works. Read at start.
 - It also changes the repairs of that tier, the dismantle refund, *Undo* and the materials a destroyed piece drops. Concrete pieces keep their fixed repair cost.
 - It has priority over `Pieces.ConcreteRecipeType`.
 - Players see the new costs in the game, because the server sends them.
+- Every time it starts, the server writes `bs_default_costs.json` next to `bs_config.json`, with the default cost of every piece in this same format. Copy only the entries you want to change. Don't copy all of them: the pieces you list keep their numbers even if a mod update changes them, and the whole list is sent to every player when they connect.
+
+### Changing costs with a config.cpp mod
+
+If you change many costs and don't want the server to send them to every player, change them in a small mod instead. The release has an example in `extras/BS_BaseBuilding_CostsExample/config.cpp`, with every piece and its default cost:
+
+1. Keep only the pieces you change and delete the rest.
+2. Change the numbers in `bsCost[]`: `"material class", "amount", ...`.
+3. Pack the folder as a PBO and load it with `-mod` on the server **and** on the players, for example inside your server's own mod. Players without it see the default costs.
+
+`CostOverrides` in `bs_config.json` has priority over this mod. With `Pieces.ConcreteRecipeType` `1`, change `bsClassicCost[]` for the concrete pieces instead.
 
 ### Placement
 
@@ -428,6 +439,7 @@ The mod's raid charges. See [[Raiding]].
 | `Radius` | `0.0` | Also damages other BS pieces this close (m) to the charge. `0` means only the piece it is attached to. |
 | `DefuseSeconds` | `8.0` | How long it takes to defuse a charge (s). |
 | `DefuseTools` | `["Pliers"]` | Items that can defuse a planted charge. |
+| `ReturnOnDefuse` | `1` | The player who defuses a charge gets it back whole, in the condition it had when it was planted. It goes to their inventory, or drops at their feet if it doesn't fit. With `0`, a defused charge is lost. |
 | `Gunpowder` | `5` | Portions of gunpowder to prime a Charge Casing, and again to overpack it. From 1 to 10. |
 | `CraftSeconds` | `10.0` | Crafting time of each step. The Heavy Charge takes 1.5 times longer. |
 
@@ -481,6 +493,7 @@ See [[Admin Hammer]].
 |---|---|
 | `bs_finishes.json`, `bs_finishes_unlocks.json` | [[Paint Roller and Signs]] |
 | `bs_signs.json` | [[Paint Roller and Signs]] |
+| `bs_default_costs.json` (written by the server, never read) | [CostOverrides](#costoverrides-example) |
 
 > [!TIP]
 > Something isn't working? See [[FAQ and Troubleshooting]].

@@ -16,7 +16,7 @@
 - Materials count if they are in your inventory or hands, on the ground within 2.5 m or on a Materials Rack within 20 m. Materials in crates, barrels or cars don't count.
 - To make players pay for nails and wire again, set `Pieces.FreeMaterials` to `[]`.
 - If `Pieces.ConcreteRecipeType` is `1` (classic), the concrete tier doesn't use concrete blocks. It uses cement bags, metal sheets and wire instead.
-- `CostOverrides` changes the cost of any class. See the [example](Configuration-Reference#costoverrides-example).
+- `CostOverrides` changes the cost of any class. See the [example](Configuration-Reference#costoverrides-example). The default costs are in `bs_default_costs.json`, which the server writes on every start. To change costs without sending them to the players, use a [config.cpp mod](Configuration-Reference#changing-costs-with-a-configcpp-mod).
 
 ## 💰 Costs
 

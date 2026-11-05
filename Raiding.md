@@ -51,7 +51,7 @@ The health of each piece and tier is in [[Pieces and Tiers]].
 4. Then it explodes and damages the piece it is attached to.
 
 - Charges only damage BS pieces, but the explosion hurts players and vehicles nearby.
-- To defuse a charge, use pliers for 8 seconds (*Defuse charge*). The charge is lost.
+- To defuse a charge, use pliers for 8 seconds (*Defuse charge*). You get the charge back whole, in the condition it had when it was planted. If it doesn't fit in your inventory, it drops at your feet.
 - You can't pick up a planted charge. After a server restart its countdown starts again from the beginning.
 - If the territory system doesn't allow raiding that piece at the moment, the charge isn't planted and stays in your hands.
 
