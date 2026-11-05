@@ -27,7 +27,7 @@ The server sends the building rules to the players, so the ghost and the HUD fol
 |---|---|
 | `bs_config.json` | [Placement](#placement), [FreeBuild](#freebuild), [MultiBuild](#multibuild), [Pieces](#pieces), [Compound](#compound), [Blueprints](#blueprints), [BuildPlan](#buildplan), [BuildHud](#buildhud), [MaterialShelf](#materialshelf) |
 | `bs_territory.json` | [Territory](#territory), [BSTerritory](#bsterritory), [Decay](#decay), [Healing](#healing), [Limits](#limits), [VanillaBuilding](#vanillabuilding) |
-| `bs_raid.json` | [Schedule](#schedule), [Charges](#charges), [Explosives](#explosives), [Damage](#damage) |
+| `bs_raid.json` | [RaidMode](#bs_raidjson), [Schedule](#schedule), [ChargesToDestroy](#chargestodestroy), [WeakSpots](#weakspots), [ModCharges](#modcharges), [Destruction](#destruction) |
 | `bs_admin.json` | [AdminHammer](#adminhammer), [Logging](#logging) |
 
 ### 🔄 Updating from an older version
@@ -37,9 +37,9 @@ The first start of this version splits an old `bs_config.json` (version 34) and 
 | Before | Now |
 |---|---|
 | `bs_config.json`: `Territory`, `BSTerritory`, `Decay` | `bs_territory.json` |
-| `bs_config.json`: `Raid` | `bs_raid.json`: `Damage` |
-| `bs_config.json`: `RaidCharges` | `bs_raid.json`: `Explosives` |
-| `RaidCharges.DoorsOnly` | `bs_raid.json`: `DoorsOnly` |
+| `bs_config.json`: `Raid` | `bs_raid.json`: `WeakSpots` and `Destruction` |
+| `bs_config.json`: `RaidCharges` | `bs_raid.json`: `ModCharges` |
+| `RaidCharges.DoorsOnly` | `bs_raid.json`: `RaidMode` `1` |
 | `Raid.BlockVehicleExitThroughWalls` | `bs_config.json`: `Pieces.BlockVehicleExitThroughWalls` |
 | `bs_config.json`: `AdminHammer` | `bs_admin.json`: `AdminHammer` |
 | `Territory.AllowAdminBypass` | `bs_admin.json`: `AdminHammer.IgnoreTerritory` |
@@ -49,7 +49,11 @@ The first start of this version splits an old `bs_config.json` (version 34) and 
 | `bs_limits.json`: `AdminBypass` | `bs_admin.json`: `AdminHammer.IgnoreLimits` |
 | `bs_healing.json` | `bs_territory.json`: `Healing` |
 | `bs_log.json` | `bs_admin.json`: `Logging` |
-| `bs_raid.json` version 2: `RaidableCategories` | `bs_raid.json` version 3: `Raidable` |
+| `bs_raid.json` version 2: `RaidableCategories` | `bs_raid.json` version 4: `Raidable`, with `RaidMode` `2` |
+| `bs_raid.json` version 3: `Charges`, `Explosives`, `Damage` | `bs_raid.json` version 4: `ChargesToDestroy`, `ModCharges`, `WeakSpots` and `Destruction` |
+| `bs_raid.json` version 3: `DoorsOnly` `1` | `RaidMode` `1` |
+| `Damage.SoftSideMultiplier` | `WeakSpots.InnerSideMultiplier` |
+| `Explosives.MaxTier` | The rows of the tiers above it in `ChargesToDestroy` are set to `0` |
 
 Options that were words are numbers now, and lists of names are a `1` or `0` for each item. Old values are converted:
 
@@ -397,19 +401,25 @@ Raid hours, what can be raided and the explosives. Read again every minute.
 
 | Key | Default | Description |
 |---|---|---|
-| `Version` | `3` | Don't change it. |
-| `Raidable` | all `1` | Which kinds of finished pieces can be raided, `1` or `0` for each category. All in `0` means no finished piece can be raided. See [[Limits and Raid Rules]]. |
-| `DoorsOnly` | `0` | With `1`, the mod's charges can only be planted on pieces that open: doors, gates, hatches, shutters and windows. |
+| `Version` | `4` | Don't change it. |
+| `RaidMode` | `0` | What can be raided. `0` everything, `1` only what opens (doors, gates, hatches, windows and fake panels), `2` what `Raidable` says. See [[Limits and Raid Rules]]. |
+| `Raidable` | all `1` | Only with `RaidMode` `2`: which kinds of finished pieces can be raided, `1` or `0` for each category. All in `0` means no finished piece can be raided. |
 | `RaidLog` | `1` | Writes raids to the territory history, one line per territory per minute. |
 | `RaidNotifications` | `1` | Sends a *Base under attack* message to online members when a raid starts on their territory. |
 
+> [!TIP]
+> - To raid everywhere, leave `RaidMode` at `0`.
+> - To raid only through doors, set `RaidMode` to `1`. Walls, floors, roofs and the other pieces that don't open can't be blown up, and they can only be dismantled from the inside.
+> - For your own mix, set `RaidMode` to `2` and choose in `Raidable`.
+
 > [!NOTE]
-> Three sections are about explosives:
-> - `Charges`: how many charges each piece takes. On by default.
-> - `Explosives`: the mod's own charges, like the countdown, defusing and crafting.
-> - `Damage`: raid damage multipliers and what a destroyed piece leaves.
+> Four sections are about explosives:
+> - [`ChargesToDestroy`](#chargestodestroy): how many charges each piece takes. A piece without a row uses the default row of its tier.
+> - [`WeakSpots`](#weakspots): door hinges and the inner side of walls, where a charge counts for more.
+> - [`ModCharges`](#modcharges): the mod's own charges, like the countdown, defusing and crafting.
+> - [`Destruction`](#destruction): what a destroyed piece leaves.
 >
-> While `Charges` is on, `Explosives.HomemadeDamage`, `Explosives.HeavyDamage` and the tier multipliers of `Damage` aren't used, because the table already sets how many charges each tier takes. The hinge and inner side multipliers still apply.
+> A `bs_raid.json` from version 2 or 3 is copied to `backups/` and converted with your values: `Charges` is now `ChargesToDestroy`, `Explosives` is `ModCharges`, and `Damage` is split into `WeakSpots` and `Destruction`. `DoorsOnly` `1` becomes `RaidMode` `1`, and an `Explosives.MaxTier` below `4` sets the rows of the tiers above it to `0`.
 
 ### Schedule
 
@@ -423,42 +433,42 @@ The raid hours. Off by default, with an example inside: Friday and Saturday from
 | `ProtectFrames` | `0` | With `1`, frames and blueprints are protected outside raid hours too. |
 | `Windows` | the example above | The hours, as `{"Days": "fri,sat", "From": "18:00", "To": "02:00"}`. A window can cross midnight. |
 
-### Charges
+### ChargesToDestroy
 
-How many charges each piece takes, from the strong side. The default table, the keys and examples are in [[Limits and Raid Rules]].
+How many charges each piece takes, from the strong side. A `0` means that charge does nothing to the piece, and it can't be planted on it. The default table, the keys and examples are in [[Limits and Raid Rules]].
 
-### Explosives
+### WeakSpots
+
+A charge on these spots counts for more. The Rules tab of the Build view shows how many charges that makes for each tier.
+
+| Key | Default | Description |
+|---|---|---|
+| `HingeMultiplier` | `1.5` | A charge on the hinge of a wooden door counts 1.5 times. |
+| `MetalHingeMultiplier` | `1.2` | The same on the hinge of an armored door. |
+| `ConcreteHingeMultiplier` | `1.2` | The same on the hinge of a bastion door. |
+| `InnerSideMultiplier` | `1.25` | A charge on the inner side of a wall or a palisade section counts 1.25 times. |
+| `HingeRadius` | `0.35` | *Advanced.* A charge this close (m) to a hinge counts as on the hinge. |
+
+### ModCharges
 
 The mod's raid charges. See [[Raiding]].
 
 | Key | Default | Description |
 |---|---|---|
 | `Enabled` | `1` | The mod's raid charges: crafting, planting and damage. With `0`, none of it. |
-| `HomemadeDamage` | `750.0` | Damage of a Homemade Explosive, only when `Charges.Enabled` is `0`. The multipliers of `Damage` apply. |
-| `HeavyDamage` | `1300.0` | Damage of a Heavy Charge, only when `Charges.Enabled` is `0`. |
 | `ArmSeconds` | `60.0` | Countdown of a planted charge (s). |
-| `MaxTier` | `4` | Highest tier a charge works on. `1` frame, `2` wood, `3` armored, `4` bastion. |
 | `Radius` | `0.0` | Also damages other BS pieces this close (m) to the charge. `0` means only the piece it is attached to. |
 | `DefuseSeconds` | `8.0` | How long it takes to defuse a charge (s). |
 | `DefuseTools` | `["Pliers"]` | Items that can defuse a planted charge. |
 | `Gunpowder` | `5` | Portions of gunpowder to prime a Charge Casing, and again to overpack it. From 1 to 10. |
 | `CraftSeconds` | `10.0` | Crafting time of each step. The Heavy Charge takes 1.5 times longer. |
 
-### Damage
+### Destruction
+
+What a destroyed piece leaves.
 
 | Key | Default | Description |
 |---|---|---|
-| `HologramMultiplier` | `1.0` | Raid damage multiplier for blueprints. Only without the charge table. |
-| `FrameMultiplier` | `1.0` | Raid damage multiplier for frames. Only without the charge table. |
-| `LogMultiplier` | `1.0` | Raid damage multiplier for the logs tier. Only without the charge table. |
-| `PlankMultiplier` | `1.0` | Raid damage multiplier for plank walls. Only without the charge table. |
-| `MetalMultiplier` | `1.0` | Raid damage multiplier for armored pieces. Only without the charge table. |
-| `ConcreteMultiplier` | `1.0` | Raid damage multiplier for bastion pieces. Only without the charge table. |
-| `HingeMultiplier` | `1.5` | Extra damage of a charge on a door hinge. |
-| `MetalHingeMultiplier` | `1.2` | Extra damage of a charge on the hinge of an armored door. |
-| `ConcreteHingeMultiplier` | `1.2` | Extra damage of a charge on the hinge of a bastion door. |
-| `SoftSideMultiplier` | `1.25` | Extra damage of a charge on the inner side of a wall. |
-| `HingeRadius` | `0.35` | *Advanced.* A charge this close (m) to a hinge counts as on the hinge. |
 | `RuinSeconds` | `0.0` | How long a destroyed piece stays as a ruin before it disappears. |
 | `EnableCollapseEffects` | `1` | Dust, splinters or sparks and a sound when a piece is destroyed. |
 | `DebrisFraction` | `0.3` | Part of the cost that a destroyed piece drops as materials. `0.3` is 30 %. |

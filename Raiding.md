@@ -9,7 +9,7 @@
 - Frames and blueprints take normal damage.
 - Explosives bring pieces down: the mod's charges, and the vanilla Plastic Explosive, which counts as a heavy charge.
 - By default, grenades, mines and other explosions don't damage finished pieces.
-- The server can allow raiding only some kinds of pieces, for example only doors, gates and hatches. The Rules tab of the Build view shows it. Then the pieces that can't be raided can only be dismantled from the inside. See [[Limits and Raid Rules]].
+- The server can allow raiding only some kinds of pieces, for example only what opens: doors, gates, hatches and windows. The Rules tab of the Build view shows it. Then the pieces that can't be raided can only be dismantled from the inside. See [[Limits and Raid Rules]].
 
 The health of each piece and tier is in [[Pieces and Tiers]].
 
@@ -73,7 +73,7 @@ Each piece takes a set number of charges, whatever its health. These are the def
 - The Rules tab of the Build view shows the numbers your server uses.
 
 > [!NOTE]
-> Server owners set these numbers in the `Charges` section of `bs_raid.json`, per tier, per kind of piece or per class. It also sets what other explosives do and which charges from other mods count. In the same file, `Raidable` and `DoorsOnly` choose which pieces can be raided. See [[Limits and Raid Rules]]. The countdown, the highest tier a charge works on, the defuse tools and time, the gunpowder per step and the crafting time are in the `Explosives` section of `bs_raid.json` ([[Configuration Reference]]).
+> Server owners set these numbers in the `ChargesToDestroy` section of `bs_raid.json`, per tier, per kind of piece or per class. It also sets what other explosives do and which charges from other mods count. In the same file, `RaidMode` chooses what can be raided: everything, only what opens, or the server's own list in `Raidable`. See [[Limits and Raid Rules]]. The countdown, the defuse tools and time, the gunpowder per step and the crafting time are in the `ModCharges` section of `bs_raid.json` ([[Configuration Reference]]).
 
 ---
 

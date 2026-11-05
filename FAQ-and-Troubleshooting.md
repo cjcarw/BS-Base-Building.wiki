@@ -119,7 +119,7 @@ The server only allows raids at certain times. The message shows when raids open
 <details>
 <summary><b>I can't plant a charge on a wall.</b></summary>
 
-The server might only allow raiding some kinds of pieces, like doors and gates (`Raidable`), or only pieces that open (`DoorsOnly`). Both are in `bs_raid.json`, and the Rules tab of the Build view shows them. Also check the raid hours and `Explosives.MaxTier`. See [[Limits and Raid Rules]].
+The server might only allow raiding what opens (`RaidMode` `1`) or its own list of pieces (`RaidMode` `2` and `Raidable`). Both are in `bs_raid.json`, and the Rules tab of the Build view shows them. Also check the raid hours, and that `ChargesToDestroy` doesn't have a `0` for that tier or piece. See [[Limits and Raid Rules]].
 </details>
 
 <details>

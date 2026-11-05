@@ -135,28 +135,36 @@ Example:
 
 | Key | Default | What it does |
 |---|---|---|
-| `Version` | `3` | Don't change it. Older files are updated automatically. |
-| `Raidable` | all `1` | Which kinds of finished pieces can be raided: `1` or `0` for each category. See below. |
-| `DoorsOnly` | `0` | With `1`, the mod's charges can only be planted on pieces that open: doors, gates, hatches, shutters and windows. |
+| `Version` | `4` | Don't change it. Older files are updated automatically. |
+| `RaidMode` | `0` | What can be raided: `0` everything, `1` only what opens, `2` what `Raidable` says. See below. |
+| `Raidable` | all `1` | Only with `RaidMode` `2`: which kinds of finished pieces can be raided, `1` or `0` for each category. |
 | `Schedule` | | The raid hours. |
-| `Charges` | | How many charges each piece takes. |
-| `Explosives` | | The mod's charges: countdown, highest tier, defusing and crafting. See [[Configuration Reference]]. |
-| `Damage` | | Raid damage multipliers and what a destroyed piece leaves. See [[Configuration Reference]]. |
+| `ChargesToDestroy` | | How many charges each piece takes. |
+| `WeakSpots` | | Door hinges and the inner side of walls, where a charge counts for more. See [[Configuration Reference]]. |
+| `ModCharges` | | The mod's charges: countdown, defusing and crafting. See [[Configuration Reference]]. |
+| `Destruction` | | What a destroyed piece leaves. See [[Configuration Reference]]. |
 | `RaidLog` | `1` | Writes raids to the territory history. |
 | `RaidNotifications` | `1` | Sends *Base under attack* to the online members of the territory. |
 
 > [!NOTE]
-> `DoorsOnly` used to be in the `RaidCharges` section of `bs_config.json`, and the `RaidableCategories` list is now `Raidable`. An old file is carried over automatically.
+> An older file is carried over automatically, with a copy in `backups/`: `Charges` is now `ChargesToDestroy`, `Explosives` is `ModCharges`, `Damage` is split into `WeakSpots` and `Destruction`, `DoorsOnly` `1` becomes `RaidMode` `1`, and `Explosives.MaxTier` becomes rows in `0` for the tiers above it.
 
-### 🚪 What can be raided: `Raidable`
+### 🚪 What can be raided: `RaidMode`
 
-Each category is `1` (it can be raided) or `0` (it can't). The finished pieces of a category in `0` take no damage from charges or explosions, and the mod's charges can't be planted on them. Frames and blueprints can always be raided.
+| `RaidMode` | What can be raided |
+|---|---|
+| `0` | Everything. This is the default. |
+| `1` | Only what opens: doors, gates, hatches, windows and fake panels. |
+| `2` | What `Raidable` says. |
 
-The categories are the same as in the building limits: `Foundations`, `Floors`, `Walls`, `Roofs`, `Doors`, `Gates`, `Hatches`, `Windows`, `Stairs`, `Compound`, `Signs`, `Shelves` and `FakePanels`. All in `1` means everything can be raided, and all in `0` means no finished piece can be raided.
+The finished pieces that can't be raided take no damage from charges or explosions, and the mod's charges can't be planted on them. Frames and blueprints can always be raided.
 
-Example: only doors, gates and hatches can be raided.
+With `RaidMode` `2`, each category of `Raidable` is `1` (it can be raided) or `0` (it can't). The categories are the same as in the building limits: `Foundations`, `Floors`, `Walls`, `Roofs`, `Doors`, `Gates`, `Hatches`, `Windows`, `Stairs`, `Compound`, `Signs`, `Shelves` and `FakePanels`. All in `1` means everything can be raided, and all in `0` means no finished piece can be raided.
+
+Example: only doors, gates and hatches can be raided, not windows.
 
 ```json
+"RaidMode": 2,
 "Raidable": {
     "Foundations": 0,
     "Floors": 0,
@@ -174,9 +182,11 @@ Example: only doors, gates and hatches can be raided.
 }
 ```
 
-Fake walls count as `Doors` and fake floors as `Hatches`. With the example above they can be blown up, and they take as many charges as a normal wall or floor of the same tier.
+Fake walls count as `Doors` and fake floors as `Hatches`. With `RaidMode` `1` or the example above they can be blown up, and they take as many charges as a normal wall or floor of the same tier.
 
-To make every tier take the same number of charges, add this row to `Charges.Tiers` and remove the rows of the tiers you don't want, because a row for a specific tier has priority:
+To make one tier impossible to blow up, for example the bastion tier, set its rows in `ChargesToDestroy.Tiers` to `0`. A charge that does nothing to a piece can't be planted on it.
+
+To make every tier take the same number of charges, add this row to `ChargesToDestroy.Tiers` and remove the rows of the tiers you don't want, because a row for a specific tier has priority:
 
 ```json
 {
@@ -191,7 +201,7 @@ The Rules tab shows players which pieces can be raided.
 
 #### 🔧 Dismantling from the inside
 
-When some category of `Raidable` is `0`, the finished pieces that can't be raided can only be dismantled from the inside, even by their owner. Without this rule, a base without doors couldn't be raided, but its owner could still get in by dismantling a wall from outside.
+With `RaidMode` `1`, or `2` with some category in `0`, the finished pieces that can't be raided can only be dismantled from the inside, even by their owner. Without this rule, a base without doors couldn't be raided, but its owner could still get in by dismantling a wall from outside.
 
 | Piece | Where you have to stand |
 |---|---|
@@ -202,7 +212,7 @@ When some category of `Raidable` is `0`, the finished pieces that can't be raide
 - Other pieces, like stairs, posts, the watchtower, signs and the Materials Rack, can be dismantled from anywhere. So can frames and blueprints.
 - Admins can dismantle from anywhere when `AdminHammer.IgnoreLimits` is on in `bs_admin.json`.
 - From the wrong side, the player sees *Can only be dismantled from the inside: this piece can't be blown up.*
-- With every category in `1`, pieces can be dismantled from any side.
+- With `RaidMode` `0`, pieces can be dismantled from any side.
 
 ### ⏰ Raid hours: `Schedule`
 
@@ -252,7 +262,7 @@ Outside raid hours:
 - Vanilla explosives, melee and bullets on the inner side of walls do no damage either.
 - Decay and healing work as always.
 
-### 🧨 How many charges: `Charges`
+### 🧨 How many charges: `ChargesToDestroy`
 
 By default each piece takes a set number of charges, whatever its health. The numbers count from the strong side of the piece.
 
@@ -265,14 +275,13 @@ By default each piece takes a set number of charges, whatever its health. The nu
 | Bastion | 12 / 6 | 6 / 3 |
 
 - Gates, the compound, fake walls and the other pieces use the first column.
-- From the inner side of walls and on door hinges, fewer charges can be enough.
+- From the inner side of walls and on door hinges, fewer charges can be enough (`WeakSpots`). The Rules tab shows how many.
 - A damaged piece needs fewer charges.
 - The vanilla Plastic Explosive counts as a heavy charge.
 - By default, grenades, mines and other explosions don't damage finished pieces (`OtherExplosives`).
 
 | Key | Default | What it does |
 |---|---|---|
-| `Enabled` | `1` | Uses the table. With `0`, charges do the damage set in `Explosives` (`HomemadeDamage`, `HeavyDamage`), with the multipliers of `Damage`, both in this file. |
 | `OtherExplosives` | `0` | What grenades, mines, IEDs and other explosions do to finished pieces, as a part of a homemade explosive. `0` is nothing and `0.5` is half a homemade explosive. Frames and blueprints take their normal damage. |
 | `ExplosionReach` | `1.5` | An explosion only counts for pieces within this distance (m). |
 | `ExtraHomemadeClasses` | `[]` | Charges from other mods that count as a homemade explosive, by class or base class. |
@@ -286,8 +295,8 @@ In `Tiers`:
 
 - `Tier` is `Frame`, `Planks`, `Logs`, `Metal`, `Concrete`, `Hologram` or `All`. A row with `All` counts for the tiers that have no row of their own, but never for blueprints.
 - `Category` is `All`, or one of the categories of the building limits: `Doors`, `Gates`, `Hatches`, `Windows`, `Walls`, `Floors`, `Roofs`, `Foundations`, `Stairs`, `Compound`, `Signs`, `Shelves` or `FakePanels`.
-- `0` means that charge doesn't damage the piece. `-1` means not set, so the `All` row of that tier is used.
-- To change a number, edit its row or add a new one. Keep the other rows: a tier without any row goes back to the damage in `Explosives`.
+- `0` means that charge doesn't damage the piece, and it can't be planted on it. `-1` means not set, so the `All` row of that tier is used.
+- To change a number, edit its row or add a new one. A piece with no row at all uses the default row of its tier (the table above), and a blueprint without a row is destroyed by one charge of any kind.
 
 In `Classes`, `Name` works like in the building limits: a piece id, an exact class or a base class.
 
