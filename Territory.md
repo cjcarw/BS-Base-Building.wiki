@@ -163,6 +163,7 @@ Outside the radius:
 - **Storage.** Levels 1 to 3 have a 10 × 20 inventory. Look at the cabinet and open your inventory.
   - It only takes upkeep items, and only players who can *Deposit* can see and use it.
   - When the fund has less than 1 day left, the server takes what it needs from the storage to get back to 1 day. It checks every minute and right after the inventory changes.
+  - The Territory tab counts what is stored: *Days left: 12.6 (10.5 in the cabinet)*, and a lighter part of the bar after the fund.
   - A broken cabinet drops half of each item, and the rest is lost. A dismantled one drops everything. An upgrade keeps it.
 - **Maintained** means level 1 or higher, not destroyed, and a fund above 0. While it is maintained, BS pieces inside don't decay, and vanilla tents, barrels and other items in the radius don't despawn (`ResetLifetimeInRadius`).
 - Without upkeep the territory still gives permissions, but its pieces decay like anywhere else.
