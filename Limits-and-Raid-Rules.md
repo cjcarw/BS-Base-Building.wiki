@@ -136,8 +136,8 @@ Example:
 | Key | Default | What it does |
 |---|---|---|
 | `Version` | `4` | Don't change it. Older files are updated automatically. |
-| `RaidMode` | `0` | What can be raided: `0` everything, `1` only what opens, `2` what `Raidable` says. See below. |
-| `Raidable` | all `1` | Only with `RaidMode` `2`: which kinds of finished pieces can be raided, `1` or `0` for each category. |
+| `RaidMode` | `0` | What can be raided: `0` everything, `1` doors only, `2` doors and windows, `3` what `Raidable` says. See below. |
+| `Raidable` | all `1` | Only with `RaidMode` `3`: which kinds of finished pieces can be raided, `1` or `0` for each category. |
 | `Schedule` | | The raid hours. |
 | `ChargesToDestroy` | | How many charges each piece takes. |
 | `WeakSpots` | | Door hinges and the inner side of walls, where a charge counts for more. See [[Configuration Reference]]. |
@@ -147,61 +147,51 @@ Example:
 | `RaidNotifications` | `1` | Sends *Base under attack* to the online members of the territory. |
 
 > [!NOTE]
-> An older file is carried over automatically, with a copy in `backups/`: `Charges` is now `ChargesToDestroy`, `Explosives` is `ModCharges`, `Damage` is split into `WeakSpots` and `Destruction`, `DoorsOnly` `1` becomes `RaidMode` `1`, and `Explosives.MaxTier` becomes rows in `0` for the tiers above it.
+> An older file is carried over automatically, with a copy in `backups/`: `Charges` is now `ChargesToDestroy`, `Explosives` is `ModCharges`, `Damage` is split into `WeakSpots` and `Destruction`, the old tier names become `Planks`, `Armored` and `Bastion`, `DoorsOnly` `1` becomes `RaidMode` `2`, and `Explosives.MaxTier` becomes rows in `0` for the tiers above it.
 
 ### 🚪 What can be raided: `RaidMode`
 
 | `RaidMode` | What can be raided |
 |---|---|
 | `0` | Everything. This is the default. |
-| `1` | Only what opens: doors, gates, hatches, windows and fake panels. |
-| `2` | What `Raidable` says. |
+| `1` | Doors only: doors, gates, hatches and fake panels. Not windows. |
+| `2` | Doors and windows: the same as `1`, plus windows. |
+| `3` | What `Raidable` says. |
 
 The finished pieces that can't be raided take no damage from charges or explosions, and the mod's charges can't be planted on them. Frames and blueprints can always be raided.
 
-With `RaidMode` `2`, each category of `Raidable` is `1` (it can be raided) or `0` (it can't). The categories are the same as in the building limits: `Foundations`, `Floors`, `Walls`, `Roofs`, `Doors`, `Gates`, `Hatches`, `Windows`, `Stairs`, `Compound`, `Signs`, `Shelves` and `FakePanels`. All in `1` means everything can be raided, and all in `0` means no finished piece can be raided.
+With `RaidMode` `3`, each category of `Raidable` is `1` (it can be raided) or `0` (it can't). The categories are the same as in the building limits: `Foundations`, `Floors`, `Walls`, `Roofs`, `Doors`, `Gates`, `Hatches`, `Windows`, `Stairs`, `Compound`, `Signs`, `Shelves` and `FakePanels`. All in `1` means everything can be raided, and all in `0` means no finished piece can be raided. With `RaidMode` `0`, `1` or `2`, `Raidable` isn't used, and if you changed it the server log says so.
 
-Example: only doors, gates and hatches can be raided, not windows.
+Example: everything can be raided except foundations and floors.
 
 ```json
-"RaidMode": 2,
+"RaidMode": 3,
 "Raidable": {
     "Foundations": 0,
     "Floors": 0,
-    "Walls": 0,
-    "Roofs": 0,
+    "Walls": 1,
+    "Roofs": 1,
     "Doors": 1,
     "Gates": 1,
     "Hatches": 1,
-    "Windows": 0,
-    "Stairs": 0,
-    "Compound": 0,
-    "Signs": 0,
-    "Shelves": 0,
-    "FakePanels": 0
+    "Windows": 1,
+    "Stairs": 1,
+    "Compound": 1,
+    "Signs": 1,
+    "Shelves": 1,
+    "FakePanels": 1
 }
 ```
 
-Fake walls count as `Doors` and fake floors as `Hatches`. With `RaidMode` `1` or the example above they can be blown up, and they take as many charges as a normal wall or floor of the same tier.
+Fake walls count as `Doors` and fake floors as `Hatches`. With `RaidMode` `1` and `2` they can be blown up, and they take as many charges as a normal wall or floor of the same tier.
 
-To make one tier impossible to blow up, for example the bastion tier, set its rows in `ChargesToDestroy.Tiers` to `0`. A charge that does nothing to a piece can't be planted on it.
-
-To make every tier take the same number of charges, add this row to `ChargesToDestroy.Tiers` and remove the rows of the tiers you don't want, because a row for a specific tier has priority:
-
-```json
-{
-    "Tier": "All",
-    "Category": "All",
-    "Homemade": 2,
-    "Heavy": 1
-}
-```
+To make one tier impossible to blow up, set its rows in `ChargesToDestroy.Tiers` to `0`. A charge that does nothing to a piece can't be planted on it. See the examples below.
 
 The Rules tab shows players which pieces can be raided.
 
 #### 🔧 Dismantling from the inside
 
-With `RaidMode` `1`, or `2` with some category in `0`, the finished pieces that can't be raided can only be dismantled from the inside, even by their owner. Without this rule, a base without doors couldn't be raided, but its owner could still get in by dismantling a wall from outside.
+With `RaidMode` `1` or `2`, or `3` with some category in `0`, the finished pieces that can't be raided can only be dismantled from the inside, even by their owner. Without this rule, a base without doors couldn't be raided, but its owner could still get in by dismantling a wall from outside.
 
 | Piece | Where you have to stand |
 |---|---|
@@ -269,13 +259,14 @@ By default each piece takes a set number of charges, whatever its health. The nu
 | Tier | Most pieces (homemade / heavy) | Doors, hatches and windows (homemade / heavy) |
 |---|---|---|
 | Frame | 1 / 1 | 1 / 1 |
-| Planks | 3 / 2 | |
-| Logs | 4 / 2 | 2 / 1 |
+| Planks | 4 / 2 | 2 / 1 |
 | Armored | 8 / 4 | 4 / 2 |
 | Bastion | 12 / 6 | 6 / 3 |
 
+- `Planks` is tier 1: plank walls and the log tier of floors, doors and the other pieces.
+- Reinforced doors are bastion with another look, so they use `Bastion`.
 - Gates, the compound, fake walls and the other pieces use the first column.
-- From the inner side of walls and on door hinges, fewer charges can be enough (`WeakSpots`). The Rules tab shows how many.
+- From the inner side of walls and on door hinges, fewer charges can be enough (`WeakSpots`). The Rules tab and the server log show how many.
 - A damaged piece needs fewer charges.
 - The vanilla Plastic Explosive counts as a heavy charge.
 - By default, grenades, mines and other explosions don't damage finished pieces (`OtherExplosives`).
@@ -293,7 +284,7 @@ By default each piece takes a set number of charges, whatever its health. The nu
 
 In `Tiers`:
 
-- `Tier` is `Frame`, `Planks`, `Logs`, `Metal`, `Concrete`, `Hologram` or `All`. A row with `All` counts for the tiers that have no row of their own, but never for blueprints.
+- `Tier` is `Frame`, `Planks`, `Armored`, `Bastion`, `Blueprint` or `All`. A row with `All` counts for the tiers that have no row of their own, but never for blueprints. The old names still work: `Logs` is `Planks`, `Metal` is `Armored`, `Concrete` is `Bastion` and `Hologram` is `Blueprint`.
 - `Category` is `All`, or one of the categories of the building limits: `Doors`, `Gates`, `Hatches`, `Windows`, `Walls`, `Floors`, `Roofs`, `Foundations`, `Stairs`, `Compound`, `Signs`, `Shelves` or `FakePanels`.
 - `0` means that charge doesn't damage the piece, and it can't be planted on it. `-1` means not set, so the `All` row of that tier is used.
 - To change a number, edit its row or add a new one. A piece with no row at all uses the default row of its tier (the table above), and a blueprint without a row is destroyed by one charge of any kind.
@@ -302,24 +293,113 @@ In `Classes`, `Name` works like in the building limits: a piece id, an exact cla
 
 To find the row for a piece, the server checks `Classes` first. Then it checks the rows of the piece's tier, and then the rows with `"Tier": "All"`. Each time, a row for the piece's category comes before a row with `"Category": "All"`.
 
-Example rows. The first one goes in `Tiers` and makes bastion walls take 16 homemade or 8 heavy charges. The second one goes in `Classes` and makes the watchtower take 2 of either:
+> [!IMPORTANT]
+> A row for a category beats the `All` row of the same tier. The default table has rows for `Doors`, `Hatches` and `Windows` in `Planks`, `Armored` and `Bastion`. If you change only an `All` row, those pieces keep their own row. To change them too, edit their rows or write your own list, like the examples below.
+
+### 📋 Examples
+
+You can write each row on one line. A list in `Tiers` replaces the whole default table, so write every tier you want to set. A tier you leave out still uses its default row.
+
+#### Every tier with weaker doors
+
+Tier 1 takes 4 homemade or 2 heavy, and its doors 2 or 1. Armored takes 8 or 4, and its doors 4 or 2. Bastion takes 16 or 8, doors included.
 
 ```json
-{
-    "Tier": "Concrete",
-    "Category": "Walls",
-    "Homemade": 16,
-    "Heavy": 8
-}
+"Tiers": [
+    {"Tier": "Frame",   "Category": "All",   "Homemade": 1,  "Heavy": 1},
+    {"Tier": "Planks",  "Category": "All",   "Homemade": 4,  "Heavy": 2},
+    {"Tier": "Planks",  "Category": "Doors", "Homemade": 2,  "Heavy": 1},
+    {"Tier": "Armored", "Category": "All",   "Homemade": 8,  "Heavy": 4},
+    {"Tier": "Armored", "Category": "Doors", "Homemade": 4,  "Heavy": 2},
+    {"Tier": "Bastion", "Category": "All",   "Homemade": 16, "Heavy": 8}
+]
 ```
 
+| Piece | Strong side | Inner side of a wall | Door hinge |
+|---|---|---|---|
+| Planks walls, floors and the rest | 4 / 2 | 4 / 2 | |
+| Planks doors | 2 / 1 | | 2 / 1 |
+| Armored walls, floors and the rest | 8 / 4 | 7 / 4 | |
+| Armored doors | 4 / 2 | | 4 / 2 |
+| Bastion, doors included | 16 / 8 | 13 / 7 | 14 / 7 |
+
+Gates, hatches and windows aren't `Doors`, so here they follow the `All` row of their tier. To make them like doors, add the same rows with `"Category": "Gates"`, `"Hatches"` or `"Windows"`.
+
+#### Raid only through doors
+
+Set `"RaidMode": 1`. Only doors, gates, hatches and fake panels can be blown up. Use `2` to include windows. You can combine it with any table.
+
+#### The same for everything
+
+Every tier takes 2 homemade or 1 heavy. Blueprints still fall to one charge.
+
 ```json
-{
-    "Name": "WATCHTOWER",
-    "Homemade": 2,
-    "Heavy": 2
-}
+"Tiers": [
+    {"Tier": "All", "Category": "All", "Homemade": 2, "Heavy": 1}
+]
 ```
+
+#### Harder bastion walls, the rest by default
+
+Add this row to the default table. Bastion walls take 16 homemade or 8 heavy, and the other bastion pieces keep 12 or 6.
+
+```json
+{"Tier": "Bastion", "Category": "Walls", "Homemade": 16, "Heavy": 8}
+```
+
+#### Gates harder than doors
+
+Add these rows to the default table. Planks gates take 6 homemade or 3 heavy, and armored gates 12 or 6. Doors keep their default numbers.
+
+```json
+{"Tier": "Planks",  "Category": "Gates", "Homemade": 6,  "Heavy": 3},
+{"Tier": "Armored", "Category": "Gates", "Homemade": 12, "Heavy": 6}
+```
+
+#### Only heavy charges on bastion
+
+Homemade explosives do nothing to bastion pieces and can't be planted on them. Heavy charges take 6.
+
+```json
+{"Tier": "Bastion", "Category": "All", "Homemade": 0, "Heavy": 6}
+```
+
+If you start from the default table, set `Homemade` to `0` in its `Bastion` rows for `Doors`, `Hatches` and `Windows` too, or remove those rows.
+
+#### Bastion can't be blown up
+
+No charge can be planted on bastion pieces. Write your own list without bastion rows for categories:
+
+```json
+"Tiers": [
+    {"Tier": "Frame",   "Category": "All", "Homemade": 1, "Heavy": 1},
+    {"Tier": "Planks",  "Category": "All", "Homemade": 4, "Heavy": 2},
+    {"Tier": "Armored", "Category": "All", "Homemade": 8, "Heavy": 4},
+    {"Tier": "Bastion", "Category": "All", "Homemade": 0, "Heavy": 0}
+]
+```
+
+Careful: if you only set the `Bastion` / `All` row of the default table to `0`, bastion doors, hatches and windows keep their own rows and still take 6 / 3.
+
+#### Set only one of the two numbers
+
+`-1` means not set. Here armored doors take 3 heavy charges, and homemade explosives follow the `Armored` / `All` row (8).
+
+```json
+{"Tier": "Armored", "Category": "All",   "Homemade": 8,  "Heavy": 4},
+{"Tier": "Armored", "Category": "Doors", "Homemade": -1, "Heavy": 3}
+```
+
+#### One specific piece
+
+This goes in `Classes` and makes the watchtower take 2 charges of either kind, whatever its tier:
+
+```json
+{"Name": "WATCHTOWER", "Homemade": 2, "Heavy": 2}
+```
+
+> [!TIP]
+> After you edit the file, check the Rules tab of the Build view or the server log. Both show the numbers the server uses, also from the inner side of walls and at door hinges.
 
 > [!TIP]
 > Next: [[Raiding]].

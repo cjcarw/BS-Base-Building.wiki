@@ -39,7 +39,7 @@ The first start of this version splits an old `bs_config.json` (version 34) and 
 | `bs_config.json`: `Territory`, `BSTerritory`, `Decay` | `bs_territory.json` |
 | `bs_config.json`: `Raid` | `bs_raid.json`: `WeakSpots` and `Destruction` |
 | `bs_config.json`: `RaidCharges` | `bs_raid.json`: `ModCharges` |
-| `RaidCharges.DoorsOnly` | `bs_raid.json`: `RaidMode` `1` |
+| `RaidCharges.DoorsOnly` | `bs_raid.json`: `RaidMode` `2` |
 | `Raid.BlockVehicleExitThroughWalls` | `bs_config.json`: `Pieces.BlockVehicleExitThroughWalls` |
 | `bs_config.json`: `AdminHammer` | `bs_admin.json`: `AdminHammer` |
 | `Territory.AllowAdminBypass` | `bs_admin.json`: `AdminHammer.IgnoreTerritory` |
@@ -49,10 +49,11 @@ The first start of this version splits an old `bs_config.json` (version 34) and 
 | `bs_limits.json`: `AdminBypass` | `bs_admin.json`: `AdminHammer.IgnoreLimits` |
 | `bs_healing.json` | `bs_territory.json`: `Healing` |
 | `bs_log.json` | `bs_admin.json`: `Logging` |
-| `bs_raid.json` version 2: `RaidableCategories` | `bs_raid.json` version 4: `Raidable`, with `RaidMode` `2` |
+| `bs_raid.json` version 2: `RaidableCategories` | `bs_raid.json` version 4: `Raidable`, with `RaidMode` `3` |
 | `bs_raid.json` version 3: `Charges`, `Explosives`, `Damage` | `bs_raid.json` version 4: `ChargesToDestroy`, `ModCharges`, `WeakSpots` and `Destruction` |
-| `bs_raid.json` version 3: `DoorsOnly` `1` | `RaidMode` `1` |
-| `Damage.SoftSideMultiplier` | `WeakSpots.InnerSideMultiplier` |
+| `bs_raid.json` version 3: `DoorsOnly` `1` | `RaidMode` `2` |
+| `Damage.HingeMultiplier`, `MetalHingeMultiplier`, `ConcreteHingeMultiplier`, `SoftSideMultiplier` | `WeakSpots.PlanksHingeMultiplier`, `ArmoredHingeMultiplier`, `BastionHingeMultiplier`, `InnerSideMultiplier` |
+| Tiers `Hologram`, `Logs`, `Metal`, `Concrete` | `Blueprint`, `Planks`, `Armored`, `Bastion`. Tier 1 is only `Planks` now. The old default table becomes the new one. |
 | `Explosives.MaxTier` | The rows of the tiers above it in `ChargesToDestroy` are set to `0` |
 
 Options that were words are numbers now, and lists of names are a `1` or `0` for each item. Old values are converted:
@@ -402,15 +403,16 @@ Raid hours, what can be raided and the explosives. Read again every minute.
 | Key | Default | Description |
 |---|---|---|
 | `Version` | `4` | Don't change it. |
-| `RaidMode` | `0` | What can be raided. `0` everything, `1` only what opens (doors, gates, hatches, windows and fake panels), `2` what `Raidable` says. See [[Limits and Raid Rules]]. |
-| `Raidable` | all `1` | Only with `RaidMode` `2`: which kinds of finished pieces can be raided, `1` or `0` for each category. All in `0` means no finished piece can be raided. |
+| `RaidMode` | `0` | What can be raided. `0` everything, `1` doors only (doors, gates, hatches and fake panels), `2` doors and windows, `3` what `Raidable` says. See [[Limits and Raid Rules]]. |
+| `Raidable` | all `1` | Only with `RaidMode` `3`: which kinds of finished pieces can be raided, `1` or `0` for each category. All in `0` means no finished piece can be raided. |
 | `RaidLog` | `1` | Writes raids to the territory history, one line per territory per minute. |
 | `RaidNotifications` | `1` | Sends a *Base under attack* message to online members when a raid starts on their territory. |
 
 > [!TIP]
 > - To raid everywhere, leave `RaidMode` at `0`.
-> - To raid only through doors, set `RaidMode` to `1`. Walls, floors, roofs and the other pieces that don't open can't be blown up, and they can only be dismantled from the inside.
-> - For your own mix, set `RaidMode` to `2` and choose in `Raidable`.
+> - To raid only through doors, set `RaidMode` to `1`. Walls, floors, roofs, windows and the other pieces that don't open can't be blown up, and they can only be dismantled from the inside.
+> - To raid through doors and windows, set `RaidMode` to `2`.
+> - For your own mix, set `RaidMode` to `3` and choose in `Raidable`. If you change `Raidable` while `RaidMode` isn't `3`, the server log warns you that it isn't used.
 
 > [!NOTE]
 > Four sections are about explosives:
@@ -419,7 +421,9 @@ Raid hours, what can be raided and the explosives. Read again every minute.
 > - [`ModCharges`](#modcharges): the mod's own charges, like the countdown, defusing and crafting.
 > - [`Destruction`](#destruction): what a destroyed piece leaves.
 >
-> A `bs_raid.json` from version 2 or 3 is copied to `backups/` and converted with your values: `Charges` is now `ChargesToDestroy`, `Explosives` is `ModCharges`, and `Damage` is split into `WeakSpots` and `Destruction`. `DoorsOnly` `1` becomes `RaidMode` `1`, and an `Explosives.MaxTier` below `4` sets the rows of the tiers above it to `0`.
+> The tiers are named like in the game: `Frame`, `Planks`, `Armored` and `Bastion`. `Planks` is tier 1: plank walls and the log tier of floors, doors and the other pieces. Reinforced doors are bastion with another look, so they use `Bastion`.
+>
+> A `bs_raid.json` from version 2 or 3 is copied to `backups/` and converted with your values: `Charges` is now `ChargesToDestroy`, `Explosives` is `ModCharges`, and `Damage` is split into `WeakSpots` and `Destruction`. The old tier names become the new ones, `DoorsOnly` `1` becomes `RaidMode` `2`, and an `Explosives.MaxTier` below `4` sets the rows of the tiers above it to `0`.
 
 ### Schedule
 
@@ -435,19 +439,27 @@ The raid hours. Off by default, with an example inside: Friday and Saturday from
 
 ### ChargesToDestroy
 
-How many charges each piece takes, from the strong side. A `0` means that charge does nothing to the piece, and it can't be planted on it. The default table, the keys and examples are in [[Limits and Raid Rules]].
+How many charges each piece takes, from the strong side. A `0` means that charge does nothing to the piece, and it can't be planted on it. The default table, the keys and many examples are in [[Limits and Raid Rules]].
 
 ### WeakSpots
 
-A charge on these spots counts for more. The Rules tab of the Build view shows how many charges that makes for each tier.
+A charge on these spots counts for more. You don't have to do the math: the Rules tab of the Build view and the server log show how many charges that makes for each tier, for example `raid charges from the inside of a wall (x1.25): Planks 4/2 -> 4/2, Armored 8/4 -> 7/4, Bastion 12/6 -> 10/5`.
 
 | Key | Default | Description |
 |---|---|---|
-| `HingeMultiplier` | `1.5` | A charge on the hinge of a wooden door counts 1.5 times. |
-| `MetalHingeMultiplier` | `1.2` | The same on the hinge of an armored door. |
-| `ConcreteHingeMultiplier` | `1.2` | The same on the hinge of a bastion door. |
+| `PlanksHingeMultiplier` | `1.5` | A charge on the hinge of a planks door counts 1.5 times. |
+| `ArmoredHingeMultiplier` | `1.2` | The same on the hinge of an armored door. |
+| `BastionHingeMultiplier` | `1.2` | The same on the hinge of a bastion or reinforced door. |
 | `InnerSideMultiplier` | `1.25` | A charge on the inner side of a wall or a palisade section counts 1.25 times. |
 | `HingeRadius` | `0.35` | *Advanced.* A charge this close (m) to a hinge counts as on the hinge. |
+
+With the default table these are the charges (homemade / heavy):
+
+| Tier | Strong side of a wall | Inner side of a wall | Door, strong side | Door hinge |
+|---|---|---|---|---|
+| Planks | 4 / 2 | 4 / 2 | 2 / 1 | 2 / 1 |
+| Armored | 8 / 4 | 7 / 4 | 4 / 2 | 4 / 2 |
+| Bastion | 12 / 6 | 10 / 5 | 6 / 3 | 5 / 3 |
 
 ### ModCharges
 
