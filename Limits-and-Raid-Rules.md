@@ -126,16 +126,13 @@ Example:
 - Only the vanilla classes are checked. Fences from other mods that inherit from the vanilla fence aren't affected.
 - With `AdminHammer.IgnoreLimits` on (in `bs_admin.json`), admins skip these rules too.
 
-> [!NOTE]
-> `bs_limits.json`, `bs_fake.json` and `bs_raid_schedule.json` aren't read anymore. The first start of config version 35 copies the values of `bs_limits.json` into `bs_territory.json` and moves the old files to `backups/`.
-
 ---
 
 ## 💥 Raid rules: `bs_raid.json`
 
 | Key | Default | What it does |
 |---|---|---|
-| `Version` | `4` | Don't change it. Older files are updated automatically. |
+| `Version` | `4` | Don't change it. |
 | `RaidMode` | `0` | What can be raided: `0` everything, `1` doors only, `2` doors and windows, `3` what `Raidable` says. See below. |
 | `Raidable` | all `1` | Only with `RaidMode` `3`: which kinds of finished pieces can be raided, `1` or `0` for each category. |
 | `Schedule` | | The raid hours. |
@@ -145,9 +142,6 @@ Example:
 | `Destruction` | | What a destroyed piece leaves. See [[Configuration Reference]]. |
 | `RaidLog` | `1` | Writes raids to the territory history. |
 | `RaidNotifications` | `1` | Sends *Base under attack* to the online members of the territory. |
-
-> [!NOTE]
-> An older file is carried over automatically, with a copy in `backups/`: `Charges` is now `ChargesToDestroy`, `Explosives` is `ModCharges`, `Damage` is split into `WeakSpots` and `Destruction`, the old tier names become `Planks` and `Blueprint`, `DoorsOnly` `1` becomes `RaidMode` `2`, and `Explosives.MaxTier` becomes rows in `0` for the tiers above it.
 
 ### 🚪 What can be raided: `RaidMode`
 

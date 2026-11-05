@@ -97,8 +97,3 @@ The server's `script_*.log` has lines that start with `[BS]`. They show the conf
 > [!TIP]
 > Next: [[Building Basics]] for players, or [[Configuration Reference]] and [[Territory]] for server owners.
 
----
-
-## 🔄 Updating
-
-If your config is from version 34 (one `bs_config.json`), the first start splits it into the four files with your values, keeps copies of the old files in `backups/` and writes a line in the log. See [[Configuration Reference]].

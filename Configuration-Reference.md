@@ -30,48 +30,6 @@ The server sends the building rules to the players, so the ghost and the HUD fol
 | `bs_raid.json` | [RaidMode](#bs_raidjson), [Schedule](#schedule), [ChargesToDestroy](#chargestodestroy), [WeakSpots](#weakspots), [ModCharges](#modcharges), [Destruction](#destruction) |
 | `bs_admin.json` | [AdminHammer](#adminhammer), [Logging](#logging) |
 
-### 🔄 Updating from an older version
-
-The first start of this version splits an old `bs_config.json` (version 34) and the separate files into the four files, with your values. Copies of the old files go to `backups/`, and the log says what was done.
-
-| Before | Now |
-|---|---|
-| `bs_config.json`: `Territory`, `BSTerritory`, `Decay` | `bs_territory.json` |
-| `bs_config.json`: `Raid` | `bs_raid.json`: `WeakSpots` and `Destruction` |
-| `bs_config.json`: `RaidCharges` | `bs_raid.json`: `ModCharges` |
-| `RaidCharges.DoorsOnly` | `bs_raid.json`: `RaidMode` `2` |
-| `Raid.BlockVehicleExitThroughWalls` | `bs_config.json`: `Pieces.BlockVehicleExitThroughWalls` |
-| `bs_config.json`: `AdminHammer` | `bs_admin.json`: `AdminHammer` |
-| `Territory.AllowAdminBypass` | `bs_admin.json`: `AdminHammer.IgnoreTerritory` |
-| `Territory.EnableRaidLog`, `Territory.EnableRaidNotifications` | `bs_raid.json`: `RaidLog`, `RaidNotifications` |
-| `EnableDebugLog` | `bs_admin.json`: `Logging.DebugLog` |
-| `bs_limits.json` | `bs_territory.json`: `Limits` and `VanillaBuilding` |
-| `bs_limits.json`: `AdminBypass` | `bs_admin.json`: `AdminHammer.IgnoreLimits` |
-| `bs_healing.json` | `bs_territory.json`: `Healing` |
-| `bs_log.json` | `bs_admin.json`: `Logging` |
-| `bs_raid.json` version 2: `RaidableCategories` | `bs_raid.json` version 4: `Raidable`, with `RaidMode` `3` |
-| `bs_raid.json` version 3: `Charges`, `Explosives`, `Damage` | `bs_raid.json` version 4: `ChargesToDestroy`, `ModCharges`, `WeakSpots` and `Destruction` |
-| `bs_raid.json` version 3: `DoorsOnly` `1` | `RaidMode` `2` |
-| `Damage.HingeMultiplier`, `SoftSideMultiplier` | `WeakSpots.PlanksHingeMultiplier`, `InnerSideMultiplier` |
-| Tiers `Hologram`, `Logs` | `Blueprint`, `Planks`. Tier 1 is only `Planks` now. The old default table becomes the new one. |
-| `Explosives.MaxTier` | The rows of the tiers above it in `ChargesToDestroy` are set to `0` |
-
-Options that were words are numbers now, and lists of names are a `1` or `0` for each item. Old values are converted:
-
-| Before | Now |
-|---|---|
-| `Territory.Provider`: `"auto"`, `"bs"`, `"vanilla"`, `"expansion"`, `"lbmaster"`, `"none"` | `Territory.System`: `0`, `1`, `2`, `3`, `4`, `7` |
-| `FreeBuild.AutoFree`: `"nothing"`, `"base"`, `"all"` | `FreeBuild.AutoFreeMode`: `0`, `1`, `2` |
-| `FreeBuild.ControlScheme`: `"square"`, `"classic"` | `FreeBuild.ArrowKeys`: `0`, `1` |
-| `Pieces.ConcreteRecipe`: `"blocks"`, `"classic"` | `Pieces.ConcreteRecipeType`: `0`, `1` |
-| `BuildPlan.WheelInput`: `"rmb"`, `"lmb"` | `BuildPlan.WheelButton`: `0`, `1` |
-| `BSTerritory.MemberActions`, `AdminActions` | `BSTerritory.MemberCan`, `AdminCan` |
-| `RaidableCategories` | `Raidable` |
-
-These keys were removed because they didn't do anything: `Placement.AllowFreePlacement`, `Placement.LockReleaseDistance`, `FreeBuild.TiltMaxDegrees`, `Pieces.ReturnKitOnDismantle`, `Pieces.AllowPlankToLogUpgrade`, `Compound.WalkwayLadderYaw`, `BuildPlan.EnableLegacyRadial`, `BuildPlan.Mode`, `BuildPlan.PlayerChoice` and `BuildHud.EnableChalkMarks`. `bs_raid_schedule.json` and `bs_fake.json` aren't read anymore.
-
-A `bs_config.json` older than version 34 is copied to `backups/` and the server starts with the default values.
-
 ---
 
 ## bs_config.json
@@ -422,8 +380,6 @@ Raid hours, what can be raided and the explosives. Read again every minute.
 > - [`Destruction`](#destruction): what a destroyed piece leaves.
 >
 > The tiers are named like in the game: `Frame`, `Planks`, `Metal` and `Concrete`. `Planks` is tier 1: plank walls and the log tier of floors, doors and the other pieces. Reinforced doors are concrete doors with another look, so they use `Concrete`.
->
-> A `bs_raid.json` from version 2 or 3 is copied to `backups/` and converted with your values: `Charges` is now `ChargesToDestroy`, `Explosives` is `ModCharges`, and `Damage` is split into `WeakSpots` and `Destruction`. `Logs` becomes `Planks` and `Hologram` becomes `Blueprint`, `DoorsOnly` `1` becomes `RaidMode` `2`, and an `Explosives.MaxTier` below `4` sets the rows of the tiers above it to `0`.
 
 ### Schedule
 
@@ -525,7 +481,6 @@ See [[Admin Hammer]].
 |---|---|
 | `bs_finishes.json`, `bs_finishes_unlocks.json` | [[Paint Roller and Signs]] |
 | `bs_signs.json` | [[Paint Roller and Signs]] |
-| `backups/` | Copies of old config files, made when they are updated. |
 
 > [!TIP]
 > Something isn't working? See [[FAQ and Troubleshooting]].
