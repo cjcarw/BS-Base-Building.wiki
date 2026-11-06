@@ -1,6 +1,6 @@
 # 🔨 Building Basics
 
-![A plank house with the chalk ghost of a flat roof piece](images/building-ghost.jpg)
+![Previewing a stilted foundation with the Building blueprint in the game](images/building-preview-real.jpg)
 
 You need two things:
 

@@ -1,6 +1,8 @@
 # 🧱 Pieces and Tiers
 
-![The same 4 m wall as blueprint, frame, planks, metal and concrete](images/tiers-wall.jpg)
+![Real in-game wall stages: frame, planks, metal and concrete](images/tiers-real.jpg)
+
+*Place the blueprint first; the photographed upgrade stages above start at Frame.*
 
 ## 🪜 Tiers
 
@@ -42,7 +44,7 @@ These pieces can be concrete or reinforced at the last tier: Door, Door (right-h
 - Concrete turns walls, gables and the palisade into gray cast concrete with black trim. Concrete doors and hatches have olive steel plates, and the reinforced style adds yellow and black chevrons. Inside it is bare concrete.
 - A closed concrete door can switch between concrete and reinforced for free, with the hammer wheel (*Switch to …*).
 
-![A concrete bunker with board-formed concrete walls, a steel door, loopholes and an embrasure plate](images/bastion-wall.jpg)
+![A concrete wall and concrete door with a code lock in the game](images/game-concrete-door.jpg)
 
 ### Health
 
@@ -68,7 +70,7 @@ All pieces snap to a 4 m grid. Walls are 4 m wide (narrow walls 2 m), floors and
 
 ### Foundations and floors
 
-![Foundations at the frame stage with their legs down to the ground, and posts holding a floor](images/foundations.jpg)
+![Frame floors and the structural grid of a real base](images/structure-frames-real.jpg)
 
 | Piece | Notes |
 |---|---|
@@ -118,7 +120,7 @@ See [[Doors and Code Locks]].
 
 ### Stairs and ladders
 
-![Switchback stairs in a frame cell next to a plank room](images/stairs.jpg)
+![Switchback stairs inside a real plank house](images/game-stairs.jpg)
 
 | Piece | Notes |
 |---|---|
@@ -129,7 +131,7 @@ See [[Doors and Code Locks]].
 
 ### Compound
 
-![A palisade ring around a small plank house](images/compound-ring.jpg)
+![A real base enclosed by a palisade and wall walk](images/game-base-real.jpg)
 
 | Piece | Notes |
 |---|---|
@@ -142,7 +144,7 @@ See [[Doors and Code Locks]].
 
 Other groups can't build within 5 m of your compound, so they can't use their own pieces to climb it.
 
-![The wall walk along a palisade, with the bridge over the gate and a ladder](images/compound-walkway.jpg)
+![The palisade wall walk, gate bridge and ladder in the game](images/compound-walk-real.jpg)
 
 ### Fences
 
@@ -150,7 +152,7 @@ Mesh fence, Fence gate, Barbed-wire fence and Concertina wire fence.
 
 ### Bigger builds
 
-![The watchtower](images/watchtower.jpg)
+![Opening the roof of a helicopter hangar in the game](images/03_hangar_roof.gif)
 
 | Piece | Notes |
 |---|---|
@@ -170,7 +172,6 @@ Mesh fence, Fence gate, Barbed-wire fence and Concertina wire fence.
 
 ### Fake wall and fake floor
 
-![An open fake wall in a plank room](images/fake-wall.jpg)
 
 - When they are closed, they look and work like a normal Wall and Floor, with the same name, health and snapping.
 - They have a hidden panel. The wall's panel swings open on a hidden hinge. The floor has a 1.2 m trapdoor.

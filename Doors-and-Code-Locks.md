@@ -1,6 +1,6 @@
 # 🚪 Doors and Code Locks
 
-![A door, a double gate and a roll-up garage door in plank walls, then a metal door and a reinforced concrete door](images/doors.jpg)
+![Opening the hangar doors and using the pedestrian entrance in the game](images/04_hangar_door.gif)
 
 ## 🚪 Doors, gates and hatches
 
@@ -22,7 +22,7 @@
 - Window covers that open, like shutters, sliding steel shutters and louvred shutters, work like doors.
 - Door Frames stand on their own. Put one in the doorway of a map building, or anywhere, and add a door.
 
-![A compound gate with its wicket door open](images/compound-gate.jpg)
+![A compound gate with its code lock in the game](images/game-compound-gate.jpg)
 
 ![The hangar door, with its wicket door and code lock](images/game-hangar-door.jpg)
 
@@ -44,7 +44,7 @@ Each door takes one lock. These pieces take a code lock: doors, gates, the garag
 
 These pieces don't take one: louvred shutters, glass, grilles, embrasure plates, nailed boards, the hangar roof, the roof hatches 3 × 3 and 4 × 4, and the fake wall and floor.
 
-![A concrete door with a code lock](images/game-bastion-door.jpg)
+![A concrete door with a code lock](images/game-concrete-door.jpg)
 
 *In the game: a concrete door with a code lock.*
 

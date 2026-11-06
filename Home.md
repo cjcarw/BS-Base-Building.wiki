@@ -12,7 +12,7 @@
 ![Languages](https://img.shields.io/badge/Languages-13-8a2be2?style=for-the-badge)
 [![Discord](https://img.shields.io/badge/Discord-Join-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/4JSeXnkJ8C)
 
-![A two-storey plank house with a frame extension and the chalk ghost of its next wall](images/hero-banner.jpg)
+![A fortified plank base inside a palisade, captured in the game](images/hero-base-real.jpg)
 
 </div>
 
@@ -99,6 +99,6 @@ Every piece starts as a blueprint. Upgrade it with a hammer to a frame, then woo
 
 ## 📸 In the game
 
-![A plank base with a flat roof inside a palisade, with two watchtowers at the gate](images/game-base.jpg)
+![A real plank base surrounded by a palisade and wall walk](images/game-base-real.jpg)
 
 More pictures in [[Screenshots]].

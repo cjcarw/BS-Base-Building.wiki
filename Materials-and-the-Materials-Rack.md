@@ -47,7 +47,7 @@ Doors, gates and other pieces that move use cement bags and metal sheets for the
 
 ## 🗄️ The Materials Rack
 
-![The Materials Rack with logs, concrete blocks, cement bags and other materials](images/material-rack.jpg)
+![Materials stored on a real Materials Rack](images/material-rack-real.jpg)
 
 A rack where you keep your building materials. You can see the materials on it, and racks close to you pay for your building.
 

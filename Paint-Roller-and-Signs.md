@@ -123,7 +123,6 @@ Use `"revoke"` as the action to take a finish away.
 
 ## 🪧 Signs
 
-![A Keep Out mural painted with the brush on a plank house](images/sign-mural.jpg)
 
 ![A hand-drawn sign on the palisade](images/game-sign.jpg)
 

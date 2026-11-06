@@ -1,6 +1,6 @@
 # 💥 Raiding
 
-![A concrete bunker with board-formed concrete walls, a steel door, loopholes and an embrasure plate](images/bastion-wall.jpg)
+![Planting and arming a heavy charge on a concrete wall](images/05_heavy_charge.gif)
 
 ## 🛡️ What damages a piece
 

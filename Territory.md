@@ -113,13 +113,12 @@ No territory, no cage and no history. Decay works everywhere and nothing protect
 
 ## 🗄️ The command cabinet (`1`)
 
-![The command cabinet in a plank room](images/command-cabinet.jpg)
+![The command cabinet inside a real plank base](images/command-cabinet-real.jpg)
 
 It only works with `"System": 1`. With another system you can't place it, and cabinets that already exist do nothing (nothing is deleted). A cabinet without an owner, for example one spawned with an admin tool, doesn't make a territory either.
 
 ### Placing and levels
 
-![Hologram, level 1, level 2 and level 3](images/cabinet-levels.jpg)
 
 - To place it, hold the Building blueprint, open the wheel with right click, choose *Command cabinet* in the Foundations ring and left click.
 - It stands on the ground or on a floor. Put it inside your base.
