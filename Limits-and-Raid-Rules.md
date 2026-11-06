@@ -296,7 +296,7 @@ To find the row for a piece, the server checks `Classes` first. Then it checks t
 
 ### 📋 Examples
 
-You can write each row on one line. A list in `Tiers` replaces the whole default table, so write every tier you want to set. A tier you leave out still uses its default row.
+The examples below show each property on its own line to make them easier to read and edit. A list in `Tiers` replaces the whole default table, so write every tier you want to set. A tier you leave out still uses its default row.
 
 #### Every tier with weaker doors
 
@@ -304,12 +304,42 @@ Tier 1 takes 4 homemade or 2 heavy, and its doors 2 or 1. Metal takes 8 or 4, an
 
 ```json
 "Tiers": [
-    {"Tier": "Frame",   "Category": "All",   "Homemade": 1,  "Heavy": 1},
-    {"Tier": "Planks",  "Category": "All",   "Homemade": 4,  "Heavy": 2},
-    {"Tier": "Planks",  "Category": "Doors", "Homemade": 2,  "Heavy": 1},
-    {"Tier": "Metal", "Category": "All",   "Homemade": 8,  "Heavy": 4},
-    {"Tier": "Metal", "Category": "Doors", "Homemade": 4,  "Heavy": 2},
-    {"Tier": "Concrete", "Category": "All",   "Homemade": 16, "Heavy": 8}
+    {
+        "Tier": "Frame",
+        "Category": "All",
+        "Homemade": 1,
+        "Heavy": 1
+    },
+    {
+        "Tier": "Planks",
+        "Category": "All",
+        "Homemade": 4,
+        "Heavy": 2
+    },
+    {
+        "Tier": "Planks",
+        "Category": "Doors",
+        "Homemade": 2,
+        "Heavy": 1
+    },
+    {
+        "Tier": "Metal",
+        "Category": "All",
+        "Homemade": 8,
+        "Heavy": 4
+    },
+    {
+        "Tier": "Metal",
+        "Category": "Doors",
+        "Homemade": 4,
+        "Heavy": 2
+    },
+    {
+        "Tier": "Concrete",
+        "Category": "All",
+        "Homemade": 16,
+        "Heavy": 8
+    }
 ]
 ```
 
@@ -333,7 +363,12 @@ Every tier takes 2 homemade or 1 heavy. Blueprints still fall to one charge.
 
 ```json
 "Tiers": [
-    {"Tier": "All", "Category": "All", "Homemade": 2, "Heavy": 1}
+    {
+        "Tier": "All",
+        "Category": "All",
+        "Homemade": 2,
+        "Heavy": 1
+    }
 ]
 ```
 
@@ -342,7 +377,12 @@ Every tier takes 2 homemade or 1 heavy. Blueprints still fall to one charge.
 Add this row to the default table. Concrete walls take 16 homemade or 8 heavy, and the other concrete pieces keep 12 or 6.
 
 ```json
-{"Tier": "Concrete", "Category": "Walls", "Homemade": 16, "Heavy": 8}
+{
+    "Tier": "Concrete",
+    "Category": "Walls",
+    "Homemade": 16,
+    "Heavy": 8
+}
 ```
 
 #### Gates harder than doors
@@ -350,8 +390,18 @@ Add this row to the default table. Concrete walls take 16 homemade or 8 heavy, a
 Add these rows to the default table. Planks gates take 6 homemade or 3 heavy, and metal gates 12 or 6. Doors keep their default numbers.
 
 ```json
-{"Tier": "Planks",  "Category": "Gates", "Homemade": 6,  "Heavy": 3},
-{"Tier": "Metal", "Category": "Gates", "Homemade": 12, "Heavy": 6}
+{
+    "Tier": "Planks",
+    "Category": "Gates",
+    "Homemade": 6,
+    "Heavy": 3
+},
+{
+    "Tier": "Metal",
+    "Category": "Gates",
+    "Homemade": 12,
+    "Heavy": 6
+}
 ```
 
 #### Only heavy charges on concrete
@@ -359,7 +409,12 @@ Add these rows to the default table. Planks gates take 6 homemade or 3 heavy, an
 Homemade explosives do nothing to concrete pieces and can't be planted on them. Heavy charges take 6.
 
 ```json
-{"Tier": "Concrete", "Category": "All", "Homemade": 0, "Heavy": 6}
+{
+    "Tier": "Concrete",
+    "Category": "All",
+    "Homemade": 0,
+    "Heavy": 6
+}
 ```
 
 If you start from the default table, set `Homemade` to `0` in its `Concrete` rows for `Doors`, `Hatches` and `Windows` too, or remove those rows.
@@ -370,10 +425,30 @@ No charge can be planted on concrete pieces. Write your own list without concret
 
 ```json
 "Tiers": [
-    {"Tier": "Frame",   "Category": "All", "Homemade": 1, "Heavy": 1},
-    {"Tier": "Planks",  "Category": "All", "Homemade": 4, "Heavy": 2},
-    {"Tier": "Metal", "Category": "All", "Homemade": 8, "Heavy": 4},
-    {"Tier": "Concrete", "Category": "All", "Homemade": 0, "Heavy": 0}
+    {
+        "Tier": "Frame",
+        "Category": "All",
+        "Homemade": 1,
+        "Heavy": 1
+    },
+    {
+        "Tier": "Planks",
+        "Category": "All",
+        "Homemade": 4,
+        "Heavy": 2
+    },
+    {
+        "Tier": "Metal",
+        "Category": "All",
+        "Homemade": 8,
+        "Heavy": 4
+    },
+    {
+        "Tier": "Concrete",
+        "Category": "All",
+        "Homemade": 0,
+        "Heavy": 0
+    }
 ]
 ```
 
@@ -384,8 +459,18 @@ Careful: if you only set the `Concrete` / `All` row of the default table to `0`,
 `-1` means not set. Here metal doors take 3 heavy charges, and homemade explosives follow the `Metal` / `All` row (8).
 
 ```json
-{"Tier": "Metal", "Category": "All",   "Homemade": 8,  "Heavy": 4},
-{"Tier": "Metal", "Category": "Doors", "Homemade": -1, "Heavy": 3}
+{
+    "Tier": "Metal",
+    "Category": "All",
+    "Homemade": 8,
+    "Heavy": 4
+},
+{
+    "Tier": "Metal",
+    "Category": "Doors",
+    "Homemade": -1,
+    "Heavy": 3
+}
 ```
 
 #### One specific piece
@@ -393,7 +478,11 @@ Careful: if you only set the `Concrete` / `All` row of the default table to `0`,
 This goes in `Classes` and makes the watchtower take 2 charges of either kind, whatever its tier:
 
 ```json
-{"Name": "WATCHTOWER", "Homemade": 2, "Heavy": 2}
+{
+    "Name": "WATCHTOWER",
+    "Homemade": 2,
+    "Heavy": 2
+}
 ```
 
 > [!TIP]
