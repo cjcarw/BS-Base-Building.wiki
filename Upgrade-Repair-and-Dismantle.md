@@ -5,14 +5,14 @@
 | Tool | Upgrade | Repair | Rotate | Dismantle | Hammer wheel |
 |---|:---:|:---:|:---:|:---:|:---:|
 | Hammer | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Hatchet, Wood axe, Firefighter axe | ✅ | ✅ | ✅ | ✅ | |
-| Sledgehammer | ✅ | ✅ | ✅ | ✅ | |
+| Hatchet | ✅ | ✅ | ✅ | ✅ | |
 | Crowbar | | | | ✅ | |
 
 - Hold left click on a piece to do the main job. It upgrades the piece, or repairs it if it is damaged or already at its last tier.
 - With the hammer, hold right click for the hammer wheel. With the other tools, choose the job in the normal action list.
 - You can work on a piece up to 5 m away. The distance is measured to the piece itself, not to its centre.
-- Axes and hatchets don't wear out when you build. The hammer, sledgehammer and crowbar wear out like in vanilla.
+- The hatchet doesn't wear out when you build. The hammer and crowbar wear out like in vanilla.
+- Wood axes, firefighter axes and sledgehammers are not supported for BS construction actions.
 
 ---
 

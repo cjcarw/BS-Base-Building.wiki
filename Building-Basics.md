@@ -7,7 +7,7 @@ You need two things:
 | Item | What it is for |
 |---|---|
 | 📐 Building blueprint | Choosing pieces and placing them. A new piece is a blueprint (a chalk hologram) and costs nothing. |
-| 🔨 Hammer | Upgrading, repairing, rotating and dismantling built pieces. Hatchets, axes, the sledgehammer and the crowbar can do part of this. See [[Upgrade Repair and Dismantle]]. |
+| 🔨 Hammer | Upgrading, repairing, rotating and dismantling built pieces. A hatchet and a crowbar can do part of this. See [[Upgrade Repair and Dismantle]]. |
 
 ---
 
@@ -157,7 +157,7 @@ Hold a hammer and look at a piece:
 - Hold right click to open the hammer wheel: *Upgrade*, *Repair*, *Rotate* and *Dismantle*. Right after you build something it also shows *Undo*, and on concrete doors *Switch to …*. Let go on an option to start it.
 - The wheel doesn't open for 3 seconds after you are hit, or if another player with raised hands is within 5 m.
 
-Hatchets, axes and the sledgehammer upgrade and repair with a held click. The crowbar only dismantles. More in [[Upgrade Repair and Dismantle]].
+The hatchet can also upgrade and repair with a held click. The crowbar only dismantles. More in [[Upgrade Repair and Dismantle]].
 
 ## 🖥️ On screen
 
