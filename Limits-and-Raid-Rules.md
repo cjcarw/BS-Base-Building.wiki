@@ -185,7 +185,11 @@ The Rules tab shows players which pieces can be raided.
 
 #### 🔧 Dismantling from the inside
 
-With `RaidMode` `1` or `2`, or `3` with some category in `0`, the finished pieces that can't be raided can only be dismantled from the inside, even by their owner. Without this rule, a base without doors couldn't be raided, but its owner could still get in by dismantling a wall from outside.
+The inside-only rule is an extra position check for players who already have permission to dismantle. Being inside an enemy base does not grant that permission: the active territory system still decides who can dismantle there. With the default command cabinet, enemy players cannot dismantle inside its territory. Other territory systems follow their own server settings. See [[Territory]].
+
+With `RaidMode` `1` or `2`, or `3` with some category in `0`, finished piece types excluded from explosive raiding must be dismantled from the side shown below. This applies to the owner too. It prevents an owner from using an explosion-proof wall as an entrance by dismantling it from outside.
+
+Pieces that can be destroyed with explosives can still be dismantled with permission; they do not have this extra position restriction. A door with an attached code lock cannot be dismantled until the lock is removed.
 
 | Piece | Where you have to stand |
 |---|---|
@@ -193,10 +197,10 @@ With `RaidMode` `1` or `2`, or `3` with some category in `0`, the finished piece
 | Foundations, floors and the helipad marking | On top of the piece |
 | Roofs, flat roofs, hatches, roof hatches and the hangar | Under the piece |
 
-- Other pieces, like stairs, posts, the watchtower, signs and the Materials Rack, can be dismantled from anywhere. So can frames and blueprints.
-- Admins can dismantle from anywhere when `AdminHammer.IgnoreLimits` is on in `bs_admin.json`.
+- Other pieces, like stairs, posts, the watchtower, signs and the Materials Rack, have no extra position restriction. Neither do frames and blueprints. Territory permissions still apply.
+- Admins bypass this position restriction when `AdminHammer.IgnoreLimits` is on in `bs_admin.json`. Territory permissions are checked separately; `AdminHammer.IgnoreTerritory` controls their admin bypass.
 - From the wrong side, the player sees *Can only be dismantled from the inside: this piece can't be blown up.*
-- With `RaidMode` `0`, pieces can be dismantled from any side.
+- With `RaidMode` `0`, there is no inside-only position restriction. Territory permissions and the code-lock check still apply.
 
 ### ⏰ Raid hours: `Schedule`
 

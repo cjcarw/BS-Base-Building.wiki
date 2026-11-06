@@ -9,9 +9,22 @@
 - Frames and blueprints take normal damage.
 - Explosives bring pieces down: the mod's charges, and the vanilla Plastic Explosive, which counts as a heavy charge.
 - By default, grenades, mines and other explosions don't damage finished pieces.
-- The server can allow raiding only some kinds of pieces, for example only doors, or doors and windows. The Rules tab of the Build view shows it. Then the pieces that can't be raided can only be dismantled from the inside. See [[Limits and Raid Rules]].
+- The server chooses which finished pieces can be damaged by explosives, for example doors only, or doors and windows. The Rules tab of the Build view shows this. These settings do not grant permission to dismantle someone else's base. See [[Limits and Raid Rules]].
 
 The health of each piece and tier is in [[Pieces and Tiers]].
+
+## 🔧 Dismantling during a raid
+
+Getting inside an enemy base does not give you permission to dismantle it. The active territory system decides who can use the *Dismantle* action. With the default command cabinet, enemy players cannot dismantle pieces inside its territory. Other territory systems follow their own server settings. See [[Territory]].
+
+If you have permission to dismantle:
+
+- Pieces that can be destroyed with explosives can still be dismantled. A door with an attached code lock cannot be dismantled until the lock is removed.
+- For finished piece types protected from explosions by `RaidMode`, there is an extra position restriction: walls and window covers from their inner side, floors and foundations from above, and roofs from underneath. This applies to the owner too. The full list and exceptions are in [[Limits and Raid Rules]].
+
+For example, *doors-only* mode allows explosive raiding of doors, gates, hatches and fake panels. It does not let a raider dismantle the other pieces just by standing inside the base.
+
+*Soft-side damage* means damaging a wall or palisade from its inner face. It is separate from using the *Dismantle* action.
 
 ## 🎯 Weak points
 

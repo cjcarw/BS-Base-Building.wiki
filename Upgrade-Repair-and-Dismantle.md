@@ -38,12 +38,12 @@ After you place or upgrade something, you have 60 seconds to undo it, as long as
 
 ## 🔧 Dismantle
 
+- You need dismantling permission from the active territory system. Getting inside an enemy base does not grant that permission. With the default command cabinet, enemy players cannot dismantle inside its territory. Other territory systems follow their own server settings. See [[Territory]].
 - You get back 50 % of what all its tiers cost, rounded down. The materials drop on the ground. Cement bags are never given back.
 - A door with a lock can't be dismantled.
-- If the server only allows raiding some kinds of pieces (`RaidMode` `1`, `2` or `3`), the others can only be dismantled from the inside, even by their owner. See [[Limits and Raid Rules]].
+- For finished piece types protected from explosions by `RaidMode` `1`, `2` or `3`, an extra position restriction applies even to the owner: inner side for walls and window covers, above for floors and foundations, and underneath for roofs. Explosive-raidable pieces can still be dismantled with permission. See [[Limits and Raid Rules]] for the full list and exceptions.
 - Pieces that rest on it stay where they are. Doors and window covers mounted in it come down with it.
 - A Materials Rack drops everything stored in it.
-- Who can dismantle depends on the territory. See [[Territory]].
 
 ## 🔄 Rotate
 
