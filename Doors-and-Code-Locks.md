@@ -50,6 +50,8 @@ These pieces don't take one: louvred shutters, glass, grilles, embrasure plates,
 
 ### Vanilla code lock (DayZ 1.30)
 
+The controls below use BS Base Building's vanilla code lock integration. It is enabled by default with `Pieces.EnableVanillaCodelock` set to `1` in `<profile>/BS_BaseBuilding/bs_config.json`.
+
 | To | Do this |
 |---|---|
 | Put it on | Hold the code lock and look at the closed door. Choose *Place*. You need permission to build there. |
@@ -61,6 +63,24 @@ These pieces don't take one: louvred shutters, glass, grilles, embrasure plates,
 - The code is asked on both sides of the door. Only players it remembers open without the code.
 - Upgrading the door keeps the lock, its code and the players it remembers.
 - A locked door can't be dismantled. When its hinges break, the door falls open and the lock drops. Its code is erased.
+
+#### Using another mod for the vanilla code lock
+
+If you use a mod that modifies the vanilla digital code lock, such as LBmaster's code lock mod, set `EnableVanillaCodelock` to `0` inside the existing `Pieces` section of `bs_config.json`:
+
+```json
+{
+    "Pieces": {
+        "EnableVanillaCodelock": 0
+    }
+}
+```
+
+This is an excerpt: keep the rest of your file and the other settings in `Pieces`. Restart the server and reconnect clients so they receive the setting.
+
+With `0`, BS Base Building stops applying its own vanilla code lock actions, remembered PIN access, automatic locking and other vanilla lock overrides. The other mod handles the lock and needs to support BS doors. Compatibility with LBmaster still needs to be tested with both mods loaded.
+
+Generated configuration files include the setting with a default of `1`. Existing files keep their contents; if the key is missing, the integration stays enabled. Add the key manually to disable it. The optional Wardog and Expansion bridges have their own integration and are unaffected by this setting.
 
 ### Expansion code lock (optional bridge)
 

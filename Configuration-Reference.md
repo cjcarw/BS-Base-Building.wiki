@@ -196,6 +196,7 @@ If you change many costs and don't want the server to send them to every player,
 | `UpgradeSeconds` | `4.0` | How long an upgrade takes, except the upgrade to concrete. |
 | `UndoActionSeconds` | `2.0` | How long *Undo* takes. |
 | `BlockVehicleExitThroughWalls` | `1` | Nobody can get out of a vehicle through a wall. |
+| `EnableVanillaCodelock` | `1` | Enables BS Base Building's integration with the vanilla digital code lock (DayZ 1.30). Set to `0` to let another mod that modifies this lock, such as LBmaster's code lock mod, handle it instead. Restart the server and reconnect clients after changing it. See [[Doors and Code Locks]]. |
 | `NonRefundableMaterials` | `["BSBB_CementBag"]` | Materials that are never given back when you dismantle, and never dropped by destroyed pieces. *Undo* still gives them back. |
 | `FreeMaterials` | `["Nail", "MetalWire"]` | Materials that no recipe asks for. Use `[]` to charge them again. |
 
