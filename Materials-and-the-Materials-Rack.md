@@ -52,6 +52,8 @@ Doors, gates and other pieces that move take concrete blocks and metal sheets fo
 
 Concrete blocks come out of the concrete mixer. With the default settings, 1 cement bag and 8 stones make 4 blocks in about a minute.
 
+![A concrete mixer with cement bags, a bucket of stones and a pallet of blocks](images/game-concrete-mixer.jpg)
+
 - Build it with the Building blueprint. It is in the Foundations ring, next to the Materials Rack. It costs 6 metal sheets and 4 planks.
 - It stands on open ground or on a floor.
 - To make it run, it needs a spark plug and a charged car or truck battery in its slots. Neither gets used up.

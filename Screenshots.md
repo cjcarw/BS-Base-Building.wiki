@@ -20,11 +20,17 @@ Pictures taken in the game.
 | ![Wooden shutters with a code lock on a plank wall](images/game-plank-shutter.jpg)<br>*Wooden shutters with a code lock on a plank wall* | ![A steel window cover on a metal wall](images/game-armored-window.jpg)<br>*A steel window cover on a metal wall* |
 | ![A window cover on a concrete wall](images/game-concrete-shutter.jpg)<br>*A window cover on a concrete wall* | ![Shooting from a window of a plank house](images/game-window-shot.jpg)<br>*Shooting from a window of a plank house* |
 
+![Vertical embrasures for a window and a wide window, and a horizontal embrasure, on a plank wall](images/game-embrasures.jpg)<br>*Vertical embrasures for a window and a wide window, and a horizontal embrasure*
+
 ## 🏚️ Inside
 
 | | |
 |:---:|:---:|
 | ![Switchback stairs inside a plank house](images/game-stairs.jpg)<br>*Switchback stairs inside a plank house* | ![Wallpaper, exposed brick, a mural and carpet](images/game-painted-room.jpg)<br>*Wallpaper, exposed brick, a mural and carpet* |
+
+## ⚙️ Concrete mixer
+
+![A concrete mixer with cement bags, a bucket of stones and a pallet of blocks](images/game-concrete-mixer.jpg)<br>*The concrete mixer, with cement bags, stones in the hopper and blocks on its pallet*
 
 ## 📦 Materials Rack and signs
 

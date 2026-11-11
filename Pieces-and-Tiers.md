@@ -110,6 +110,8 @@ All pieces snap to a 4 m grid. Walls are 4 m wide (narrow walls 2 m), floors and
 | Window covers | Glass window, Rebar grille, Embrasure plate, Shutters, Sliding steel shutter, Louvred shutter and Nailed boards. Most come in three sizes: window, wide window and embrasure. |
 | Vertical embrasure, Horizontal embrasure | Corrugated sheet with firing slits, for windows and wide windows. A sliding plate closes them, only from inside. R swaps vertical and horizontal. |
 
+![Vertical embrasures for a window and a wide window, and a horizontal embrasure, on a plank wall](images/game-embrasures.jpg)
+
 See [[Doors and Code Locks]].
 
 ### Roofs
