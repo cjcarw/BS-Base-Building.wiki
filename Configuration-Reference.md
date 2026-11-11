@@ -14,7 +14,8 @@ The settings are in four files in `<profile>/BS_BaseBuilding/`, config version 3
 > [!IMPORTANT]
 > - `1` means on and `0` means off.
 > - Options are numbers too. The description says what each number means, for example `0` Set square and `1` classic.
-> - A missing section or key uses its default. A value out of range is corrected in memory and the log shows a warning, but your file isn't rewritten.
+> - When a new version adds options, the server adds the missing keys to your files at start, with their default values. Everything you wrote stays as it is: values, order and formatting. A copy of the old file goes to `backups/`, and the log lists the keys it added. It also lists keys the mod doesn't know, which are often typos.
+> - A value out of range is corrected in memory and the log shows a warning, but your file isn't rewritten.
 > - Restart the server after you edit `bs_config.json`. The other three files are read again while the server runs, except `Territory.System`, which needs a restart.
 > - Keys marked *Advanced* are fine-tuning. Most servers never change them.
 > - Distances are in meters and times in seconds, unless the key says something else.
@@ -25,7 +26,7 @@ The server sends the building rules to the players, so the ghost and the HUD fol
 
 | File | Sections |
 |---|---|
-| `bs_config.json` | [Placement](#placement), [FreeBuild](#freebuild), [MultiBuild](#multibuild), [Pieces](#pieces), [Compound](#compound), [Blueprints](#blueprints), [BuildPlan](#buildplan), [BuildHud](#buildhud), [MaterialShelf](#materialshelf) |
+| `bs_config.json` | [Placement](#placement), [FreeBuild](#freebuild), [MultiBuild](#multibuild), [Pieces](#pieces), [Compound](#compound), [Blueprints](#blueprints), [BuildPlan](#buildplan), [BuildHud](#buildhud), [MaterialShelf](#materialshelf), [ConcreteMixer](#concretemixer) |
 | `bs_territory.json` | [Territory](#territory), [BSTerritory](#bsterritory), [Decay](#decay), [Healing](#healing), [Limits](#limits), [VanillaBuilding](#vanillabuilding) |
 | `bs_raid.json` | [RaidMode](#bs_raidjson), [Schedule](#schedule), [ChargesToDestroy](#chargestodestroy), [WeakSpots](#weakspots), [ModCharges](#modcharges), [Destruction](#destruction) |
 | `bs_admin.json` | [AdminHammer](#adminhammer), [Logging](#logging) |
@@ -88,7 +89,7 @@ If you change many costs and don't want the server to send them to every player,
 2. Change the numbers in `bsCost[]`: `"material class", "amount", ...`.
 3. Pack the folder as a PBO and load it with `-mod` on the server **and** on the players, for example inside your server's own mod. Players without it see the default costs.
 
-`CostOverrides` in `bs_config.json` has priority over this mod. With `Pieces.ConcreteRecipeType` `1`, change `bsClassicCost[]` for the concrete pieces instead.
+`CostOverrides` in `bs_config.json` has priority over this mod. With `Pieces.ConcreteRecipeType` `1`, change `bsClassicCost[]` for the concrete pieces instead, and with `2`, `bsBagsCost[]`.
 
 ### Placement
 
@@ -103,6 +104,7 @@ If you change many costs and don't want the server to send them to every player,
 | `FoundationMinHeight` | `-0.5` | Lowest height of a foundation over the ground. A negative value lets it sink into a slope. |
 | `FoundationMaxHeight` | `2.5` | Highest height of a foundation over the ground. |
 | `FoundationMaxLegLength` | `1.2` | How far down the legs of a foundation can reach. |
+| `FoundationMaxWaterDepth` | `6.0` | A foundation can sit on the sea bottom if the water is no deeper than this (m), to start a stack (see `Pieces.MaxStackedFoundations`). `0`: no foundations in the water. Ship decks and piers still work, ponds never do. Up to `20`. |
 | `MaxBuildHeight` | `25.0` | Maximum height (m) of a piece over the terrain. At sea it counts from the water or from the deck of a ship. |
 | `MaxHeightAdjust` | `3.0` | How far (m) a piece can be raised or lowered from where it lands. Not used with `FreeBuild.OpenMode`. |
 | `HeightStep` | `0.05` | Height step (m) when you raise or lower a piece with the wheel. |
@@ -191,7 +193,8 @@ If you change many costs and don't want the server to send them to every player,
 | `AllowConcreteUpgrade` | `1` | Metal pieces can be upgraded to concrete. With `0`, the concrete pieces that already exist stay. |
 | `ConcreteUpgradeSeconds` | `12.0` | How long the upgrade to concrete takes. |
 | `DefaultT3DoorStyle` | `0` | The door style offered first when upgrading a metal door. `0`: concrete. `1`: reinforced. |
-| `ConcreteRecipeType` | `0` | Concrete recipe. `0`: concrete blocks and cement bags. `1` (classic): cement bags, metal sheets and wire, without blocks. |
+| `ConcreteRecipeType` | `0` | Concrete recipe. `0`: concrete blocks only (cement bags go into the [concrete mixer](#concretemixer)). `1` (classic): cement bags, metal sheets and wire, without blocks. `2`: concrete blocks and cement bags, as before the mixer. |
+| `MaxStackedFoundations` | `4` | Foundations can be stacked one on top of another every 1.5 m, like in Rust, up to this many in a pile. `0`: no stacking. Up to `12`. |
 | `MaxFloorOverhang` | `2` | A new floor can be at most this many cells away from a floor that rests on a wall, post, stairs, tower or foundation. `0` means no limit. Only checked when you place a floor. |
 | `UpgradeSeconds` | `4.0` | How long an upgrade takes, except the upgrade to concrete. |
 | `UndoActionSeconds` | `2.0` | How long *Undo* takes. |
@@ -199,6 +202,8 @@ If you change many costs and don't want the server to send them to every player,
 | `EnableVanillaCodelock` | `1` | Enables BS Base Building's integration with the vanilla digital code lock (DayZ 1.30). Set to `0` to let another mod that modifies this lock, such as LBmaster's code lock mod, handle it instead. Restart the server and reconnect clients after changing it. See [[Doors and Code Locks]]. |
 | `NonRefundableMaterials` | `["BSBB_CementBag"]` | Materials that are never given back when you dismantle, and never dropped by destroyed pieces. *Undo* still gives them back. |
 | `FreeMaterials` | `["Nail", "MetalWire"]` | Materials that no recipe asks for. Use `[]` to charge them again. |
+| `BuildTools` | `["Hammer", "Hatchet"]` | Tools that build, upgrade, repair and rotate. Subclasses count too. Only `Hammer`, `Hatchet` and `Crowbar` (and what inherits from them) work: other classes are left out with a warning in the log. The big axes and the sledgehammer don't have the building animation. `[]` means the default list. Up to 16. |
+| `DismantleTools` | `["Crowbar", "Hatchet", "Hammer"]` | Tools that dismantle. Same classes as `BuildTools`. |
 
 ### Compound
 
@@ -247,6 +252,9 @@ These are the blueprint marks (the *Mark* button on the wheel).
 | `HideVanillaHud` | `1` | Hides the vanilla status icons while a build tool is in hand. The quickbar stays. |
 | `HideGpsMinimap` | `1` | Hides the LBmaster GPS minimap while a build tool is in hand. |
 | `InspectDistance` | `20.0` | Maximum distance (m) to see the details of the piece you aim at. |
+| `TeammateGhosts` | `1` | Territory members see where a teammate is placing with the blueprint. Each player can still turn it off in their options. With `0`, nobody sees them and nothing is sent. |
+| `HealthBar` | `1` | A health bar when aiming at a built piece. Each player can still turn it off in their options. With `0`, nobody gets it, and owners see the health in the piece card. |
+| `HealthBarOutsiders` | `1` | Players who aren't owners or territory members also see the bar, in 4 steps. Owners and members see the exact value. With `0`, only owners and members see it. |
 
 ### MaterialShelf
 
@@ -261,6 +269,45 @@ The Materials Rack. See [[Materials and the Materials Rack]].
 | `LockToTerritory` | `0` | Only players who can build at the rack can put materials in or take them out. |
 | `RaidDropPercent` | `50` | % of each material that drops when a rack is destroyed. The rest is lost. The command cabinet's storage uses it too. |
 | `Capacity` | WoodenPlank 200, WoodenLog 50, MetalPlate 120, BSBB_ConcreteBlock 80, BSBB_CementBag 50, Nail 600, MetalWire 20 | Amount per material, as `{"ClassName": "WoodenPlank", "Amount": 200}`. It can only lower what a rack holds. |
+
+### ConcreteMixer
+
+The concrete mixer makes concrete blocks from cement bags and stones. The blocks come out on its pallet.
+
+| Key | Default | Description |
+|---|---|---|
+| `Enabled` | `1` | Mixers can be started. With `0`, they are only storage. |
+| `BagsPerBatch` | `1` | Cement bags per batch (0 to 4). |
+| `StonesPerBatch` | `8` | Stones per batch (0 to 32). |
+| `WaterLitersPerBatch` | `0.0` | Liters of water per batch. With `0` there is no water tank and no water action. |
+| `BlocksPerBatch` | `4` | Concrete blocks out of each batch (1 to 24). |
+| `EngineSecondsPerBatch` | `60.0` | How long a batch takes, pouring included (20 to 3600 s; the pour is the last 14 s). |
+| `FuelLitersPerBatch` | `0.0` | Liters of gasoline per batch. With `0` there is no fuel tank and no fuel action. |
+| `WaterTankLiters` | `20.0` | Water tank size (1 to 200 L), when water is used. |
+| `FuelTankLiters` | `5.0` | Fuel tank size (1 to 50 L), when fuel is used. |
+| `RequireSparkPlug` | `1` | The engine needs a spark plug. |
+| `RequireBattery` | `1` | The engine needs a charged car or truck battery. It isn't used up. |
+| `LockToTerritory` | `1` | Only players who can build at the mixer can use it and open its slots. |
+| `PublicMixersNeedParts` | `0` | Public mixers also need the spark plug and the battery. |
+| `PublicMixers` | one example, off | Public mixers the server places on start, as `{"Enabled": 1, "Position": [x, y, z], "Orientation": [yaw, pitch, roll]}`. A `y` of `0` puts it on the ground. `Enabled` `0` keeps an entry as an example, not placed; without `Enabled` it counts as `1`. Changes apply after a restart. |
+
+**Public mixers.** Anyone can use them, even without build rights. Nobody can dismantle or damage them, they don't decay, they don't count for the limits and they aren't saved: what's left inside is lost on restart. Besides `PublicMixers`, you can place `BSBB_MIXER_T1` with the DayZ Editor and export it to an object spawner in `cfggameplay.json` (`objectSpawnersArr`): it becomes public too.
+
+A new `bs_config.json` comes with one entry to copy, turned off: a mixer at Novaya Petrovka (Chernarus).
+
+```json
+"PublicMixers": [
+    {
+        "Enabled": 0,
+        "Position": [2974.235596, 210.982101, 12642.432617],
+        "Orientation": [-90.0, 0.0, 0.0]
+    }
+]
+```
+
+On Chernarus, set `Enabled` to `1` to get that mixer. On any map, add your own entries with the `Position` and `Orientation` the DayZ Editor gives you. A file that already had `"PublicMixers": []` stays empty.
+
+**No mixer on your server:** `"DisabledPieces": ["MIXER"]` takes it out of the build wheel, and `Enabled` `0` stops the ones already built. Then set `Pieces.ConcreteRecipeType` to `1` or `2`, so concrete pieces don't depend on blocks made in the mixer.
 
 ---
 

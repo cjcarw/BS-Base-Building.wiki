@@ -7,15 +7,17 @@
 | Planks | `WoodenPlank` | Frames, plank walls, doors, window covers and signs. |
 | Logs | `WoodenLog` | The wood tier of floors, foundations, roofs and stairs. Also the palisade and the compound gates. |
 | Metal sheets | `MetalPlate` | The metal tier and concrete doors. |
-| Concrete blocks | `BSBB_ConcreteBlock` | The concrete tier. Stacks of 8. |
-| Cement bags | `BSBB_CementBag` | The concrete tier. Stacks of 8, 10 kg each. |
+| Concrete blocks | `BSBB_ConcreteBlock` | The concrete tier. Made in the concrete mixer. Stacks of 8. |
+| Cement bags | `BSBB_CementBag` | The concrete mixer turns them into concrete blocks. Stacks of 8, 10 kg each. |
+| Stones | `Stone` | The concrete mixer, with the cement bags. |
 | Burlap sacks | `BurlapSack` | Sandbags and flat roofs. |
 | Nails and wire | `Nail`, `MetalWire` | Free by default (`Pieces.FreeMaterials`). |
 
 - Concrete blocks and cement bags spawn as industrial loot. See [[Installation]].
 - Materials count if they are in your inventory or hands, on the ground within 2.5 m or on a Materials Rack within 20 m. Materials in crates, barrels or cars don't count.
 - To make players pay for nails and wire again, set `Pieces.FreeMaterials` to `[]`.
-- If `Pieces.ConcreteRecipeType` is `1` (classic), the concrete tier doesn't use concrete blocks. It uses cement bags, metal sheets and wire instead.
+- The concrete tier only takes concrete blocks, which come out of the concrete mixer (see below). Doors, gates and other pieces that move also take metal sheets.
+- Server owners can change the concrete recipe with `Pieces.ConcreteRecipeType`: `2` takes concrete blocks and cement bags, as before the mixer, and `1` (classic) takes cement bags, metal sheets and wire, with no blocks.
 - `CostOverrides` changes the cost of any class. See the [example](Configuration-Reference#costoverrides-example). The default costs are in `bs_default_costs.json`, which the server writes on every start. To change costs without sending them to the players, use a [config.cpp mod](Configuration-Reference#changing-costs-with-a-configcpp-mod).
 
 ## 💰 Costs
@@ -24,24 +26,42 @@ Each cell is the cost of that step only. Nails and wire are left out because the
 
 | Piece | Frame | Wood | Metal | Concrete |
 |---|---|---|---|---|
-| Wall (4 m) | 3 planks | 13 planks | 8 metal sheets | 3 concrete blocks, 3 cement bags |
-| Narrow wall (2 m) | 2 planks | 6 planks | 4 metal sheets | 2 concrete blocks, 2 cement bags |
-| Stilted foundation | 3 planks | 4 logs, 7 planks | 10 metal sheets | 3 concrete blocks, 5 cement bags |
-| Floor | 3 planks | 4 logs, 7 planks | 6 metal sheets | 2 concrete blocks, 3 cement bags |
-| Roof | 3 planks | 4 logs, 7 planks | 8 metal sheets | 3 concrete blocks, 2 cement bags |
-| Flat roof | 3 planks | 11 planks, 2 burlap sacks | 6 metal sheets | 2 concrete blocks, 3 cement bags |
-| Switchback stairs | 3 planks | 4 logs, 7 planks | 4 metal sheets | 2 concrete blocks, 2 cement bags |
-| Door | | 8 planks | 3 metal sheets | 2 cement bags, 5 metal sheets |
-| Double gate | | 14 planks | 6 metal sheets | 3 cement bags, 8 metal sheets |
-| Shutters | | 4 planks | 2 metal sheets | 1 cement bag, 3 metal sheets |
-| Palisade section | 3 logs | 8 logs | 12 metal sheets | 4 concrete blocks, 5 cement bags |
-| Compound gate | | 12 logs | 12 metal sheets | 4 cement bags, 12 metal sheets |
-| Watchtower | 6 planks | 6 logs, 14 planks | 10 metal sheets | 5 concrete blocks, 4 cement bags |
-| Command cabinet | | Level 1: 10 planks, 4 metal sheets | Level 2: 6 metal sheets | Level 3: 4 concrete blocks, 3 cement bags |
+| Wall (4 m) | 3 planks | 13 planks | 8 metal sheets | 9 concrete blocks |
+| Narrow wall (2 m) | 2 planks | 6 planks | 4 metal sheets | 6 concrete blocks |
+| Stilted foundation | 3 planks | 4 logs, 7 planks | 10 metal sheets | 13 concrete blocks |
+| Floor | 3 planks | 4 logs, 7 planks | 6 metal sheets | 8 concrete blocks |
+| Roof | 3 planks | 4 logs, 7 planks | 8 metal sheets | 7 concrete blocks |
+| Flat roof | 3 planks | 11 planks, 2 burlap sacks | 6 metal sheets | 8 concrete blocks |
+| Switchback stairs | 3 planks | 4 logs, 7 planks | 4 metal sheets | 6 concrete blocks |
+| Door | | 8 planks | 3 metal sheets | 4 concrete blocks, 5 metal sheets |
+| Double gate | | 14 planks | 6 metal sheets | 6 concrete blocks, 8 metal sheets |
+| Shutters | | 4 planks | 2 metal sheets | 2 concrete blocks, 3 metal sheets |
+| Palisade section | 3 logs | 8 logs | 12 metal sheets | 14 concrete blocks |
+| Compound gate | | 12 logs | 12 metal sheets | 8 concrete blocks, 12 metal sheets |
+| Watchtower | 6 planks | 6 logs, 14 planks | 10 metal sheets | 13 concrete blocks |
+| Command cabinet | | Level 1: 10 planks, 4 metal sheets | Level 2: 6 metal sheets | Level 3: 10 concrete blocks |
 | Materials Rack | | 12 planks, 2 logs | | |
+| Concrete mixer | | 6 metal sheets, 4 planks | | |
 | Sign on a post | | 3 planks | 1 metal sheet (sheet metal) | |
 
-Doors, gates and other pieces that move use cement bags and metal sheets for the concrete tier, not concrete blocks. Every piece and tier is in [[Piece Reference]].
+Doors, gates and other pieces that move take concrete blocks and metal sheets for the concrete tier. Every piece and tier is in [[Piece Reference]].
+
+---
+
+## ⚙️ The Concrete Mixer
+
+Concrete blocks come out of the concrete mixer. With the default settings, 1 cement bag and 8 stones make 4 blocks in about a minute.
+
+- Build it with the Building blueprint. It is in the Foundations ring, next to the Materials Rack. It costs 6 metal sheets and 4 planks.
+- It stands on open ground or on a floor.
+- To make it run, it needs a spark plug and a charged car or truck battery in its slots. Neither gets used up.
+- Put the cement bags and the stones in its slots, then look at it and choose *Start engine*.
+- You can watch it mix and pour. The blocks come out on its pallet; take them from its inventory. *Stop engine* turns it off.
+- It stops by itself when something runs out or the pallet is full. Aim at it to see why.
+- Only players who can build there can use it and open its slots.
+
+> [!NOTE]
+> Server owners can change the mixer in the `ConcreteMixer` section: what a batch takes and gives, how long it takes, the parts it needs, and water or fuel if they want them. They can also place **public mixers** that anyone can use, nobody can dismantle or damage, and that aren't saved. See [[Configuration Reference]].
 
 ---
 

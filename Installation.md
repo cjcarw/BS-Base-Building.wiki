@@ -47,7 +47,7 @@ Copy the `.bikey` from the mod's `keys` folder to your server's `keys` folder.
 
 ### 3. Types
 
-Add `extras/types_bs.xml` to your mission's `types.xml`, or register it as a separate types file in `cfgeconomycore.xml`. It has an entry for every piece and item, 339 in total.
+Add `extras/types_bs.xml` to your mission's `types.xml`, or register it as a separate types file in `cfgeconomycore.xml`. It has an entry for every piece and item, 375 in total. When you update the mod, `extras/types_bs_new.xml` has only the types added in that version, so you can paste just those.
 
 These items spawn as loot:
 

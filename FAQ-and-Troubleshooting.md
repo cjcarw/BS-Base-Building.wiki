@@ -19,7 +19,7 @@ The card at the bottom right shows the reason. These are the most common ones:
 | Not your land, someone else's territory | You are inside another group's territory or the ring around it. See [[Territory]]. |
 | Blocked, Taken | Another piece, a vehicle or a container is in the way, or the place is already used. |
 | Too high | More than 25 m above the ground. |
-| On water | A foundation needs ground or a deck under its legs. |
+| can't build on water, the water is too deep here | A foundation needs ground, a deck, or a sea bottom no deeper than `Placement.FoundationMaxWaterDepth` (6 m by default; `0` turns building in the water off). Stack foundations on top of it to get above the water. |
 | No line of sight | You have to see the place from your head. |
 | Someone is inside | A player, a body or an AI is where the piece would go. |
 | Uneven ground | The ground is too steep for the legs of the foundation or for the palisade. |
@@ -89,7 +89,7 @@ While a ghost is shown, the arrows and Page Up / Page Down are used to move the 
 <details>
 <summary><b>Cement bags and concrete blocks don't spawn.</b></summary>
 
-Add `extras/types_bs.xml` to your mission. See [[Installation]]. You can also use the concrete recipe without blocks: set `Pieces.ConcreteRecipeType` to `1` (classic).
+Add `extras/types_bs.xml` to your mission. See [[Installation]]. Players can also make concrete blocks in the concrete mixer, from cement bags and stones. You can also use the concrete recipe without blocks: set `Pieces.ConcreteRecipeType` to `1` (classic).
 </details>
 
 <details>

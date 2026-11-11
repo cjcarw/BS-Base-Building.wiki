@@ -130,9 +130,9 @@ It only works with `"System": 1`. With another system you can't place it, and ca
 |---|---|---|---|---|---|
 | 1 | `BSBB_HQ_T1` | 20 m | 10 planks, 4 metal sheets | 3 000 | 10 points |
 | 2 | `BSBB_HQ_T2` | 30 m | 6 metal sheets | 6 000 | 20 points |
-| 3 | `BSBB_HQ_T3` | 40 m | 4 concrete blocks, 3 cement bags | 9 000 | 30 points |
+| 3 | `BSBB_HQ_T3` | 40 m | 10 concrete blocks | 9 000 | 30 points |
 
-- Nails and wire are added if your server charges them. With `Pieces.ConcreteRecipeType` set to `1` (classic), level 3 costs 3 cement bags, 8 metal sheets and 2 wire.
+- Nails and wire are added if your server charges them. With `Pieces.ConcreteRecipeType` set to `2`, level 3 costs 4 concrete blocks, 3 cement bags and 2 wire; with `1` (classic), 3 cement bags, 8 metal sheets and 2 wire.
 - The territory is a cylinder: the radius above, 40 m up and 15 m down from the cabinet.
 
 ### Who can do what

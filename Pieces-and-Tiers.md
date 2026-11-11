@@ -14,7 +14,7 @@ You place a piece as a blueprint (a chalk hologram), which costs nothing. Then y
 | Frame | Planks. |
 | Wood | Planks, or logs and planks. |
 | Metal | Metal sheets. |
-| Concrete | Concrete blocks and cement bags. |
+| Concrete | Concrete blocks, made in the concrete mixer. Doors and other pieces that move also take metal sheets. |
 | Reinforced | Same as concrete. It is a second look for some doors. |
 
 About the wood tier:
@@ -32,11 +32,12 @@ Some recipes include nails and wire, but they are free by default.
 | Walls and gables | Blueprint, frame, planks, metal, concrete |
 | Foundations, floors, roofs, stairs, posts, ramp, palisade, watchtower | Blueprint, frame, logs, metal, concrete |
 | Doors, gates, hatches, compound gates, wall walk | Blueprint, wood or logs, metal, concrete |
-| Window covers | Blueprint, first tier, metal. Shutters, sliding steel shutters and embrasure plates also have concrete. |
+| Window covers | Blueprint, first tier, metal. Shutters, sliding steel shutters, embrasure plates and embrasures also have concrete. |
 | Fences | Blueprint, wood, metal (only the mesh fence and the fence gate) |
 | Signs | Blueprint, wooden, sheet metal |
 | Command cabinet | Hologram, level 1, level 2, level 3 |
 | Materials Rack | Blueprint, wood |
+| Concrete mixer | Blueprint, assembled |
 
 These pieces can be concrete or reinforced at the last tier: Door, Door (right-hinged), Double gate, Roll-up garage door, Hangar door, the two hatches with ladder, Doorway wall, Narrow doorway wall and Gateway wall.
 
@@ -74,9 +75,10 @@ All pieces snap to a 4 m grid. Walls are 4 m wide (narrow walls 2 m), floors and
 
 | Piece | Notes |
 |---|---|
-| Stilted foundation | 4 × 4 m. On slopes its legs reach down to the ground. |
+| Stilted foundation | 4 × 4 m. On slopes its legs reach down to the ground. Up to 4 stack on top of each other, and the bottom one can stand in water up to 6 m deep. |
 | Triangular foundation | |
 | Floor, Triangular floor | Go on top of walls. |
+| Half floor, Quarter floor | 4 × 2 and 2 × 2 m. The half floor hangs from a 4 m edge, like a balcony; the quarter floor goes on half an edge. |
 | Stairwell floor | Has the opening for the switchback stairs. |
 | Floor with hatch, Triangle floor with hatch | For a hatch with ladder. |
 | Post, Short post | Hold up floors. |
@@ -88,6 +90,7 @@ All pieces snap to a 4 m grid. Walls are 4 m wide (narrow walls 2 m), floors and
 |---|---|
 | Wall | 4 m wide. |
 | Narrow wall | 2 m wide. |
+| 1 m wall | Goes on the quarters of a 4 m edge. Two of them and a narrow doorway wall put the door in the middle of the side. |
 | Parapet, Railing | Low walls for balconies and roofs. |
 | Doorway wall, Narrow doorway wall | For a Door or a Door (right-hinged). |
 | Gateway wall | For a Double gate or a Roll-up garage door. |
@@ -105,6 +108,7 @@ All pieces snap to a 4 m grid. Walls are 4 m wide (narrow walls 2 m), floors and
 | Hatch with ladder, Compact hatch with ladder | For floors with a hatch. The ladder folds down and you can climb it. |
 | Roof hatch, Hatch cover | Other lids for the same openings. The cover has no ladder. |
 | Window covers | Glass window, Rebar grille, Embrasure plate, Shutters, Sliding steel shutter, Louvred shutter and Nailed boards. Most come in three sizes: window, wide window and embrasure. |
+| Vertical embrasure, Horizontal embrasure | Corrugated sheet with firing slits, for windows and wide windows. A sliding plate closes them, only from inside. R swaps vertical and horizontal. |
 
 See [[Doors and Code Locks]].
 
@@ -115,8 +119,10 @@ See [[Doors and Code Locks]].
 | Roof, Low roof | Pitched roofs. |
 | Gable (left and right), Low gable (left and right) | Close the ends of a roof. |
 | Triangular roof, Triangular prow roof | |
+| Hip roof | Four slopes over a 4 × 4 room, on top of its 4 walls. |
 | Flat roof, Triangular flat roof | The edges finish on their own: eaves on free sides, and a joint where they meet another roof, a wall or a parapet. |
-| Roof parapet | A 0.80 m wall for flat roofs. |
+| Flat roof with hatch | A flat roof that takes the same lids as the floor with hatch. A lid on a roof only comes off from below. |
+| Roof parapet, 2 m parapet | 0.80 m walls for flat roofs. The 2 m one goes on half an edge. |
 
 ### Stairs and ladders
 
@@ -157,7 +163,7 @@ Mesh fence, Fence gate, Barbed-wire fence and Concertina wire fence.
 | Piece | Notes |
 |---|---|
 | Watchtower | The platform is 5.8 m high and has a ladder. |
-| Helicopter hangar | 24 × 24 m inside, with 9 m walls and a roof that opens over the whole hall. |
+| Helicopter hangar | 24 × 24 m inside, with 9 m walls and a roof that opens over the whole hall in 3 seconds. |
 | Hangar wall, Hangar door | An 8 m wall with a folding door that has a wicket. |
 | Roof hatch 3 × 3, Roof hatch 4 × 4 | The hangar's opening roof, on top of a room of 3 × 3 or 4 × 4 cells. |
 | Helipad marking, Folding railing | A painted H for the middle floor of a 3 × 3 area of floors, and a railing that folds down. |
@@ -168,6 +174,7 @@ Mesh fence, Fence gate, Barbed-wire fence and Concertina wire fence.
 |---|---|
 | Command cabinet | The mod's own territory. See [[Territory]]. |
 | Materials Rack | See [[Materials and the Materials Rack]]. |
+| Concrete mixer | Makes the concrete blocks from cement bags and stones. See [[Materials and the Materials Rack]]. |
 | Signs | 8 sizes. See [[Paint Roller and Signs]]. |
 
 ### Fake wall and fake floor

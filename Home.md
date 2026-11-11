@@ -84,7 +84,7 @@ Every piece starts as a blueprint. Upgrade it with a hammer to a frame, then woo
 
 | | |
 |---|---|
-| 🧱 **About 100 pieces** | Foundations, floors, walls, doors, windows, roofs and stairs. Also a palisade with a wall walk and gates, a watchtower, a helicopter hangar, fences and signs. |
+| 🧱 **About 110 pieces** | Foundations, floors, walls, doors, windows, roofs and stairs. Also a palisade with a wall walk and gates, a watchtower, a helicopter hangar, fences and signs. |
 | 🧩 **Snapping and free placement** | Pieces snap to a 4 m grid. In free placement you move and turn them as you like, and the Set square panel helps with fine adjustments. Map buildings don't block pieces. |
 | 🪜 **Tiers** | Blueprint, frame, wood, metal and concrete. Walls use planks. Some doors have a second concrete style, reinforced. |
 | 🔨 **Blueprint and hammer** | One wheel to choose pieces and another to upgrade, repair, rotate and dismantle. You can place a row of walls or an area of floors at once. |
@@ -93,6 +93,7 @@ Every piece starts as a blueprint. Upgrade it with a hammer to a frame, then woo
 | 🔐 **Code locks** | Works with the vanilla 1.30 code lock. With optional bridges, also with Expansion's and Wardog's code locks. |
 | 🎨 **Paint roller and signs** | Paint the inside of your base and draw your own signs and murals. |
 | 📦 **Materials Rack** | A rack to store materials. Racks close to you pay for your building. |
+| ⚙️ **Concrete mixer** | Makes the concrete blocks from cement bags and stones. Server owners can also place public mixers anyone can use. |
 | 🌍 **13 languages** | All texts are in the 13 languages of DayZ. |
 
 ---
