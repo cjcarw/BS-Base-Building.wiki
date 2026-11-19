@@ -26,9 +26,9 @@ The server sends the building rules to the players, so the ghost and the HUD fol
 
 | File | Sections |
 |---|---|
-| `bs_config.json` | [Placement](#placement), [FreeBuild](#freebuild), [MultiBuild](#multibuild), [Pieces](#pieces), [Compound](#compound), [Blueprints](#blueprints), [BuildPlan](#buildplan), [BuildHud](#buildhud), [MaterialShelf](#materialshelf), [ConcreteMixer](#concretemixer) |
+| `bs_config.json` | [Placement](#placement), [FreeBuild](#freebuild), [MultiBuild](#multibuild), [Pieces](#pieces), [Compound](#compound), [Blueprints](#blueprints), [BuildPlan](#buildplan), [BuildHud](#buildhud), [MaterialShelf](#materialshelf), [ConcreteMixer](#concretemixer), [StepLadder](#stepladder) |
 | `bs_territory.json` | [Territory](#territory), [BSTerritory](#bsterritory), [Decay](#decay), [Healing](#healing), [Limits](#limits), [VanillaBuilding](#vanillabuilding) |
-| `bs_raid.json` | [RaidMode](#bs_raidjson), [Schedule](#schedule), [ChargesToDestroy](#chargestodestroy), [WeakSpots](#weakspots), [ModCharges](#modcharges), [Destruction](#destruction) |
+| `bs_raid.json` | [RaidMode](#bs_raidjson), [Schedule](#schedule), [ChargesToDestroy](#chargestodestroy), [WeakSpots](#weakspots), [ModCharges](#modcharges), [Destruction](#destruction), [DiscordAlarm](#discordalarm) |
 | `bs_admin.json` | [AdminHammer](#adminhammer), [Logging](#logging) |
 
 ---
@@ -121,6 +121,7 @@ If you change many costs and don't want the server to send them to every player,
 |---|---|---|
 | `Enabled` | `1` | Free placement (without snapping) is allowed. |
 | `OpenMode` | `1` | A free piece doesn't need support and can go up to `Placement.MaxBuildHeight`. Map houses, walls, fences and rocks don't block pieces. Foundations still need ground under their legs. With `0`, free pieces need support and map objects block them. |
+| `AllowOverlap` | `0` | With `1`, a piece placed without snapping (free mode, a frozen ghost, foundations on the ground) can clip into other BS pieces. Only a copy of the same piece in the same spot still blocks it. Snapped pieces don't change. Careful: players can then also push a wall into another one, or pieces into another base where its territory lets them build. |
 | `MaxRaise` | `0.5` | How far (m) a free piece can be raised over its support. Only with `OpenMode` off. |
 | `MaxBury` | `1.0` | How deep (m) the highest corner of a piece can be under the terrain. |
 | `SinkDepth` | `0.05` | *Advanced.* How far (m) the base sinks into the terrain, so it never floats. |
@@ -244,6 +245,7 @@ These are the blueprint marks (the *Mark* button on the wheel).
 | `HammerWheelEnemyRadius` | `5.0` | The hammer wheel doesn't open if another player with raised hands is this close (m). `0` turns this off. |
 | `HammerWheelRunsAction` | `1` | Letting go on a hammer wheel option starts it. With `0`, it only selects it. |
 | `FirstUseHints` | `1` | The key help panel on the right while building. Each player can turn it off in the Build view. |
+| `DrawFromPaper` | `1` | Holding a sheet of paper, *Draw a building blueprint* (3 s) turns it into the blueprint. With `0` the action doesn't show up, and the blueprint only comes from loot or traders: add `BSBB_Blueprint` to them, it has nominal 0 by default. |
 
 ### BuildHud
 
@@ -308,6 +310,16 @@ A new `bs_config.json` comes with one entry to copy, turned off: a mixer at Nova
 On Chernarus, set `Enabled` to `1` to get that mixer. On any map, add your own entries with the `Position` and `Orientation` the DayZ Editor gives you. A file that already had `"PublicMixers": []` stays empty.
 
 **No mixer on your server:** `"DisabledPieces": ["MIXER"]` takes it out of the build wheel, and `Enabled` `0` stops the ones already built. Then set `Pieces.ConcreteRecipeType` to `1` or `2`, so concrete pieces don't depend on blocks made in the mixer.
+
+### StepLadder
+
+The folding step ladders: wooden, tall and steel.
+
+| Key | Default | Description |
+|---|---|---|
+| `MinDistanceToOtherBases` | `0` | A step ladder can't be set up closer than this (m, in plan) to a built piece of another player that isn't from your territory. From its platform you see over a 3 m wall and can climb it. `0` = anywhere, also in enemy territory. Up to `50`. |
+| `CraftWooden` | `1` | The wooden step ladder can be crafted (8 planks + 24 nails). `0` = its recipe doesn't show up. Ladders already in the world stay. |
+| `CraftTall` | `1` | The same for the tall one (14 planks + 36 nails). The steel one has no recipe: it only comes from loot. |
 
 ---
 
@@ -424,6 +436,9 @@ Raid hours, what can be raided and the explosives. Read again every minute.
 | `Raidable` | all `1` | Only with `RaidMode` `3`: which kinds of finished pieces can be raided, `1` or `0` for each category. All in `0` means no finished piece can be raided. |
 | `RaidLog` | `1` | Writes raids to the territory history, one line per territory per minute. |
 | `RaidNotifications` | `1` | Sends a *Base under attack* message to online members when a raid starts on their territory. |
+| `BrokenHatchKeepsLadder` | `1` | A destroyed hatch with a ladder stays open, without its lid, and its ladder can still be climbed until someone dismantles it or its floor goes. `0` = the hatch goes away with its ladder, as before. |
+| `RaidBuildLockMinutes` | `15` | When a C4 (homemade or heavy charge) hits a piece, building, upgrading and repairing are locked in that territory for this many minutes after the last C4. Dismantling isn't. The greyed out action and the blueprint show why, with a countdown. `0` = off. |
+| `DiscordAlarm` | | The Discord raid alarm. See [DiscordAlarm](#discordalarm). |
 
 > [!TIP]
 > - To raid everywhere, leave `RaidMode` at `0`.
@@ -502,6 +517,22 @@ What a destroyed piece leaves.
 | `DebrisFraction` | `0.3` | Part of the cost that a destroyed piece drops as materials. `0.3` is 30 %. |
 | `DebrisChance` | `0.5` | Chance that a destroyed piece drops anything. `0.5` is half of the time. |
 
+### DiscordAlarm
+
+Base owners paste a Discord webhook in the Build view (Numpad 7 > Territory > Discord) and get a message when their base is hit. Only the owner and the admins of the base can change it. It works with every territory system except the vanilla flag. The webhooks stay on the server, in `bs_alarms.json`: players never get them back. The *Send test* button sends the same card, without @everyone and with *Test* in the footer.
+
+| Key | Default | Description |
+|---|---|---|
+| `Enabled` | `1` | `0` = no alarm: the Discord tab doesn't show up. |
+| `AllowEveryone` | `1` | Owners can tick *Mention @everyone*. `0` = nobody can. |
+| `AllowOwnerText` | `1` | Owners can write their own title and message. `0` = always the server's text. |
+| `MinutesBetweenAlerts` | `10` | At most one message per territory every this many minutes, while the raid goes on. |
+| `Username` | `"Raid Alarm"` | The name the message comes from. |
+| `AvatarUrl` | `""` | The picture for that name, an `https://` link. Empty = Discord's default. |
+| `Title` | `"RAID ALERT"` | The title when the owner leaves it empty. |
+| `Message` | `"Your base is under attack!"` | The message when the owner leaves it empty. |
+| `Color` | `"E53935"` | The colour of the card, in hex. |
+
 ---
 
 ## bs_admin.json
@@ -529,6 +560,7 @@ See [[Admin Hammer]].
 |---|---|---|
 | `DebugLog` | `0` | Adds more `[BS]` lines to the server and client logs, including performance measurements. |
 | `Doors` | `1` | Logs doors opened and closed, wrong codes, code changes, and locks put on or taken off. |
+| `Charges` | `1` | Logs charges planted and defused, like doors. |
 | `HQNails` | `1` | Not used in this version. |
 | `ScriptLog` | `1` | Writes these lines to the server's `script_*.log`. |
 | `CFTools` | `1` | Also sends them to CF Tools. Needs GameLabs. |
@@ -541,6 +573,7 @@ See [[Admin Hammer]].
 |---|---|
 | `bs_finishes.json`, `bs_finishes_unlocks.json` | [[Paint Roller and Signs]] |
 | `bs_signs.json` | [[Paint Roller and Signs]] |
+| `bs_alarms.json` (written by the server: each territory's Discord webhook) | [DiscordAlarm](#discordalarm) |
 | `bs_default_costs.json` (written by the server, never read) | [CostOverrides](#costoverrides-example) |
 
 > [!TIP]
